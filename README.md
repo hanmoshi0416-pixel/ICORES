@@ -1,5 +1,7 @@
 # ICORES 2027 - reproduction package
 
+The code for experiments about ICORES regular paper.
+
 Reproduction package for the submission
 
 > **Beyond Weighted Distance: Layout and Routing in a Multi-Floor Hospital**
