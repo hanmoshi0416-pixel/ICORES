@@ -1,0 +1,16 @@
+[
+  {
+    "rule": "distance",
+    "scenario": "baseline",
+    "seed": 805,
+    "entire_report_identical": true,
+    "task_sha256": "02582ac43f9f65a6f58068fe1caf23624c010637e3f6cc9007ed3d117c576476"
+  },
+  {
+    "rule": "linear",
+    "scenario": "baseline",
+    "seed": 805,
+    "entire_report_identical": true,
+    "task_sha256": "02582ac43f9f65a6f58068fe1caf23624c010637e3f6cc9007ed3d117c576476"
+  }
+]

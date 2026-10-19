@@ -1,0 +1,16 @@
+﻿任务,类,优化policy,日基础数量
+outpatient,P,public,320
+emergency_patient,P,public,70
+inpatient_transfer,P,public,90
+visitor,P,public,150
+staff,S,staff,170
+clean_supply,M,clean,65
+medicine,M,clean,45
+blood_product,M,clean,12
+meal,M,clean,55
+clean_linen,M,clean,35
+dirty_linen,W,dirty,30
+infectious_waste,W,dirty,30
+general_waste,W,dirty,25
+equipment,M,clean,16
+body_transport,W,dirty,2

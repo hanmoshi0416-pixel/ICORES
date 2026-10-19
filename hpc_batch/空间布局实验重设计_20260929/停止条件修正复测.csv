@@ -1,0 +1,5 @@
+﻿method,seed,budget_s,wall_s,initial_objective,final_objective,improvement_pct,changed_centers,iterations,accepted,peak_rss_mb,valid,phase
+B1,104,30.0,30.055649417001405,13670,13517,1.119239209948793,14,5,2,868.09375,True,development_v2_budget_check
+B2,104,30.0,30.03173129100469,13670,13255,3.035844915874177,17,3,2,548.78125,True,development_v2_budget_check
+B3,104,30.0,29.962559624997084,13670,12872,5.837600585223116,17,895,11,291.703125,True,development_v2_budget_check
+P1,104,30.0,29.982494415991823,13670,13496,1.2728602779809801,3,247,2,176.375,True,development_v2_budget_check

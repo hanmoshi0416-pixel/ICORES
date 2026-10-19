@@ -1,0 +1,453 @@
+{
+  "source": "repro_fixed current project data",
+  "footprint": {
+    "floors": 5,
+    "locations_total": 88,
+    "functions_total": 57,
+    "area_per_floor_m2": [
+      4820,
+      4370,
+      3370,
+      2720,
+      1000
+    ],
+    "total_area_m2": 16280,
+    "elevator_wait_units": 2,
+    "elevator_per_floor_units": 1,
+    "area_increase_pct": 5,
+    "max_capacity_per_node": 2,
+    "max_centers_rule": "area<200 -> 1 center; area>=200 -> 2",
+    "max_spread_rule": "area<200: 2; 200-800: 3; >800: 4"
+  },
+  "functions": {
+    "D1": {
+      "function_id": 1,
+      "code": "F1",
+      "name": "Emergency Department (Akutt)",
+      "area_m2": 641,
+      "max_spread": 3
+    },
+    "D2": {
+      "function_id": 2,
+      "code": "F2",
+      "name": "Observation",
+      "area_m2": 311,
+      "max_spread": 3
+    },
+    "D3": {
+      "function_id": 3,
+      "code": "F3",
+      "name": "Emergency Department (Legevakt)",
+      "area_m2": 190,
+      "max_spread": 2
+    },
+    "D4": {
+      "function_id": 4,
+      "code": "F4",
+      "name": "Imaging (1) - Treatment",
+      "area_m2": 316,
+      "max_spread": 3
+    },
+    "D5": {
+      "function_id": 5,
+      "code": "F5",
+      "name": "Imaging (2) - Support",
+      "area_m2": 494,
+      "max_spread": 3
+    },
+    "D6": {
+      "function_id": 6,
+      "code": "F6",
+      "name": "Patient information / Reception",
+      "area_m2": 144,
+      "max_spread": 2
+    },
+    "D7": {
+      "function_id": 7,
+      "code": "F7",
+      "name": "Centre of Learning and Mastery",
+      "area_m2": 102,
+      "max_spread": 2
+    },
+    "D8": {
+      "function_id": 8,
+      "code": "F8",
+      "name": "Cafeteria",
+      "area_m2": 243,
+      "max_spread": 3
+    },
+    "D9": {
+      "function_id": 9,
+      "code": "F9",
+      "name": "Hospital Ministry",
+      "area_m2": 101,
+      "max_spread": 2
+    },
+    "D10": {
+      "function_id": 10,
+      "code": "F10",
+      "name": "Personnel service / accommodation",
+      "area_m2": 435,
+      "max_spread": 3
+    },
+    "D11": {
+      "function_id": 11,
+      "code": "F11",
+      "name": "Laboratories",
+      "area_m2": 380,
+      "max_spread": 3
+    },
+    "D12": {
+      "function_id": 12,
+      "code": "F12",
+      "name": "Central storage, Central kitchen",
+      "area_m2": 558,
+      "max_spread": 3
+    },
+    "D13": {
+      "function_id": 13,
+      "code": "F13",
+      "name": "Waste, Cleaning, Garment handling",
+      "area_m2": 242,
+      "max_spread": 3
+    },
+    "D14": {
+      "function_id": 14,
+      "code": "F14",
+      "name": "Bed handling",
+      "area_m2": 114,
+      "max_spread": 2
+    },
+    "D15": {
+      "function_id": 15,
+      "code": "F15",
+      "name": "IT Services, Medical Tech, MOMD",
+      "area_m2": 221,
+      "max_spread": 3
+    },
+    "D16": {
+      "function_id": 16,
+      "code": "F16",
+      "name": "Ambulance (1) floor 1",
+      "area_m2": 250,
+      "max_spread": 3
+    },
+    "D17": {
+      "function_id": 17,
+      "code": "F17",
+      "name": "Ambulance (2) floor 2",
+      "area_m2": 250,
+      "max_spread": 3
+    },
+    "D18": {
+      "function_id": 18,
+      "code": "F18",
+      "name": "Day Surgery",
+      "area_m2": 270,
+      "max_spread": 3
+    },
+    "D19": {
+      "function_id": 19,
+      "code": "F19",
+      "name": "Office workspace (1)",
+      "area_m2": 264,
+      "max_spread": 3
+    },
+    "D20": {
+      "function_id": 20,
+      "code": "F20",
+      "name": "Office workspace (2)",
+      "area_m2": 264,
+      "max_spread": 3
+    },
+    "D21": {
+      "function_id": 21,
+      "code": "F21",
+      "name": "Office workspace (3)",
+      "area_m2": 264,
+      "max_spread": 3
+    },
+    "D22": {
+      "function_id": 22,
+      "code": "F22",
+      "name": "Meeting- and Support rooms",
+      "area_m2": 130,
+      "max_spread": 2
+    },
+    "D23": {
+      "function_id": 23,
+      "code": "F23",
+      "name": "Clinical Office - Polyclinic",
+      "area_m2": 197,
+      "max_spread": 2
+    },
+    "D24": {
+      "function_id": 24,
+      "code": "F24",
+      "name": "Clinical Office - ER",
+      "area_m2": 197,
+      "max_spread": 2
+    },
+    "D25": {
+      "function_id": 25,
+      "code": "F25",
+      "name": "Clinical Office - Imaging",
+      "area_m2": 197,
+      "max_spread": 2
+    },
+    "D26": {
+      "function_id": 26,
+      "code": "F26",
+      "name": "Clinical Office - Bed wards",
+      "area_m2": 197,
+      "max_spread": 2
+    },
+    "D27": {
+      "function_id": 27,
+      "code": "F27",
+      "name": "Clinical Office - Intensive Care",
+      "area_m2": 197,
+      "max_spread": 2
+    },
+    "D28": {
+      "function_id": 28,
+      "code": "F28",
+      "name": "Operation",
+      "area_m2": 706,
+      "max_spread": 3
+    },
+    "D29": {
+      "function_id": 29,
+      "code": "F29",
+      "name": "Pre Operative",
+      "area_m2": 191,
+      "max_spread": 2
+    },
+    "D30": {
+      "function_id": 30,
+      "code": "F30",
+      "name": "Post Operative",
+      "area_m2": 252,
+      "max_spread": 3
+    },
+    "D31": {
+      "function_id": 31,
+      "code": "F31",
+      "name": "Sterile Central",
+      "area_m2": 175,
+      "max_spread": 2
+    },
+    "D32": {
+      "function_id": 32,
+      "code": "F32",
+      "name": "Intensive Care (1)",
+      "area_m2": 458,
+      "max_spread": 3
+    },
+    "D33": {
+      "function_id": 33,
+      "code": "F33",
+      "name": "Intensive Care (2) - Support",
+      "area_m2": 96,
+      "max_spread": 2
+    },
+    "D34": {
+      "function_id": 34,
+      "code": "F34",
+      "name": "Polyclinic - Endoscopy",
+      "area_m2": 143,
+      "max_spread": 2
+    },
+    "D35": {
+      "function_id": 35,
+      "code": "F35",
+      "name": "Polyclinic - Expedition",
+      "area_m2": 229,
+      "max_spread": 3
+    },
+    "D36": {
+      "function_id": 36,
+      "code": "F36",
+      "name": "Polyclinic - General Somatic",
+      "area_m2": 385,
+      "max_spread": 3
+    },
+    "D37": {
+      "function_id": 37,
+      "code": "F37",
+      "name": "Polyclinic - Ophthalmology",
+      "area_m2": 104,
+      "max_spread": 2
+    },
+    "D38": {
+      "function_id": 38,
+      "code": "F38",
+      "name": "Polyclinic - Gynecology",
+      "area_m2": 81,
+      "max_spread": 2
+    },
+    "D39": {
+      "function_id": 39,
+      "code": "F39",
+      "name": "Polyclinic - Lung/Cardio",
+      "area_m2": 96,
+      "max_spread": 2
+    },
+    "D40": {
+      "function_id": 40,
+      "code": "F40",
+      "name": "Polyclinic - Mental Health and Substance Abuse Treatment",
+      "area_m2": 197,
+      "max_spread": 2
+    },
+    "D41": {
+      "function_id": 41,
+      "code": "F41",
+      "name": "Polyclinic - Injury",
+      "area_m2": 133,
+      "max_spread": 2
+    },
+    "D42": {
+      "function_id": 42,
+      "code": "F42",
+      "name": "Polyclinic - Support",
+      "area_m2": 505,
+      "max_spread": 3
+    },
+    "D43": {
+      "function_id": 43,
+      "code": "F43",
+      "name": "Polyclinic - Otorhinolaryngology",
+      "area_m2": 126,
+      "max_spread": 2
+    },
+    "D44": {
+      "function_id": 44,
+      "code": "F44",
+      "name": "Oncological day unit (1)",
+      "area_m2": 188,
+      "max_spread": 2
+    },
+    "D45": {
+      "function_id": 45,
+      "code": "F45",
+      "name": "Oncological day unit (2) - Support",
+      "area_m2": 188,
+      "max_spread": 2
+    },
+    "D46": {
+      "function_id": 46,
+      "code": "F46",
+      "name": "Education",
+      "area_m2": 455,
+      "max_spread": 3
+    },
+    "D47": {
+      "function_id": 47,
+      "code": "F47",
+      "name": "Research",
+      "area_m2": 135,
+      "max_spread": 2
+    },
+    "D48": {
+      "function_id": 48,
+      "code": "F48",
+      "name": "Bed ward - Medical (1)",
+      "area_m2": 883,
+      "max_spread": 4
+    },
+    "D49": {
+      "function_id": 49,
+      "code": "F49",
+      "name": "Bed ward - Medical (2)",
+      "area_m2": 883,
+      "max_spread": 4
+    },
+    "D50": {
+      "function_id": 50,
+      "code": "F50",
+      "name": "Bed ward - Orthopedics/Surgery",
+      "area_m2": 676,
+      "max_spread": 3
+    },
+    "D51": {
+      "function_id": 51,
+      "code": "F51",
+      "name": "Bed ward - Gynecology",
+      "area_m2": 222,
+      "max_spread": 3
+    },
+    "D52": {
+      "function_id": 52,
+      "code": "F52",
+      "name": "Patient hotel",
+      "area_m2": 401,
+      "max_spread": 3
+    },
+    "D53": {
+      "function_id": 53,
+      "code": "F53",
+      "name": "Bed ward - Children",
+      "area_m2": 398,
+      "max_spread": 3
+    },
+    "D54": {
+      "function_id": 54,
+      "code": "F54",
+      "name": "Child Habilitation",
+      "area_m2": 127,
+      "max_spread": 2
+    },
+    "D55": {
+      "function_id": 55,
+      "code": "F55",
+      "name": "Obstetrics (Delivery)",
+      "area_m2": 247,
+      "max_spread": 3
+    },
+    "D56": {
+      "function_id": 56,
+      "code": "F56",
+      "name": "Physio, Occupational therapy, Nutrition (1)",
+      "area_m2": 266,
+      "max_spread": 3
+    },
+    "D57": {
+      "function_id": 57,
+      "code": "F57",
+      "name": "Physio, Occupational therapy, Nutrition (2) - Support",
+      "area_m2": 164,
+      "max_spread": 2
+    }
+  },
+  "allocations": {
+    "alloc_1": {
+      "title": "Scenario A · Iterative floor optimization",
+      "subtitle": "Case 1 feasible solution from outputs/local_smoke_case1",
+      "source_solution": "C:\\Users\\Administrator\\Downloads\\repro_fixed\\outputs\\local_smoke_case1\\solution.json",
+      "case_instance": 1,
+      "description": "Iterative F1 -> F5 (with reruns)",
+      "stage2_objective": 13160.0,
+      "stage2_complete": true,
+      "approach": 3,
+      "neighbor_mode": "paper_manual",
+      "delta": 0.05,
+      "gamma": 0.1,
+      "area_increase_pct": 6.0
+    },
+    "alloc_2": {
+      "title": "Scenario B · Layout-neighbor feasible reference",
+      "subtitle": "Case 1 feasible solution from outputs/case1_floor5fix_check",
+      "source_solution": "C:\\Users\\Administrator\\Downloads\\repro_fixed\\outputs\\case1_floor5fix_check\\solution.json",
+      "case_instance": 1,
+      "description": "Iterative F1 -> F5 (with reruns)",
+      "stage2_objective": 11828.0,
+      "stage2_complete": true,
+      "approach": 3,
+      "neighbor_mode": "layout_neighbors",
+      "delta": 0.05,
+      "gamma": 0.1,
+      "area_increase_pct": 6.0
+    }
+  }
+}

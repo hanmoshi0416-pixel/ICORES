@@ -1,0 +1,16 @@
+{
+  "neighbor_mode": "paper_manual",
+  "neighbor_addition_policy": {
+    "automatic_additions": false,
+    "manual_visual_confirmation_required": true,
+    "basis": "same-floor locations visually immediately adjacent to the function center location",
+    "maximum_added_locations_per_center": 2,
+    "distance_matrix_role": "audit only; never sufficient by itself"
+  },
+  "expected_manual_graph": {
+    "version": "manual_neighbors_v5_154edges_20260908",
+    "edge_count": 154,
+    "adjacency_sha256": "b92f152d61125c52f00bec810a09130391aa15e5b02491420ef8b891e6e876e4"
+  },
+  "r_instance": {"area_increase_pct": 8.0}
+}

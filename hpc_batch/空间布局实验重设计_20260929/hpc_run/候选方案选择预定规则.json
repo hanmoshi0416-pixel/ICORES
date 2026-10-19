@@ -1,0 +1,16 @@
+{
+  "status": "fixed before operational evaluation; no new operational outcomes accessed",
+  "scope": "representative layouts for subsequent evaluation; not method ranking",
+  "source_phase": "formal_v2",
+  "eligible_budget_seconds": 600,
+  "methods": ["B1", "B2", "B3", "P1"],
+  "quota_per_method": 2,
+  "strata": ["historical start0", "other starts start1/start2/start3 pooled"],
+  "selection": "Within each method and stratum, lowest audited full spatial objective; tie by run_id ascending",
+  "deduplication": "Mark equal center mappings; before simulation also hash actual network/allocation input. Equivalent simulation inputs share evaluation and do not count as independent replications",
+  "additional_comparators": ["historical M0/L1", "previous thesis L2 with objective 13107"],
+  "candidates_at_most": 10,
+  "fallback_if_duplicate": "Do not fill duplicate slots by observing operational outcomes; retain source mapping",
+  "operational_status": "not executed by this spatial comparison batch",
+  "warning": "This is representative sampling, not exhaustive search of all operationally superior layouts"
+}

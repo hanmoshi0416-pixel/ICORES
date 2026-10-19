@@ -1,0 +1,13 @@
+﻿layout,area_increase_pct,status,valid,seconds,error,occupied
+historical_M0,0.0,fixed_centers_infeasible,False,0.012746095657348633,Allocation polishing stage occupied_locations was not optimal: Infeasible,
+local_A,0.0,fixed_centers_infeasible,False,0.01224207878112793,Allocation polishing stage occupied_locations was not optimal: Infeasible,
+local_D,0.0,fixed_centers_infeasible,False,0.013202905654907227,Allocation polishing stage occupied_locations was not optimal: Infeasible,
+historical_M0,4.0,fixed_centers_infeasible,False,0.01452493667602539,Allocation polishing stage occupied_locations was not optimal: Infeasible,
+local_A,4.0,fixed_centers_infeasible,False,0.012234926223754883,Allocation polishing stage occupied_locations was not optimal: Infeasible,
+local_D,4.0,fixed_centers_infeasible,False,0.013388872146606445,Allocation polishing stage occupied_locations was not optimal: Infeasible,
+historical_M0,8.0,fixed_centers_feasible,True,0.4275400638580322,,119
+local_A,8.0,fixed_centers_feasible,True,0.3957548141479492,,121
+local_D,8.0,fixed_centers_feasible,True,0.45304298400878906,,119
+historical_M0,12.0,fixed_centers_feasible,True,1.277174949645996,,115
+local_A,12.0,fixed_centers_feasible,True,0.655019998550415,,115
+local_D,12.0,fixed_centers_feasible,True,0.24414992332458496,,114

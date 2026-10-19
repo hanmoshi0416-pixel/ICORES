@@ -1,0 +1,25 @@
+﻿layout,rule,metric,paired_seed_blocks,scenarios,difference,ci95_low,ci95_high,p_signflip,favorable_mean,inference_scope,p_holm
+B1_other,distance,average_wait_min,20,5,-0.5629746625585688,-0.6965367089299751,-0.43406521272063997,5e-05,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+B1_other,distance,emergency_average_total_min,20,5,-0.6895714285714285,-0.8307080357142858,-0.5241541666666666,5e-05,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+B1_other,distance,delivery_on_time_all_generated_pct,20,5,1.2119999999999982,0.9799999999999983,1.4929999999999986,5e-05,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+B1_other,distance,average_travel_time_min,20,5,-3.6844938148959527,-3.7157221347362355,-3.6527499499372125,5e-05,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+B1_other,linear,average_wait_min,20,5,-0.06866787653803398,-0.10804362933850045,-0.028871665870741463,0.0032,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.016
+B1_other,linear,emergency_average_total_min,20,5,-0.7103452380952382,-0.8507999999999998,-0.5539005952380955,5e-05,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+B1_other,linear,delivery_on_time_all_generated_pct,20,5,0.7309999999999984,0.5719999999999991,0.9190249999999983,5e-05,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+B1_other,linear,average_travel_time_min,20,5,-3.7634025445331525,-3.795990031802923,-3.7308570889748975,5e-05,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+B2_start0,distance,average_wait_min,20,5,0.08197090517913373,0.05735826506425183,0.1053905018997937,5e-05,False,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+B2_start0,distance,emergency_average_total_min,20,5,-0.5428571428571425,-0.5586199404761893,-0.524904166666666,5e-05,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+B2_start0,distance,delivery_on_time_all_generated_pct,20,5,-0.13299999999999984,-0.22099999999999995,-0.04400000000000047,0.01065,False,paired synthetic task seeds in this fixed hospital; pointwise CI,0.03195
+B2_start0,distance,average_travel_time_min,20,5,-1.4470480092962197,-1.459006591581075,-1.4349226962514812,5e-05,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+B2_start0,linear,average_wait_min,20,5,-0.12473139235536199,-0.14629342828592765,-0.10443609302207797,5e-05,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+B2_start0,linear,emergency_average_total_min,20,5,-0.5499523809523805,-0.5587499999999996,-0.5414758928571419,5e-05,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+B2_start0,linear,delivery_on_time_all_generated_pct,20,5,-0.16800000000000054,-0.25800000000000056,-0.07800000000000068,0.0032,False,paired synthetic task seeds in this fixed hospital; pointwise CI,0.016
+B2_start0,linear,average_travel_time_min,20,5,-1.3185228298011356,-1.3312877980355244,-1.3059334072124924,5e-05,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+L2,distance,average_wait_min,20,5,-0.04325123117488078,-0.06022796660221964,-0.026005521751553858,0.00025,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.00175
+L2,distance,emergency_average_total_min,20,5,-0.002130952380951711,-0.01433392857142796,0.00851220238095322,0.73415,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.73415
+L2,distance,delivery_on_time_all_generated_pct,20,5,-0.3880000000000007,-0.5020000000000008,-0.2820000000000004,5e-05,False,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+L2,distance,average_travel_time_min,20,5,0.11394219620896981,0.08699048220682258,0.14005582997399268,5e-05,False,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+L2,linear,average_wait_min,20,5,-0.04098295213037871,-0.056878822509586556,-0.025626398349855743,0.0003,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0018
+L2,linear,emergency_average_total_min,20,5,-0.0024404761904757775,-0.004249999999999476,-0.000606845238094803,0.02005,True,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0401
+L2,linear,delivery_on_time_all_generated_pct,20,5,-0.3840000000000006,-0.5040250000000013,-0.2700000000000004,5e-05,False,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001
+L2,linear,average_travel_time_min,20,5,0.11234849935421201,0.0854478157738581,0.13870749928655512,5e-05,False,paired synthetic task seeds in this fixed hospital; pointwise CI,0.0012000000000000001

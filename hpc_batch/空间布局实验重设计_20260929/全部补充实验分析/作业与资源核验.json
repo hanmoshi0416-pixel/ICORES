@@ -1,0 +1,9 @@
+{
+  "main_array_job": 63083793,
+  "collector_job": 63083994,
+  "all_completed": true,
+  "completed_jobs": 272,
+  "allocated_cpu_hours": 15.170555555555556,
+  "maximum_job_elapsed_s": 601,
+  "note": "Allocated CPUs x actual elapsed time, not a billing statement; solver budgets are separately recorded in result.json."
+}

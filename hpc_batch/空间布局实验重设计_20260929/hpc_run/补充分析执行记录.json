@@ -1,0 +1,136 @@
+{
+  "complete": true,
+  "counts": {
+    "E03": 12,
+    "E07": 42,
+    "E08": 30,
+    "E09": 150,
+    "E10": 20,
+    "E11": 18
+  },
+  "audited_spatial_solutions": 204,
+  "stress_runs": 400,
+  "stress_failed_tasks": 14025,
+  "all_capacity_and_permissions_valid": true,
+  "E03_mean_difference": {
+    "P1": -300.6666666666667,
+    "B3": 990.75
+  },
+  "E07_states": {
+    "fixed_0": {
+      "proven_infeasible": 3
+    },
+    "fixed_4": {
+      "proven_infeasible": 3
+    },
+    "fixed_6": {
+      "proven_infeasible": 3
+    },
+    "fixed_7": {
+      "proven_infeasible": 3
+    },
+    "fixed_8": {
+      "feasible": 3
+    },
+    "fixed_10": {
+      "feasible": 3
+    },
+    "fixed_12": {
+      "feasible": 3
+    },
+    "free_0": {
+      "proven_infeasible": 3
+    },
+    "free_4": {
+      "proven_infeasible": 3
+    },
+    "free_6": {
+      "feasible": 3
+    },
+    "free_7": {
+      "feasible": 3
+    },
+    "free_8": {
+      "feasible": 3
+    },
+    "free_10": {
+      "feasible": 3
+    },
+    "free_12": {
+      "feasible": 3
+    }
+  },
+  "E08": {
+    "single": {
+      "runs": 10,
+      "feasible": 0,
+      "mean_candidates": 1.0,
+      "cuts": 0
+    },
+    "multiple": {
+      "runs": 10,
+      "feasible": 0,
+      "mean_candidates": 5.0,
+      "cuts": 0
+    },
+    "diagnostic": {
+      "runs": 10,
+      "feasible": 0,
+      "mean_candidates": 5.0,
+      "cuts": 50
+    }
+  },
+  "E09_proved": 20,
+  "E11": {
+    "0": {
+      "mean_objective": 13670.0,
+      "actual_moves": [
+        0,
+        0,
+        0
+      ]
+    },
+    "4": {
+      "mean_objective": 13306.666666666666,
+      "actual_moves": [
+        4,
+        4,
+        4
+      ]
+    },
+    "8": {
+      "mean_objective": 13246.0,
+      "actual_moves": [
+        8,
+        8,
+        8
+      ]
+    },
+    "12": {
+      "mean_objective": 13177.0,
+      "actual_moves": [
+        12,
+        12,
+        12
+      ]
+    },
+    "16": {
+      "mean_objective": 12901.333333333334,
+      "actual_moves": [
+        16,
+        16,
+        16
+      ]
+    },
+    "unlimited": {
+      "mean_objective": 12626.333333333334,
+      "actual_moves": [
+        20,
+        25,
+        23
+      ]
+    }
+  },
+  "protocol_sha256": "14ff4148914fc82517e58acc12ad338dfb6d280e4506123f19c560fa925af333",
+  "analysis_source_sha256": "2ad15c86031063cffcd9476f128de1974ee4cbf28bac83f8ced3e9e0623e9657"
+}

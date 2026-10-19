@@ -1,0 +1,607 @@
+{
+  "prior": {
+    "1:LOC:L25|1:PORT:EMERGENCY_ENTRANCE": {
+      "utilization": 0.0025700231481481485
+    },
+    "1:COR:CN_auto_01|1:LOC:L25": {
+      "utilization": 0.019275173611111113
+    },
+    "1:COR:CN_auto_01|1:COR:CN_auto_04": {
+      "utilization": 0.006853395061728395
+    },
+    "1:COR:CN_auto_04|1:COR:CN_top_bar_right": {
+      "utilization": 0.01370679012345679
+    },
+    "1:COR:CN_top_bar_right|1:LOC:L7": {
+      "utilization": 0.007710069444444443
+    },
+    "1:LOC:L7|1:LOC:L8": {
+      "utilization": 0.030824722222222222
+    },
+    "1:LOC:L11|1:LOC:L8": {
+      "utilization": 0.018361249999999996
+    },
+    "1:COR:CN_hub_right|1:LOC:L11": {
+      "utilization": 0.05101336805555556
+    },
+    "1:COR:CN_hex_right|1:COR:CN_hub_right": {
+      "utilization": 0.07234745370370371
+    },
+    "1:COR:CN_hex_left|1:COR:CN_hex_right": {
+      "utilization": 0.020839120370370362
+    },
+    "1:COR:CN_elevator_left_mid|1:COR:CN_hex_left": {
+      "utilization": 0.031246428571428564
+    },
+    "1:COR:CN_elevator_left_mid|1:ELEVATOR:E1": {
+      "utilization": 0.04365416666666667
+    },
+    "1:ELEVATOR:E1|2:ELEVATOR:E1": {
+      "utilization": 0.23520347222222213
+    },
+    "2:COR:C24|2:ELEVATOR:E1": {
+      "utilization": 0.01955972222222223
+    },
+    "2:COR:C21|2:COR:C24": {
+      "utilization": 0.025119047619047614
+    },
+    "2:COR:C20|2:COR:C21": {
+      "utilization": 0.046712577160493825
+    },
+    "2:COR:C20|2:LOC:L43": {
+      "utilization": 0.06960815972222222
+    },
+    "2:COR:C20|2:COR:C5": {
+      "utilization": 0.012136882716049381
+    },
+    "2:COR:C4|2:COR:C5": {
+      "utilization": 0.0012607253086419753
+    },
+    "2:COR:C4|2:LOC:L32": {
+      "utilization": 0.002836631944444444
+    },
+    "2:LOC:L29|2:LOC:L32": {
+      "utilization": 0.014835833333333333
+    },
+    "1:LOC:L3|1:PORT:STAFF_ENTRANCE": {
+      "utilization": 0.0026302083333333334
+    },
+    "1:LOC:L3|1:LOC:L9": {
+      "utilization": 0.04434305555555555
+    },
+    "1:LOC:L11|1:LOC:L9": {
+      "utilization": 0.022759722222222223
+    },
+    "1:COR:CN_elevator_right_mid|1:COR:CN_hex_right": {
+      "utilization": 0.03742886904761905
+    },
+    "1:COR:CN_elevator_right_mid|1:ELEVATOR:E3": {
+      "utilization": 0.03172083333333334
+    },
+    "1:ELEVATOR:E3|4:ELEVATOR:E3": {
+      "utilization": 0.28090624999999997
+    },
+    "4:COR:C6|4:ELEVATOR:E3": {
+      "utilization": 0.015394166666666667
+    },
+    "4:COR:C6|4:COR:C9": {
+      "utilization": 0.015018452380952379
+    },
+    "4:COR:C10|4:COR:C9": {
+      "utilization": 0.03639714506172839
+    },
+    "4:COR:C10|4:LOC:L83": {
+      "utilization": 0.016845486111111113
+    },
+    "4:LOC:L72|4:LOC:L83": {
+      "utilization": 0.05916736111111112
+    },
+    "4:COR:C8|4:COR:C9": {
+      "utilization": 0.04008109567901234
+    },
+    "4:COR:C5|4:COR:C8": {
+      "utilization": 0.0068287698412698395
+    },
+    "4:COR:C5|4:ELEVATOR:E1": {
+      "utilization": 0.004277777777777777
+    },
+    "1:ELEVATOR:E1|4:ELEVATOR:E1": {
+      "utilization": 0.10694444444444443
+    },
+    "1:COR:CN_hex_left|1:COR:CN_hub_left": {
+      "utilization": 0.041141358024691356
+    },
+    "1:COR:CN_hub_left|1:LOC:L17": {
+      "utilization": 0.09609071180555555
+    },
+    "4:LOC:L71|4:LOC:L72": {
+      "utilization": 0.00629375
+    },
+    "4:LOC:L71|4:LOC:L75": {
+      "utilization": 0.007692361111111112
+    },
+    "4:LOC:L75|4:LOC:L78": {
+      "utilization": 0.005736041666666667
+    },
+    "4:LOC:L73|4:LOC:L78": {
+      "utilization": 0.0014054166666666666
+    },
+    "1:LOC:L5|1:PORT:SERVICE_ENTRANCE": {
+      "utilization": 0.011381944444444443
+    },
+    "1:COR:CN_hub_left|1:LOC:L5": {
+      "utilization": 0.1798841145833334
+    },
+    "1:LOC:L15|1:LOC:L17": {
+      "utilization": 0.08473388888888891
+    },
+    "1:LOC:L15|1:PORT:PHARMACY": {
+      "utilization": 0.010155092592592594
+    },
+    "1:LOC:L15|1:LOC:L21": {
+      "utilization": 0.142504375
+    },
+    "1:LOC:L21|1:LOC:L23": {
+      "utilization": 0.08775291666666668
+    },
+    "1:COR:CN_hub_right|1:LOC:L23": {
+      "utilization": 0.09207230902777779
+    },
+    "1:ELEVATOR:E3|3:ELEVATOR:E3": {
+      "utilization": 0.1969472222222222
+    },
+    "2:LOC:L29|2:LOC:L35": {
+      "utilization": 0.02502604166666667
+    },
+    "3:COR:C12|3:ELEVATOR:E3": {
+      "utilization": 0.012030694444444448
+    },
+    "3:COR:C12|3:COR:C15": {
+      "utilization": 0.015134126984126986
+    },
+    "3:COR:C15|3:COR:C16": {
+      "utilization": 0.016212461419753087
+    },
+    "2:COR:C20|2:LOC:L31": {
+      "utilization": 0.012697395833333337
+    },
+    "3:COR:C16|3:COR:C31": {
+      "utilization": 0.018868248456790124
+    },
+    "2:LOC:L35|2:LOC:L37": {
+      "utilization": 0.018589861111111113
+    },
+    "4:LOC:L81|4:LOC:L83": {
+      "utilization": 0.03444208333333334
+    },
+    "2:COR:C23|2:LOC:L37": {
+      "utilization": 0.020827517361111113
+    },
+    "2:COR:C21|2:COR:C22": {
+      "utilization": 0.038161419753086415
+    },
+    "2:COR:C22|2:COR:C23": {
+      "utilization": 0.006578086419753087
+    },
+    "2:COR:C22|2:COR:C25": {
+      "utilization": 0.011499801587301588
+    },
+    "4:COR:C6|4:ELEVATOR:E4": {
+      "utilization": 0.0036231944444444445
+    },
+    "2:COR:C25|2:ELEVATOR:E4": {
+      "utilization": 0.004759444444444445
+    },
+    "3:COR:C30|3:COR:C31": {
+      "utilization": 0.0007970293209876544
+    },
+    "1:ELEVATOR:E4|2:ELEVATOR:E4": {
+      "utilization": 0.04680000000000001
+    },
+    "1:ELEVATOR:E4|4:ELEVATOR:E4": {
+      "utilization": 0.070559375
+    },
+    "3:COR:C29|3:COR:C30": {
+      "utilization": 0.0010863040123456791
+    },
+    "3:COR:C29|3:LOC:L65": {
+      "utilization": 0.01218125
+    },
+    "1:COR:CN_elevator_right_mid|1:ELEVATOR:E4": {
+      "utilization": 0.01389347222222222
+    },
+    "1:COR:CN_auto_06|1:COR:CN_hub_right": {
+      "utilization": 0.11836820987654319
+    },
+    "1:COR:CN_auto_06|1:COR:CN_bottom_inner_left_floor1": {
+      "utilization": 0.047568132716049386
+    },
+    "1:COR:CN_bottom_inner_left_floor1|1:LOC:L13": {
+      "utilization": 0.019133593749999997
+    },
+    "1:LOC:L13|1:LOC:L15": {
+      "utilization": 0.09560041666666667
+    },
+    "1:LOC:L15|1:LOC:L3": {
+      "utilization": 0.17470881944444444
+    },
+    "3:LOC:L53|3:LOC:L56": {
+      "utilization": 0.05003541666666667
+    },
+    "3:COR:C13|3:LOC:L56": {
+      "utilization": 0.10639288194444445
+    },
+    "3:COR:C13|3:COR:C14": {
+      "utilization": 0.05150717592592593
+    },
+    "2:LOC:L35|2:LOC:L38": {
+      "utilization": 0.010255
+    },
+    "1:LOC:L3|1:LOC:L6": {
+      "utilization": 0.06741020833333333
+    },
+    "3:COR:C14|3:COR:C15": {
+      "utilization": 0.05134803240740741
+    },
+    "1:COR:CN_bottom_inner_left_floor1|1:LOC:L18": {
+      "utilization": 0.019458333333333334
+    },
+    "1:LOC:L6|1:PORT:WASTE_EXIT": {
+      "utilization": 0.008374074074074074
+    },
+    "3:COR:C12|3:ELEVATOR:E4": {
+      "utilization": 0.005538055555555556
+    },
+    "1:ELEVATOR:E4|3:ELEVATOR:E4": {
+      "utilization": 0.08177621527777777
+    },
+    "3:LOC:L61|3:LOC:L67": {
+      "utilization": 0.027618472222222225
+    },
+    "1:ELEVATOR:E3|2:ELEVATOR:E3": {
+      "utilization": 0.09038125000000001
+    },
+    "2:COR:C25|2:ELEVATOR:E3": {
+      "utilization": 0.010226805555555553
+    },
+    "3:LOC:L61|3:LOC:L63": {
+      "utilization": 0.016265
+    },
+    "2:COR:C23|2:COR:C38": {
+      "utilization": 0.01202361111111111
+    },
+    "3:COR:C13|3:LOC:L63": {
+      "utilization": 0.027408333333333337
+    },
+    "3:COR:C11|3:COR:C14": {
+      "utilization": 0.02490089285714286
+    },
+    "3:COR:C11|3:ELEVATOR:E2": {
+      "utilization": 0.010235555555555559
+    },
+    "2:ELEVATOR:E2|3:ELEVATOR:E2": {
+      "utilization": 0.15353333333333335
+    },
+    "2:COR:C37|2:COR:C38": {
+      "utilization": 0.0047885802469135805
+    },
+    "2:COR:C24|2:ELEVATOR:E2": {
+      "utilization": 0.015606944444444448
+    },
+    "2:COR:C36|2:COR:C37": {
+      "utilization": 0.0005373456790123458
+    },
+    "2:COR:C36|2:LOC:L44": {
+      "utilization": 0.007040624999999998
+    },
+    "3:LOC:L67|3:LOC:L69": {
+      "utilization": 0.01718597222222222
+    },
+    "2:ELEVATOR:E3|4:ELEVATOR:E3": {
+      "utilization": 0.054194444444444434
+    },
+    "3:COR:C16|3:LOC:L69": {
+      "utilization": 0.03550555555555556
+    },
+    "3:COR:C30|3:LOC:L68": {
+      "utilization": 0.004556076388888889
+    },
+    "3:LOC:L68|3:LOC:L69": {
+      "utilization": 0.007958472222222223
+    },
+    "1:LOC:L26|1:PORT:MAIN_ENTRANCE": {
+      "utilization": 0.015506944444444441
+    },
+    "1:LOC:L26|1:LOC:L3": {
+      "utilization": 0.15849791666666668
+    },
+    "4:LOC:L75|4:LOC:L77": {
+      "utilization": 0.0011562500000000002
+    },
+    "2:LOC:L38|2:PORT:BLOOD_BANK": {
+      "utilization": 0.00022569444444444457
+    },
+    "2:COR:C7|2:LOC:L38": {
+      "utilization": 0.0398236111111111
+    },
+    "1:LOC:L3|1:LOC:L5": {
+      "utilization": 0.10542527777777778
+    },
+    "4:LOC:L74|4:LOC:L77": {
+      "utilization": 0.002023888888888889
+    },
+    "2:COR:C6|2:COR:C7": {
+      "utilization": 0.007735493827160493
+    },
+    "2:COR:C5|2:COR:C6": {
+      "utilization": 0.026300617283950622
+    },
+    "1:ELEVATOR:E1|5:ELEVATOR:E1": {
+      "utilization": 0.07037500000000002
+    },
+    "3:COR:C13|3:COR:C27": {
+      "utilization": 0.03608742283950617
+    },
+    "5:COR:C6|5:ELEVATOR:E1": {
+      "utilization": 0.0029527777777777777
+    },
+    "5:COR:C6|5:ELEVATOR:E2": {
+      "utilization": 0.0042052777777777765
+    },
+    "4:COR:C5|4:ELEVATOR:E2": {
+      "utilization": 0.005282500000000001
+    },
+    "5:COR:C11|5:ELEVATOR:E2": {
+      "utilization": 0.010720337301587302
+    },
+    "2:ELEVATOR:E2|4:ELEVATOR:E2": {
+      "utilization": 0.10565
+    },
+    "5:COR:C11|5:LOC:L87": {
+      "utilization": 0.005706076388888889
+    },
+    "3:COR:C27|3:COR:C28": {
+      "utilization": 0.014801080246913585
+    },
+    "3:COR:C28|3:COR:C29": {
+      "utilization": 0.00845401234567901
+    },
+    "4:COR:C7|4:LOC:L77": {
+      "utilization": 0.0015453125
+    },
+    "4:COR:C7|4:COR:C8": {
+      "utilization": 0.000534182098765432
+    },
+    "3:ELEVATOR:E3|4:ELEVATOR:E3": {
+      "utilization": 0.013250000000000001
+    },
+    "1:ELEVATOR:E1|3:ELEVATOR:E1": {
+      "utilization": 0.4272465277777777
+    },
+    "2:LOC:L41|2:LOC:L43": {
+      "utilization": 0.01569027777777778
+    },
+    "2:LOC:L41|2:LOC:L44": {
+      "utilization": 0.024919722222222225
+    },
+    "3:COR:C11|3:ELEVATOR:E1": {
+      "utilization": 0.024625000000000005
+    },
+    "2:ELEVATOR:E1|5:ELEVATOR:E1": {
+      "utilization": 0.015173611111111106
+    },
+    "2:COR:C23|2:LOC:L49": {
+      "utilization": 0.02032100694444445
+    },
+    "2:LOC:L46|2:LOC:L49": {
+      "utilization": 0.010046666666666669
+    },
+    "3:LOC:L54|3:LOC:L56": {
+      "utilization": 0.023892916666666666
+    },
+    "1:LOC:L26|1:LOC:L9": {
+      "utilization": 0.008981249999999998
+    },
+    "3:LOC:L54|3:LOC:L57": {
+      "utilization": 0.010899999999999998
+    },
+    "2:ELEVATOR:E1|3:ELEVATOR:E1": {
+      "utilization": 0.04893750000000001
+    },
+    "4:LOC:L75|4:LOC:L81": {
+      "utilization": 0.00405375
+    },
+    "4:LOC:L72|4:LOC:L81": {
+      "utilization": 0.002395138888888889
+    },
+    "1:ELEVATOR:E2|2:ELEVATOR:E2": {
+      "utilization": 0.0013333333333333335
+    },
+    "1:COR:CN_elevator_left_mid|1:ELEVATOR:E2": {
+      "utilization": 8.888888888888887e-05
+    },
+    "1:ELEVATOR:E3|5:ELEVATOR:E3": {
+      "utilization": 0.029575
+    },
+    "5:COR:C9|5:ELEVATOR:E3": {
+      "utilization": 0.0012525
+    },
+    "5:COR:C8|5:COR:C9": {
+      "utilization": 0.0007312500000000001
+    },
+    "5:COR:C7|5:COR:C8": {
+      "utilization": 0.005302546296296296
+    },
+    "5:COR:C6|5:COR:C7": {
+      "utilization": 0.0007312500000000001
+    },
+    "3:COR:C28|3:LOC:L70": {
+      "utilization": 0.008289930555555556
+    },
+    "2:LOC:L41|2:LOC:L47": {
+      "utilization": 0.009071388888888891
+    },
+    "2:LOC:L47|2:LOC:L49": {
+      "utilization": 0.005012916666666667
+    },
+    "1:LOC:L13|1:PORT:MORGUE": {
+      "utilization": 0.00017037037037037042
+    },
+    "1:LOC:L15|1:LOC:L18": {
+      "utilization": 0.0016333333333333332
+    }
+  },
+  "records": [
+    {
+      "scenario": "baseline",
+      "seed": 70001,
+      "task_sha256": "0dcfe7bce606ca4be0069881e635eaa4a9f3acbd82807c09e517f7069cfd7029",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "baseline",
+      "seed": 70002,
+      "task_sha256": "a3fff3268ef69d553b1c5da95bfba0b9720d4654f27885246a6af6fa36e22a82",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "baseline",
+      "seed": 70003,
+      "task_sha256": "aacf4c419e561a8be1bb39e2c0616d3b6b7990ed2627e6fc31bf2f96b9f4f3bc",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "baseline",
+      "seed": 70004,
+      "task_sha256": "c14d7e23d2319b2ffd11bebf08d608a986707ecc0958f5ef964cd7695272aa58",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "baseline",
+      "seed": 70005,
+      "task_sha256": "1c52b9edd5edcc8fbbf414d40c742edd01e1d71044ed0d4d5a4b217948ab806a",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "outpatient_peak",
+      "seed": 70001,
+      "task_sha256": "827cf0d541841f184ed025ace7d85f350906ba5e168c355cace94698c0b1a179",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "outpatient_peak",
+      "seed": 70002,
+      "task_sha256": "bbe440b7c0548dec2c47ef47cb84b8498dd4d03b9199723eeb97aaa8a158334d",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "outpatient_peak",
+      "seed": 70003,
+      "task_sha256": "3f61a18780294aace6d24aca7b95216d243ed34058d6b351d899647eeb19a69d",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "outpatient_peak",
+      "seed": 70004,
+      "task_sha256": "76dac433d0bc6a56479531a3fe4c34e0607c0ae92f330b54e3ea3b0f97594b33",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "outpatient_peak",
+      "seed": 70005,
+      "task_sha256": "cb8a5ed1a905a6185211e82878c9f80a5c3cde558f4f44b341c76c794bdd236e",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "emergency_surge",
+      "seed": 70001,
+      "task_sha256": "bb5ffa89d38dc774f7b0a2cb081c4c0a25798919ef4ef592269097ba8ef6de20",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "emergency_surge",
+      "seed": 70002,
+      "task_sha256": "45c4f4ceaab9c024a7b549189772477bf46ab6769a8a0ff337ff24795e3e07c9",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "emergency_surge",
+      "seed": 70003,
+      "task_sha256": "3ae2a36e5ccc311505f9a2b081dce1ef2076384ef540b0a376ff3ebddc061859",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "emergency_surge",
+      "seed": 70004,
+      "task_sha256": "ab1fe69a62ff952ccbe6f887de970552147c4b9cfff22d4b66ec6d0302e72872",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "emergency_surge",
+      "seed": 70005,
+      "task_sha256": "004de192698f594c533ee9ba5e0f06dc81066c747e8563ff4b997340413a801e",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "logistics_stress",
+      "seed": 70001,
+      "task_sha256": "7cab6ec5b42b2117a0ae289aff70249942da27a776fe18cf586948966dab681b",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "logistics_stress",
+      "seed": 70002,
+      "task_sha256": "7f0de08e2ef54c7c17be17f5008c39eded02625eb1f726a5a907f85707c5c281",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "logistics_stress",
+      "seed": 70003,
+      "task_sha256": "f077772421984582c89ff0d93177ebf557843df4a91e7f6c152b576adac44cd5",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "logistics_stress",
+      "seed": 70004,
+      "task_sha256": "905cec0c7994495b648a5f69420de645d68390688ce7bcf943ead7021fa83731",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "logistics_stress",
+      "seed": 70005,
+      "task_sha256": "7abe19a4cb6f90f2fe40f37cc3bb06eb630294bb734c293345a4db9622882a53",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "infection_control",
+      "seed": 70001,
+      "task_sha256": "b7dc3d6848638791bfe6554285286cbca4e62dd49e9459b1212acede84bd699a",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "infection_control",
+      "seed": 70002,
+      "task_sha256": "4d50b25dbb5dd8639521aed43226dbdcab85ef86f68827cb9a48e415d982358f",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "infection_control",
+      "seed": 70003,
+      "task_sha256": "a271022f19cdf2bbcdf49b45a5df056b050a492e66cae24c6a700a340e41fbeb",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "infection_control",
+      "seed": 70004,
+      "task_sha256": "fb0a9294531972cdec41da919a2d1161bfc646dacb6def780b513c2b17ddd282",
+      "completion_rate_pct": 100.0
+    },
+    {
+      "scenario": "infection_control",
+      "seed": 70005,
+      "task_sha256": "68197482dd4435edd62ba4939376f983b0a20bbed0e7a0afdd1ba6c828d138d2",
+      "completion_rate_pct": 100.0
+    }
+  ],
+  "protocol_sha256": "42a6a13181bb1098a580272c3c4aede3bd464fbce293be7059ecdbdef6d836ea"
+}

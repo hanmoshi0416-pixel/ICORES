@@ -1,0 +1,15 @@
+{
+  "method": "B2",
+  "seed": 203,
+  "budget_s": 600.0,
+  "wall_s": 600.1924837538972,
+  "initial_objective": 15678,
+  "final_objective": 13722,
+  "improvement_pct": 12.476081132797551,
+  "changed_centers": 20,
+  "iterations": 34,
+  "accepted": 2,
+  "peak_rss_mb": 637.04296875,
+  "valid": true,
+  "phase": "formal_v2"
+}

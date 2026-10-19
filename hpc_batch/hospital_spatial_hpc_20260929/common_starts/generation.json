@@ -1,0 +1,56 @@
+[
+  {
+    "start": 1,
+    "seed": 7101,
+    "objective": 15678,
+    "attempts": [
+      {
+        "attempt": 0,
+        "floor": 1,
+        "status": "Optimal",
+        "wall_s": 5.768745082998066,
+        "audit": {
+          "valid": true,
+          "violations": [],
+          "objective": 15678
+        }
+      }
+    ]
+  },
+  {
+    "start": 2,
+    "seed": 7102,
+    "objective": 15618,
+    "attempts": [
+      {
+        "attempt": 0,
+        "floor": 2,
+        "status": "Optimal",
+        "wall_s": 1.5386194169986993,
+        "audit": {
+          "valid": true,
+          "violations": [],
+          "objective": 15618
+        }
+      }
+    ]
+  },
+  {
+    "start": 3,
+    "seed": 7103,
+    "objective": 14480,
+    "attempts": [
+      {
+        "attempt": 0,
+        "floor": 3,
+        "status": "Optimal",
+        "wall_s": 11.24687741699745,
+        "audit": {
+          "valid": true,
+          "violations": [],
+          "objective": 14480
+        }
+      }
+    ]
+  }
+]

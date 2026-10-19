@@ -1,0 +1,12 @@
+{
+  "nodes": 266,
+  "edges": 449,
+  "graph_sha256": "449b47c48602afce9bd88e6c98d8843342824bd58fb8952ccfbd91ce59e60cd3",
+  "artifact_edge_set_equal": true,
+  "policy_distance_difference": {
+    "P": 0,
+    "S": 3010,
+    "M": 5522,
+    "W": 5728
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "method": "B2",
+  "seed": 201,
+  "budget_s": 600.0,
+  "threads": 2,
+  "group_size": 6,
+  "start": "/lustre/home/acct-bohan.feng/bohan.feng/hospital_spatial_runs/20260929/hospital_spatial_hpc_20260929/common_starts/start0.json",
+  "start_sha256": "086d97867f1a08ee32efca3eef8f1ca91bbbb357f6482068d6da656391580098",
+  "code_sha256": "be82454ffcea7cc5ddbd6afab294175f5ec60dfcc195a8d2d7a28273b1033a34",
+  "solver": "1.15.1",
+  "python": "3.12.2 | packaged by Anaconda, Inc. | (main, Feb 27 2024, 17:35:02) [GCC 11.2.0]",
+  "platform": "Linux-4.18.0-372.75.1.1.kos5.x86_64-x86_64-with-glibc2.28",
+  "hostname": "cas084.pi.sjtu.edu.cn",
+  "purpose": "formal_v2",
+  "area_increase_pct": 8,
+  "timing": "after common input load and initial audit; includes per-method model build, solve and candidate audit",
+  "fixed_floor_assignment": true,
+  "subproblem_gap_is_not_global": true,
+  "iteration_cap": null,
+  "version": "development_v2_time_budget"
+}

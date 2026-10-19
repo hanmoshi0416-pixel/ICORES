@@ -1,0 +1,3 @@
+﻿layout,valid,violations,efficiency,hinge,source_status,source_gap
+M0_historical_warm_start,True,0,208858.33046249894,0.0,TimeLimit,0.5447695683979518
+M2_historical_reference,True,0,195126.2898785152,0.0,Optimal,0.009302905360341056

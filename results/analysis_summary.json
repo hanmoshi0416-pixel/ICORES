@@ -1,0 +1,21 @@
+{
+  "runs": 1760,
+  "layouts": [
+    "as_built",
+    "full_A",
+    "full_B",
+    "full_C",
+    "full_D",
+    "historical_M0",
+    "historical_M2",
+    "local_A",
+    "local_B",
+    "local_C",
+    "local_D"
+  ],
+  "base_runs": 1100,
+  "paired_rows": 385,
+  "figures": 22,
+  "max_route_violations": 0,
+  "min_completion": 59.9
+}

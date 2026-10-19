@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""E07 - Stress suite and capacity sweep (压力套件与容量扫描)
+
+Paper:  Section 6.6; Suppl. Table A.1 (rows 8 and 11)
+Thesis: 表7-9 压力试验失败原因; 表7-10 一致性核查; 补充实验 E10
+Engine: scripts/research.py simulate (stress conditions) and completion_suite group E10
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import _common as C
+
+def main():
+    return C.batch("research.py", "simulate")
+
+if __name__ == "__main__":
+    raise SystemExit(main())

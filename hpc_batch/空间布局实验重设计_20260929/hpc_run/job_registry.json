@@ -1,0 +1,114 @@
+{
+  "remote_root": "/lustre/home/acct-bohan.feng/bohan.feng/hospital_spatial_runs/20260929/hospital_spatial_hpc_20260929",
+  "login_host": "pilogin.hpc.sjtu.edu.cn",
+  "transfer_host": "data.hpc.sjtu.edu.cn",
+  "package_sha256": "6132505489ec8d49c12f095f29cb9f6e0b57b1591bbc9a4672a68a94d7f9885a",
+  "jobs": [
+    {
+      "id": 63072474,
+      "purpose": "environment installation and small-instance validation",
+      "partition": "debug",
+      "cpus": 2,
+      "mem_gb": 8,
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_s": 26
+    },
+    {
+      "id": 63072751,
+      "purpose": "single CPU development validation",
+      "partition": "cpu",
+      "cpus": 2,
+      "mem_gb": 8,
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "final_objective": 13046
+    },
+    {
+      "id": 63076345,
+      "purpose": "96 formal spatial comparisons",
+      "partition": "cpu",
+      "cpus": 2,
+      "mem_gb": 8,
+      "concurrency": 32,
+      "status": "COMPLETED",
+      "tasks": 96,
+      "exit_code": "0:0"
+    },
+    {
+      "id": 63079756,
+      "purpose": "collect formal outputs after array completion",
+      "partition": "cpu",
+      "cpus": 1,
+      "mem_gb": 4,
+      "dependency": "afterany:63076345",
+      "status": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "id": 63083475,
+      "purpose": "operation protocol v1",
+      "status": "COMPLETED"
+    },
+    {
+      "id": 63083476,
+      "purpose": "validation v1 with missing emergency metric",
+      "status": "COMPLETED_NOT_USABLE"
+    },
+    {
+      "id": 63083478,
+      "purpose": "selection blocked by null emergency metric",
+      "status": "FAILED"
+    },
+    {
+      "id": 63083479,
+      "purpose": "dependent test v1, never started",
+      "status": "CANCELLED"
+    },
+    {
+      "id": 63083543,
+      "purpose": "dependent collection v1, never started",
+      "status": "CANCELLED"
+    },
+    {
+      "id": 63083563,
+      "purpose": "operation protocol v2 metric fix",
+      "status": "COMPLETED"
+    },
+    {
+      "id": 63083564,
+      "purpose": "training and validation v2",
+      "status": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "id": 63083575,
+      "purpose": "freeze layout selection",
+      "status": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "id": 63083576,
+      "purpose": "held-out test v2",
+      "status": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "id": 63083579,
+      "purpose": "operational evidence collection",
+      "status": "COMPLETED",
+      "exit_code": "0:0"
+    }
+  ],
+  "note": "Actual terminal status required for each task; no credentials stored",
+  "updated_at": "2026-09-28T17:48:28.489133+00:00",
+  "formal_download_sha256": "06156f5e5f682bbb490f1be37b6f25590fa9f05dbd95f2ca5beb4d1ce9b8e207",
+  "formal_recomputed_valid": 96,
+  "operational_download_sha256": "ecb7129da012a39a8c69e6e5b7cedb7545db4e937548f635236e43579e6d9125",
+  "accepted_simulations": {
+    "training": 250,
+    "validation": 1000,
+    "test": 800
+  },
+  "queue_empty_after_completion": true
+}

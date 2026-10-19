@@ -1,0 +1,8 @@
+{
+  "seed": 805,
+  "type": "emergency_patient",
+  "n": 70,
+  "exact_mean": 48.24285714285714,
+  "engine_rounded_mean": 48.24,
+  "passed": true
+}

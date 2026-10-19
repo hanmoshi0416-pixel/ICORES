@@ -1,0 +1,17 @@
+# Core local / HPC environment
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+pulp>=2.7,<4
+shapely==2.1.2  # Chapter 8 polygon merge/split renderer
+
+# Optional but recommended on the licensed supercomputer environment.
+# Do not include or upload a personal gurobi.lic file.
+# gurobipy>=10.0
+
+# Reproducible research pipeline; use requirements-lock.txt for this batch.
+highspy>=1.15
+gurobipy>=13
+scipy>=1.10
+pytest>=8
+psutil>=6

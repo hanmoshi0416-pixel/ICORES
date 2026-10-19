@@ -1,0 +1,11 @@
+﻿name,centers_equal,metrics_equal,run_count
+local_A,True,True,2
+M0_historical_warm_start,True,True,2
+full_D,True,True,2
+full_C,True,True,2
+full_B,True,True,2
+M2_historical_reference,True,True,2
+full_A,True,True,2
+local_D,True,True,2
+local_C,True,True,2
+local_B,True,True,2

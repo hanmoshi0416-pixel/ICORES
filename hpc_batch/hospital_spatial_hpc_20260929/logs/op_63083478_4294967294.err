@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/lustre/home/acct-bohan.feng/bohan.feng/hospital_spatial_runs/20260929/hospital_spatial_hpc_20260929/operations/run.py", line 164, in <module>
+    if a.phase in ['prepare','select']:globals()[a.phase]()
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/lustre/home/acct-bohan.feng/bohan.feng/hospital_spatial_runs/20260929/hospital_spatial_hpc_20260929/operations/run.py", line 137, in select
+    means[c['id']]={key:float(np.mean([r[key] for r in rr])) for key in p['endpoints']}
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lustre/home/acct-bohan.feng/bohan.feng/hospital_spatial_runs/20260929/hospital_spatial_hpc_20260929/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 3862, in mean
+    return _methods._mean(a, axis=axis, dtype=dtype,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lustre/home/acct-bohan.feng/bohan.feng/hospital_spatial_runs/20260929/hospital_spatial_hpc_20260929/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py", line 132, in _mean
+    ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'NoneType'

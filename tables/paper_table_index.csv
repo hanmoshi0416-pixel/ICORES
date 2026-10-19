@@ -1,0 +1,24 @@
+﻿table,title,source,status
+T01,研究范围与关键假设,原论文初稿说明性表格；须按新协议同步,说明性初稿；非新增实验结论
+T02,相关研究与本文研究范围对照,原论文初稿说明性表格；须按新协议同步,说明性初稿；非新增实验结论
+T06,主要集合 参数与变量,原论文初稿说明性表格；须按新协议同步,说明性初稿；非新增实验结论
+T07,主要约束来源与状态,原论文初稿说明性表格；须按新协议同步,说明性初稿；非新增实验结论
+T08,细任务与优化类别,src/mf_hflp/constants.py; sim/scenarios.py；细policy以源码为准,已生成；范围见注释
+T11,静态与运行指标口径,原论文初稿说明性表格；须按新协议同步,说明性初稿；非新增实验结论
+T23,工程应用条件与审核,原论文初稿说明性表格；须按新协议同步,说明性初稿；非新增实验结论
+T03,贡献与证据分级,results/; tests/,已生成；范围见注释
+T04,场景规模与面积,data/base/；面积按+8%配置，非现场改造量,已生成；范围见注释
+T05,输入数据与哈希,manifests/frozen_inputs_and_code.json,已生成；范围见注释
+T09,交通边参数,冻结网络；capacity为原合成容量，hazard仅数值权重,已生成；范围见注释
+T10,正式批次配置,results/frozen/config.json,已生成；范围见注释
+T12,消融配置,同一组内需求/可行域一致；full与local不直接混比,已生成；范围见注释
+T13,小实例正确性,tables/small_correctness.csv,已生成；范围见注释
+T14,环境与版本,manifests/environment.json,已生成；范围见注释
+T15,求解状态界与效率,tables/solver_results.csv；串行重复另见efficiency_serial_repeats.csv,已生成；范围见注释
+T16,筛选覆盖与质量,完整OD覆盖；质量/时间另见technical_sensitivity.csv,已生成；范围见注释
+T17,固定中心分配整理,tables/polishing.csv；本批已整理初解多为幂等检查,已生成；范围见注释
+T18,消融与敏感性,技术实例；完整运行配对另见T20,已生成；范围见注释
+T19,运行记录计数,别名非独立样本；训练/测试种子分离,已生成；范围见注释
+T20,五情景配对效果,tables/simulation_paired.csv,已生成；范围见注释
+T21,关键通道平均与峰值负载,tables/F19_heatmap.csv；5分钟聚合值，非一分钟峰值,已生成；范围见注释
+T22,需求容量与停梯扰动,合成扰动；固定中心面积敏感性另见tables/area_fixed_centers.csv；跨医院未验证,已生成；范围见注释

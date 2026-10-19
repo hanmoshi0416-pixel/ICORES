@@ -1,0 +1,25 @@
+﻿flow,origin,destination,edge,id,a,b,floor_a,floor_b,x_a,y_a,x_b,y_b,category,elevator,capacity,distance,allowed_policies,exposure_threshold,hazard
+P,56,68,e0280,e0280,3:LOC:L56,3:COR:C13,3,3,19.6433,52.2724,21.4283,40.9082,door,,8.0,11.503532789539044,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",11520.0,0.65
+P,56,68,e0278,e0278,3:COR:C13,3:COR:C27,3,3,21.4283,40.9082,36.9636,5.6824,corridor,,18.0,38.49938352402542,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",25920.0,1.0
+P,56,68,e0304,e0304,3:COR:C27,3:COR:C28,3,3,36.9636,5.6824,52.3204,5.6824,corridor,,18.0,15.3568,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",25920.0,1.0
+P,56,68,e0306,e0306,3:COR:C28,3:COR:C29,3,3,52.3204,5.6824,66.0708,5.6824,corridor,,18.0,13.750400000000006,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",25920.0,1.0
+P,56,68,e0308,e0308,3:COR:C29,3:COR:C30,3,3,66.0708,5.6824,84.2856,5.6824,corridor,,18.0,1.0,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",25920.0,1.0
+P,56,68,e0313,e0313,3:LOC:L68,3:COR:C30,3,3,77.6772,11.3645,84.2856,5.6824,door,,8.0,8.715343422378721,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",11520.0,0.65
+S,56,68,e0280,e0280,3:LOC:L56,3:COR:C13,3,3,19.6433,52.2724,21.4283,40.9082,door,,8.0,11.503532789539044,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",11520.0,0.65
+S,56,68,e0278,e0278,3:COR:C13,3:COR:C27,3,3,21.4283,40.9082,36.9636,5.6824,corridor,,18.0,38.49938352402542,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",25920.0,1.0
+S,56,68,e0304,e0304,3:COR:C27,3:COR:C28,3,3,36.9636,5.6824,52.3204,5.6824,corridor,,18.0,15.3568,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",25920.0,1.0
+S,56,68,e0306,e0306,3:COR:C28,3:COR:C29,3,3,52.3204,5.6824,66.0708,5.6824,corridor,,18.0,13.750400000000006,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",25920.0,1.0
+S,56,68,e0308,e0308,3:COR:C29,3:COR:C30,3,3,66.0708,5.6824,84.2856,5.6824,corridor,,18.0,1.0,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",25920.0,1.0
+S,56,68,e0313,e0313,3:LOC:L68,3:COR:C30,3,3,77.6772,11.3645,84.2856,5.6824,door,,8.0,8.715343422378721,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",11520.0,0.65
+M,56,68,e0280,e0280,3:LOC:L56,3:COR:C13,3,3,19.6433,52.2724,21.4283,40.9082,door,,8.0,11.503532789539044,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",11520.0,0.65
+M,56,68,e0278,e0278,3:COR:C13,3:COR:C27,3,3,21.4283,40.9082,36.9636,5.6824,corridor,,18.0,38.49938352402542,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",25920.0,1.0
+M,56,68,e0304,e0304,3:COR:C27,3:COR:C28,3,3,36.9636,5.6824,52.3204,5.6824,corridor,,18.0,15.3568,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",25920.0,1.0
+M,56,68,e0306,e0306,3:COR:C28,3:COR:C29,3,3,52.3204,5.6824,66.0708,5.6824,corridor,,18.0,13.750400000000006,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",25920.0,1.0
+M,56,68,e0308,e0308,3:COR:C29,3:COR:C30,3,3,66.0708,5.6824,84.2856,5.6824,corridor,,18.0,1.0,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",25920.0,1.0
+M,56,68,e0313,e0313,3:LOC:L68,3:COR:C30,3,3,77.6772,11.3645,84.2856,5.6824,door,,8.0,8.715343422378721,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",11520.0,0.65
+W,56,68,e0280,e0280,3:LOC:L56,3:COR:C13,3,3,19.6433,52.2724,21.4283,40.9082,door,,8.0,11.503532789539044,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",11520.0,0.65
+W,56,68,e0281,e0281,3:LOC:L63,3:COR:C13,3,3,19.6433,29.5466,21.4283,40.9082,door,,8.0,11.50096428826731,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",11520.0,0.65
+W,56,68,e0345,e0345,3:LOC:L61,3:LOC:L63,3,3,32.6785,25.3417,19.6433,29.5466,internal_connector,,10.0,13.696628163529883,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",14400.0,1.1
+W,56,68,e0347,e0347,3:LOC:L61,3:LOC:L67,3,3,32.6785,25.3417,56.6075,25.3417,internal_connector,,10.0,23.929000000000002,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",14400.0,1.1
+W,56,68,e0355,e0355,3:LOC:L67,3:LOC:L69,3,3,56.6075,25.3417,69.6428,29.5466,internal_connector,,10.0,13.69672333443294,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",14400.0,1.1
+W,56,68,e0357,e0357,3:LOC:L68,3:LOC:L69,3,3,77.6772,11.3645,69.6428,29.5466,internal_connector,,10.0,19.87813733150066,"['clean', 'clinical', 'dirty', 'emergency', 'public', 'restricted', 'staff']",14400.0,1.1

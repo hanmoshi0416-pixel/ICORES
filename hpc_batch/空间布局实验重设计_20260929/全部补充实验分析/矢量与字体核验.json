@@ -1,0 +1,61 @@
+{
+  "figures": [
+    {
+      "figure": "F07_同层消融",
+      "svg_raster_images": 0,
+      "pdf_raster_images": 0,
+      "pdf_pages": 1,
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nDWAIBB+MicrosoftYaHei                CID TrueType      Identity-H       yes yes yes     17  0\nDELRGQ+MicrosoftYaHei                CID TrueType      Identity-H       yes yes yes     24  0\n",
+      "svg_sha256": "9b19b72dd80137a76338de96390440877fe18e340e99a292962841758760fbdf",
+      "pdf_sha256": "6e03d95e9692e5aabbafd680190d4fe590c6b884353c615f2e2e75d08fce729a"
+    },
+    {
+      "figure": "F08_面积可行性",
+      "svg_raster_images": 0,
+      "pdf_raster_images": 0,
+      "pdf_pages": 1,
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFXTDXZ+MicrosoftYaHei                CID TrueType      Identity-H       yes yes yes     15  0\nBHUOMW+MicrosoftYaHei                CID TrueType      Identity-H       yes yes yes     22  0\n",
+      "svg_sha256": "283d68987f54cfa6837b04f881f0510fccd0116d2e63e4292aeab00ddcd1539f",
+      "pdf_sha256": "c6dfb7647cd81eac535baa4e83ba438fe2564778b74f3cd79c62e70ce3a5d558"
+    },
+    {
+      "figure": "F09_从零生成",
+      "svg_raster_images": 0,
+      "pdf_raster_images": 0,
+      "pdf_pages": 1,
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nGLISSH+MicrosoftYaHei                CID TrueType      Identity-H       yes yes yes     18  0\nEDGHMQ+MicrosoftYaHei                CID TrueType      Identity-H       yes yes yes     25  0\n",
+      "svg_sha256": "18c843b0423784528feeaa4c974e7f5955a0c63bab9be84b25a962434d7516f9",
+      "pdf_sha256": "27a1c5112a3bbaf90aacba4e6067587a67eac48af72271fc6e015f0c61d7f202"
+    },
+    {
+      "figure": "F10_小实例参考比较",
+      "svg_raster_images": 0,
+      "pdf_raster_images": 0,
+      "pdf_pages": 1,
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nPGHRQY+MicrosoftYaHei                CID TrueType      Identity-H       yes yes yes     27  0\nHBCOER+MicrosoftYaHei                CID TrueType      Identity-H       yes yes yes     34  0\n",
+      "svg_sha256": "7087d419a7ae5b70717ef1fcf922ceae68cfe0dbf36b37479db861a245b791bd",
+      "pdf_sha256": "060e1b2253c2e459d5472be282bf6ef7b6b631dffb4329efd54f1f53648e209f"
+    },
+    {
+      "figure": "F11_新压力配送表现",
+      "svg_raster_images": 0,
+      "pdf_raster_images": 0,
+      "pdf_pages": 1,
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nGMPJCY+MicrosoftYaHei                CID TrueType      Identity-H       yes yes yes     23  0\nGNTDTD+MicrosoftYaHei                CID TrueType      Identity-H       yes yes yes     30  0\n",
+      "svg_sha256": "50df4df233cb2ad530b0721d6ff0afc8a23c0275a16f6fcfd18a85083fce5ae5",
+      "pdf_sha256": "2372f9136a896c84044eb45d393b619a48db6848356e59f648df16bf4f637dc6"
+    },
+    {
+      "figure": "F12_调整数量约束",
+      "svg_raster_images": 0,
+      "pdf_raster_images": 0,
+      "pdf_pages": 1,
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBCCRDG+MicrosoftYaHei                CID TrueType      Identity-H       yes yes yes     27  0\nGUSONW+MicrosoftYaHei                CID TrueType      Identity-H       yes yes yes     34  0\n",
+      "svg_sha256": "8a035bb4a9a26cb1d789c89a0151524cf10b8839575ebc1432e6080353f7da9a",
+      "pdf_sha256": "e7613121342fb74a773391f06e04fd1fef9fe6df9914d53e141e3518fa92636f"
+    }
+  ],
+  "all_vector": true,
+  "font": "Microsoft YaHei",
+  "note": "Technical checks; visible layout inspected separately."
+}

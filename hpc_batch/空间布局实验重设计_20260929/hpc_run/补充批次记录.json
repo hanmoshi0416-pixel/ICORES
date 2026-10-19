@@ -1,0 +1,11 @@
+{
+  "main_job": 63083793,
+  "collector_job": 63083994,
+  "status": "COMPLETED",
+  "exit_code": "0:0",
+  "completed_jobs": 272,
+  "stress_simulations": 400,
+  "local_audit_passed": true,
+  "remote_queue_empty": true,
+  "download_sha256": "12b5786185bef8974ea911c9efe5c31f03e9df014caf4da5349b97c467c6dd73"
+}

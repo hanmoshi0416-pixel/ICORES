@@ -1,0 +1,80 @@
+{
+  "phase": "test",
+  "layout": "M0",
+  "rule": "distance",
+  "scenario": "outpatient_peak",
+  "seed": 72015,
+  "dt": 0.25,
+  "task_sha256": "4ac8ce50eb8054f4bb06fd1267a209dd822e823752d3afb95fe571fc71e3e5c3",
+  "wall_s": 0.9717585379257798,
+  "hostname": "cas036.pi.sjtu.edu.cn",
+  "generated_tasks": 1476,
+  "failed_tasks": 0,
+  "emergency_completed_tasks": 70,
+  "capacity_audit": true,
+  "external_ports": {
+    "reference_mode": "fixed_reference_allocation",
+    "ports": {
+      "EMERGENCY_ENTRANCE": {
+        "port_node": "1:PORT:EMERGENCY_ENTRANCE",
+        "anchor_node": "1:LOC:L25",
+        "floor": 1,
+        "x": 95.686427,
+        "y": 98.282227
+      },
+      "MAIN_ENTRANCE": {
+        "port_node": "1:PORT:MAIN_ENTRANCE",
+        "anchor_node": "1:LOC:L26",
+        "floor": 1,
+        "x": 48.643,
+        "y": 40.91
+      },
+      "SERVICE_ENTRANCE": {
+        "port_node": "1:PORT:SERVICE_ENTRANCE",
+        "anchor_node": "1:LOC:L5",
+        "floor": 1,
+        "x": 16.814573,
+        "y": 55.102527
+      },
+      "STAFF_ENTRANCE": {
+        "port_node": "1:PORT:STAFF_ENTRANCE",
+        "anchor_node": "1:LOC:L3",
+        "floor": 1,
+        "x": 32.6785,
+        "y": 60.4783
+      },
+      "WASTE_EXIT": {
+        "port_node": "1:PORT:WASTE_EXIT",
+        "anchor_node": "1:LOC:L6",
+        "floor": 1,
+        "x": 24.572,
+        "y": 72.7281
+      }
+    }
+  },
+  "protocol_sha256": "3f57f1d1dcd4c03f32eaaa5195a84b3b43a700927c3ba16ccc7a5a3223498132",
+  "generated_flows": 1476,
+  "completed_flows": 1476,
+  "unroutable_flows": 0,
+  "completion_rate_pct": 100.0,
+  "average_distance": 212.37522117099476,
+  "average_travel_time_min": 33.49779810298103,
+  "average_wait_min": 25.750169376693766,
+  "p95_wait_min": 124.0,
+  "average_operational_time_min": 59.25,
+  "average_total_time_min": 89.23983739837398,
+  "delivery_on_time_pct": 93.4,
+  "emergency_average_total_min": 48.18571428571428,
+  "waste_average_total_min": 47.34,
+  "clean_dirty_edge_minute_conflicts": 115.25,
+  "public_dirty_edge_minute_conflicts": 209.75,
+  "elevator_trips": {
+    "E1": 1711,
+    "E2": 214,
+    "E3": 503,
+    "E4": 87
+  },
+  "route_rule_violations": 0,
+  "delivery_on_time_all_generated_pct": 93.4,
+  "selection_sha256": "5bfea02790b680e10a1cdc017fca5fb2536f5b601d4a563009d4e2bc15132943"
+}

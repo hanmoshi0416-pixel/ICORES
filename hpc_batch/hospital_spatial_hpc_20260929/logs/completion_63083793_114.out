@@ -1,0 +1,1 @@
+{"valid": false, "state": "proven_infeasible", "final_objective": null, "wall_s": 0.12565250508487225, "job": {"id": "E07_014", "experiment": "E07", "area": 6, "method": "fixed", "seed": 303, "budget": 600}, "hostname": "cas012.pi.sjtu.edu.cn", "total_wall_s": 0.12565905693918467, "peak_rss_mb": 39.97265625}

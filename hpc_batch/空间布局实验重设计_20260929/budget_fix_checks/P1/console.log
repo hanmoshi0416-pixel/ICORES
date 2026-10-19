@@ -1,0 +1,1 @@
+{"method": "P1", "seed": 104, "budget_s": 30.0, "wall_s": 29.982494415991823, "initial_objective": 13670, "final_objective": 13496, "improvement_pct": 1.2728602779809801, "changed_centers": 3, "iterations": 247, "accepted": 2, "peak_rss_mb": 176.375, "valid": true, "phase": "development_v2_budget_check"}

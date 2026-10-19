@@ -1,0 +1,1 @@
+{"job": {"id": "E10_018", "experiment": "E10", "layout": "M0", "setting_id": "speed_80", "setting": {"demand": 1.0, "capacity": 1.0, "speed": 0.8}, "seed": null, "budget": null}, "runs": 20, "failed_tasks": 0, "all_capacity_valid": true}

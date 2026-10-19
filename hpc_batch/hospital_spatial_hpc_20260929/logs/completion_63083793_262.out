@@ -1,0 +1,1 @@
+{"valid": false, "first_feasible_s": null, "final_objective": null, "proven_floor_cuts": 0, "wall_s": 19.045923485420644, "budget_s": 600, "imported_historical_assignment": false, "job": {"id": "E08_006", "experiment": "E08", "method": "single", "seed": 407, "budget": 600}, "hostname": "cas050.pi.sjtu.edu.cn", "total_wall_s": 19.05142976064235, "peak_rss_mb": 102.31640625}

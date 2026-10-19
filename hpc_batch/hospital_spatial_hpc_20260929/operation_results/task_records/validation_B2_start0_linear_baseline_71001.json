@@ -1,0 +1,8922 @@
+[
+  {
+    "id": "F000001",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 228.4594565962452,
+    "total": 70.0
+  },
+  {
+    "id": "F000002",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.5,
+    "distance": 178.6753839637996,
+    "total": 68.0
+  },
+  {
+    "id": "F000003",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 42.5
+  },
+  {
+    "id": "F000004",
+    "type": "outpatient",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 281.5035774331073,
+    "total": 65.5
+  },
+  {
+    "id": "F000005",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 2.5,
+    "distance": 178.6753839637996,
+    "total": 65.0
+  },
+  {
+    "id": "F000006",
+    "type": "outpatient",
+    "movement": 50.5,
+    "wait": 0.0,
+    "distance": 330.3540704982233,
+    "total": 94.5
+  },
+  {
+    "id": "F000007",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 215.43362507527775,
+    "total": 77.5
+  },
+  {
+    "id": "F000008",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 71.5
+  },
+  {
+    "id": "F000009",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.5,
+    "distance": 178.68052096634307,
+    "total": 58.0
+  },
+  {
+    "id": "F000010",
+    "type": "outpatient",
+    "movement": 56.0,
+    "wait": 1.0,
+    "distance": 381.7535019954045,
+    "total": 110.0
+  },
+  {
+    "id": "F000011",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 66.5
+  },
+  {
+    "id": "F000012",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 178.6753839637996,
+    "total": 55.5
+  },
+  {
+    "id": "F000013",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 2.0,
+    "distance": 178.68052096634307,
+    "total": 57.5
+  },
+  {
+    "id": "F000014",
+    "type": "outpatient",
+    "movement": 41.0,
+    "wait": 0.0,
+    "distance": 225.29284802185595,
+    "total": 92.0
+  },
+  {
+    "id": "F000015",
+    "type": "outpatient",
+    "movement": 56.5,
+    "wait": 0.75,
+    "distance": 388.689222285816,
+    "total": 108.25
+  },
+  {
+    "id": "F000016",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 40.5
+  },
+  {
+    "id": "F000017",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 71.5
+  },
+  {
+    "id": "F000018",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 36.5
+  },
+  {
+    "id": "F000019",
+    "type": "outpatient",
+    "movement": 52.5,
+    "wait": 0.0,
+    "distance": 319.22142675738223,
+    "total": 110.5
+  },
+  {
+    "id": "F000020",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 4.5,
+    "distance": 235.81540512071842,
+    "total": 75.5
+  },
+  {
+    "id": "F000021",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 5.5,
+    "distance": 336.6797041466563,
+    "total": 91.5
+  },
+  {
+    "id": "F000022",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 36.5
+  },
+  {
+    "id": "F000023",
+    "type": "outpatient",
+    "movement": 49.5,
+    "wait": 0.0,
+    "distance": 324.6186178410291,
+    "total": 96.5
+  },
+  {
+    "id": "F000024",
+    "type": "outpatient",
+    "movement": 37.0,
+    "wait": 2.0,
+    "distance": 239.59210033708624,
+    "total": 78.0
+  },
+  {
+    "id": "F000025",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 2.5,
+    "distance": 285.8610288165082,
+    "total": 93.0
+  },
+  {
+    "id": "F000026",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 0.0,
+    "distance": 206.0743913646639,
+    "total": 64.0
+  },
+  {
+    "id": "F000027",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 1.0,
+    "distance": 178.6753839637996,
+    "total": 73.5
+  },
+  {
+    "id": "F000028",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 228.4594565962452,
+    "total": 75.0
+  },
+  {
+    "id": "F000029",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 2.5,
+    "distance": 178.68052096634307,
+    "total": 62.0
+  },
+  {
+    "id": "F000030",
+    "type": "outpatient",
+    "movement": 49.5,
+    "wait": 1.0,
+    "distance": 324.6186178410291,
+    "total": 114.5
+  },
+  {
+    "id": "F000031",
+    "type": "outpatient",
+    "movement": 43.0,
+    "wait": 0.0,
+    "distance": 269.44249112748014,
+    "total": 104.0
+  },
+  {
+    "id": "F000032",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 3.5,
+    "distance": 206.0743913646639,
+    "total": 73.5
+  },
+  {
+    "id": "F000033",
+    "type": "outpatient",
+    "movement": 46.5,
+    "wait": 1.0,
+    "distance": 296.836361525801,
+    "total": 93.5
+  },
+  {
+    "id": "F000034",
+    "type": "outpatient",
+    "movement": 43.5,
+    "wait": 1.0,
+    "distance": 294.7682270506352,
+    "total": 72.5
+  },
+  {
+    "id": "F000035",
+    "type": "outpatient",
+    "movement": 38.0,
+    "wait": 3.5,
+    "distance": 230.69003910550276,
+    "total": 90.5
+  },
+  {
+    "id": "F000036",
+    "type": "outpatient",
+    "movement": 42.5,
+    "wait": 0.0,
+    "distance": 290.99153183426733,
+    "total": 96.5
+  },
+  {
+    "id": "F000037",
+    "type": "outpatient",
+    "movement": 38.0,
+    "wait": 0.0,
+    "distance": 230.69003910550276,
+    "total": 88.0
+  },
+  {
+    "id": "F000038",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 228.4594565962452,
+    "total": 82.0
+  },
+  {
+    "id": "F000039",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 1.0,
+    "distance": 235.81540512071842,
+    "total": 78.0
+  },
+  {
+    "id": "F000040",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 3.0,
+    "distance": 336.6797041466563,
+    "total": 87.0
+  },
+  {
+    "id": "F000041",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 2.0,
+    "distance": 178.68052096634307,
+    "total": 66.5
+  },
+  {
+    "id": "F000042",
+    "type": "outpatient",
+    "movement": 34.0,
+    "wait": 0.0,
+    "distance": 231.85729976684937,
+    "total": 101.0
+  },
+  {
+    "id": "F000043",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 1.5,
+    "distance": 233.856647679892,
+    "total": 83.5
+  },
+  {
+    "id": "F000044",
+    "type": "outpatient",
+    "movement": 52.5,
+    "wait": 0.0,
+    "distance": 319.22142675738223,
+    "total": 108.5
+  },
+  {
+    "id": "F000045",
+    "type": "outpatient",
+    "movement": 49.5,
+    "wait": 2.0,
+    "distance": 324.6186178410291,
+    "total": 104.5
+  },
+  {
+    "id": "F000046",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 40.5
+  },
+  {
+    "id": "F000047",
+    "type": "outpatient",
+    "movement": 49.5,
+    "wait": 2.5,
+    "distance": 324.61348083848566,
+    "total": 123.0
+  },
+  {
+    "id": "F000048",
+    "type": "outpatient",
+    "movement": 61.5,
+    "wait": 0.0,
+    "distance": 427.44167430779345,
+    "total": 119.5
+  },
+  {
+    "id": "F000049",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 228.4594565962452,
+    "total": 75.0
+  },
+  {
+    "id": "F000050",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 2.0,
+    "distance": 178.6753839637996,
+    "total": 59.5
+  },
+  {
+    "id": "F000051",
+    "type": "outpatient",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 258.0839095038236,
+    "total": 107.5
+  },
+  {
+    "id": "F000052",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 48.5
+  },
+  {
+    "id": "F000053",
+    "type": "outpatient",
+    "movement": 42.5,
+    "wait": 2.5,
+    "distance": 290.99153183426733,
+    "total": 94.0
+  },
+  {
+    "id": "F000054",
+    "type": "outpatient",
+    "movement": 56.0,
+    "wait": 0.0,
+    "distance": 381.7535019954045,
+    "total": 114.0
+  },
+  {
+    "id": "F000055",
+    "type": "outpatient",
+    "movement": 49.5,
+    "wait": 0.0,
+    "distance": 324.61348083848566,
+    "total": 102.5
+  },
+  {
+    "id": "F000056",
+    "type": "outpatient",
+    "movement": 43.5,
+    "wait": 3.0,
+    "distance": 294.7682270506352,
+    "total": 101.5
+  },
+  {
+    "id": "F000057",
+    "type": "outpatient",
+    "movement": 56.5,
+    "wait": 0.0,
+    "distance": 388.689222285816,
+    "total": 107.5
+  },
+  {
+    "id": "F000058",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 61.5
+  },
+  {
+    "id": "F000059",
+    "type": "outpatient",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 258.0839095038236,
+    "total": 90.5
+  },
+  {
+    "id": "F000060",
+    "type": "outpatient",
+    "movement": 55.0,
+    "wait": 1.0,
+    "distance": 372.2655475942444,
+    "total": 97.0
+  },
+  {
+    "id": "F000061",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 178.6753839637996,
+    "total": 67.5
+  },
+  {
+    "id": "F000062",
+    "type": "outpatient",
+    "movement": 8.5,
+    "wait": 0.0,
+    "distance": 70.6627864394826,
+    "total": 27.5
+  },
+  {
+    "id": "F000063",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 0.0,
+    "distance": 285.8661658190517,
+    "total": 99.5
+  },
+  {
+    "id": "F000064",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 228.4594565962452,
+    "total": 75.0
+  },
+  {
+    "id": "F000065",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 39.5
+  },
+  {
+    "id": "F000066",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 4.0,
+    "distance": 233.85151067734853,
+    "total": 81.0
+  },
+  {
+    "id": "F000067",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.5,
+    "distance": 233.85151067734853,
+    "total": 82.5
+  },
+  {
+    "id": "F000068",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 2.0,
+    "distance": 178.6753839637996,
+    "total": 61.5
+  },
+  {
+    "id": "F000069",
+    "type": "outpatient",
+    "movement": 43.0,
+    "wait": 1.0,
+    "distance": 269.4373541249367,
+    "total": 83.0
+  },
+  {
+    "id": "F000070",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 1.5,
+    "distance": 233.85151067734853,
+    "total": 81.5
+  },
+  {
+    "id": "F000071",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.0,
+    "distance": 235.81540512071842,
+    "total": 76.0
+  },
+  {
+    "id": "F000072",
+    "type": "outpatient",
+    "movement": 39.5,
+    "wait": 0.0,
+    "distance": 261.25051807821285,
+    "total": 73.5
+  },
+  {
+    "id": "F000073",
+    "type": "outpatient",
+    "movement": 52.0,
+    "wait": 1.0,
+    "distance": 346.7777451897949,
+    "total": 96.0
+  },
+  {
+    "id": "F000074",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 0.0,
+    "distance": 285.8661658190517,
+    "total": 103.5
+  },
+  {
+    "id": "F000075",
+    "type": "outpatient",
+    "movement": 56.5,
+    "wait": 1.0,
+    "distance": 388.689222285816,
+    "total": 116.5
+  },
+  {
+    "id": "F000076",
+    "type": "outpatient",
+    "movement": 45.5,
+    "wait": 0.0,
+    "distance": 291.60161847624596,
+    "total": 113.5
+  },
+  {
+    "id": "F000077",
+    "type": "outpatient",
+    "movement": 46.0,
+    "wait": 0.0,
+    "distance": 264.04530004383327,
+    "total": 81.0
+  },
+  {
+    "id": "F000078",
+    "type": "outpatient",
+    "movement": 41.5,
+    "wait": 2.0,
+    "distance": 258.0839095038236,
+    "total": 79.5
+  },
+  {
+    "id": "F000079",
+    "type": "outpatient",
+    "movement": 42.5,
+    "wait": 0.0,
+    "distance": 301.7464198829419,
+    "total": 117.5
+  },
+  {
+    "id": "F000080",
+    "type": "outpatient",
+    "movement": 49.5,
+    "wait": 0.0,
+    "distance": 326.5773752818555,
+    "total": 102.5
+  },
+  {
+    "id": "F000081",
+    "type": "outpatient",
+    "movement": 46.5,
+    "wait": 0.0,
+    "distance": 296.836361525801,
+    "total": 103.5
+  },
+  {
+    "id": "F000082",
+    "type": "outpatient",
+    "movement": 46.0,
+    "wait": 0.0,
+    "distance": 264.04530004383327,
+    "total": 84.0
+  },
+  {
+    "id": "F000083",
+    "type": "outpatient",
+    "movement": 47.5,
+    "wait": 0.0,
+    "distance": 280.46897473540486,
+    "total": 111.5
+  },
+  {
+    "id": "F000084",
+    "type": "outpatient",
+    "movement": 50.5,
+    "wait": 1.5,
+    "distance": 330.3540704982233,
+    "total": 109.0
+  },
+  {
+    "id": "F000085",
+    "type": "outpatient",
+    "movement": 42.5,
+    "wait": 2.0,
+    "distance": 290.99153183426733,
+    "total": 71.5
+  },
+  {
+    "id": "F000086",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 0.0,
+    "distance": 206.0743913646639,
+    "total": 79.0
+  },
+  {
+    "id": "F000087",
+    "type": "outpatient",
+    "movement": 18.75,
+    "wait": 0.0,
+    "distance": 157.65573494761588,
+    "total": 61.75
+  },
+  {
+    "id": "F000088",
+    "type": "outpatient",
+    "movement": 18.75,
+    "wait": 0.0,
+    "distance": 157.65573494761588,
+    "total": 52.75
+  },
+  {
+    "id": "F000089",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 0.0,
+    "distance": 206.0743913646639,
+    "total": 65.0
+  },
+  {
+    "id": "F000090",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 1.0,
+    "distance": 206.0743913646639,
+    "total": 53.0
+  },
+  {
+    "id": "F000091",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 8.5,
+    "distance": 178.6753839637996,
+    "total": 77.0
+  },
+  {
+    "id": "F000092",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.0,
+    "distance": 233.85151067734853,
+    "total": 64.0
+  },
+  {
+    "id": "F000093",
+    "type": "outpatient",
+    "movement": 37.0,
+    "wait": 0.0,
+    "distance": 239.59210033708624,
+    "total": 77.0
+  },
+  {
+    "id": "F000094",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 228.4594565962452,
+    "total": 81.0
+  },
+  {
+    "id": "F000095",
+    "type": "outpatient",
+    "movement": 53.0,
+    "wait": 2.5,
+    "distance": 352.01248823935,
+    "total": 123.5
+  },
+  {
+    "id": "F000096",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 1.0,
+    "distance": 178.68052096634307,
+    "total": 74.5
+  },
+  {
+    "id": "F000097",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 178.68052096634307,
+    "total": 65.5
+  },
+  {
+    "id": "F000098",
+    "type": "outpatient",
+    "movement": 47.5,
+    "wait": 0.0,
+    "distance": 280.46897473540486,
+    "total": 97.5
+  },
+  {
+    "id": "F000099",
+    "type": "outpatient",
+    "movement": 41.5,
+    "wait": 0.5,
+    "distance": 281.5035774331073,
+    "total": 70.0
+  },
+  {
+    "id": "F000100",
+    "type": "outpatient",
+    "movement": 43.0,
+    "wait": 3.0,
+    "distance": 269.4373541249367,
+    "total": 99.0
+  },
+  {
+    "id": "F000101",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 56.5
+  },
+  {
+    "id": "F000102",
+    "type": "outpatient",
+    "movement": 52.0,
+    "wait": 0.0,
+    "distance": 346.7777451897949,
+    "total": 110.0
+  },
+  {
+    "id": "F000103",
+    "type": "outpatient",
+    "movement": 56.0,
+    "wait": 0.0,
+    "distance": 381.7535019954045,
+    "total": 92.0
+  },
+  {
+    "id": "F000104",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 228.4594565962452,
+    "total": 79.0
+  },
+  {
+    "id": "F000105",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 1.5,
+    "distance": 233.856647679892,
+    "total": 75.5
+  },
+  {
+    "id": "F000106",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 63.5
+  },
+  {
+    "id": "F000107",
+    "type": "outpatient",
+    "movement": 43.5,
+    "wait": 2.0,
+    "distance": 294.7682270506352,
+    "total": 87.5
+  },
+  {
+    "id": "F000108",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 178.68052096634307,
+    "total": 54.5
+  },
+  {
+    "id": "F000109",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 178.6753839637996,
+    "total": 73.5
+  },
+  {
+    "id": "F000110",
+    "type": "outpatient",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 262.9939678609645,
+    "total": 93.5
+  },
+  {
+    "id": "F000111",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.5,
+    "distance": 228.4594565962452,
+    "total": 74.5
+  },
+  {
+    "id": "F000112",
+    "type": "outpatient",
+    "movement": 61.5,
+    "wait": 0.0,
+    "distance": 427.44167430779345,
+    "total": 110.5
+  },
+  {
+    "id": "F000113",
+    "type": "outpatient",
+    "movement": 43.5,
+    "wait": 0.0,
+    "distance": 294.7682270506352,
+    "total": 89.5
+  },
+  {
+    "id": "F000114",
+    "type": "outpatient",
+    "movement": 18.5,
+    "wait": 0.0,
+    "distance": 156.97538366960248,
+    "total": 53.5
+  },
+  {
+    "id": "F000115",
+    "type": "outpatient",
+    "movement": 41.5,
+    "wait": 2.0,
+    "distance": 281.5035774331073,
+    "total": 72.5
+  },
+  {
+    "id": "F000116",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 52.5
+  },
+  {
+    "id": "F000117",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 0.0,
+    "distance": 336.6797041466563,
+    "total": 82.0
+  },
+  {
+    "id": "F000118",
+    "type": "outpatient",
+    "movement": 55.0,
+    "wait": 2.0,
+    "distance": 372.2655475942444,
+    "total": 110.0
+  },
+  {
+    "id": "F000119",
+    "type": "outpatient",
+    "movement": 42.5,
+    "wait": 2.0,
+    "distance": 290.99153183426733,
+    "total": 81.5
+  },
+  {
+    "id": "F000120",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 2.0,
+    "distance": 206.0743913646639,
+    "total": 63.0
+  },
+  {
+    "id": "F000121",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 0.0,
+    "distance": 313.26003621737254,
+    "total": 108.0
+  },
+  {
+    "id": "F000122",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 1.5,
+    "distance": 233.85151067734853,
+    "total": 65.5
+  },
+  {
+    "id": "F000123",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 54.5
+  },
+  {
+    "id": "F000124",
+    "type": "outpatient",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 258.0839095038236,
+    "total": 85.5
+  },
+  {
+    "id": "F000125",
+    "type": "outpatient",
+    "movement": 37.0,
+    "wait": 0.0,
+    "distance": 239.59210033708624,
+    "total": 82.0
+  },
+  {
+    "id": "F000126",
+    "type": "outpatient",
+    "movement": 42.5,
+    "wait": 0.0,
+    "distance": 301.7464198829419,
+    "total": 96.5
+  },
+  {
+    "id": "F000127",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 178.68052096634307,
+    "total": 53.5
+  },
+  {
+    "id": "F000128",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.0,
+    "distance": 233.856647679892,
+    "total": 76.0
+  },
+  {
+    "id": "F000129",
+    "type": "outpatient",
+    "movement": 37.0,
+    "wait": 0.0,
+    "distance": 239.59210033708624,
+    "total": 69.0
+  },
+  {
+    "id": "F000130",
+    "type": "outpatient",
+    "movement": 50.5,
+    "wait": 0.0,
+    "distance": 330.3540704982233,
+    "total": 93.5
+  },
+  {
+    "id": "F000131",
+    "type": "outpatient",
+    "movement": 45.5,
+    "wait": 0.0,
+    "distance": 291.60161847624596,
+    "total": 100.5
+  },
+  {
+    "id": "F000132",
+    "type": "outpatient",
+    "movement": 52.5,
+    "wait": 0.0,
+    "distance": 319.22142675738223,
+    "total": 112.5
+  },
+  {
+    "id": "F000133",
+    "type": "outpatient",
+    "movement": 37.0,
+    "wait": 2.0,
+    "distance": 239.59210033708624,
+    "total": 71.0
+  },
+  {
+    "id": "F000134",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 0.0,
+    "distance": 287.8249232598781,
+    "total": 101.5
+  },
+  {
+    "id": "F000135",
+    "type": "outpatient",
+    "movement": 50.0,
+    "wait": 0.0,
+    "distance": 333.513095572267,
+    "total": 98.0
+  },
+  {
+    "id": "F000136",
+    "type": "outpatient",
+    "movement": 43.0,
+    "wait": 0.0,
+    "distance": 269.44249112748014,
+    "total": 90.0
+  },
+  {
+    "id": "F000137",
+    "type": "outpatient",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 281.5035774331073,
+    "total": 71.5
+  },
+  {
+    "id": "F000138",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 215.43362507527775,
+    "total": 89.5
+  },
+  {
+    "id": "F000139",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 71.5
+  },
+  {
+    "id": "F000140",
+    "type": "outpatient",
+    "movement": 37.0,
+    "wait": 0.0,
+    "distance": 239.59210033708624,
+    "total": 73.0
+  },
+  {
+    "id": "F000141",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 42.5
+  },
+  {
+    "id": "F000142",
+    "type": "outpatient",
+    "movement": 49.5,
+    "wait": 2.0,
+    "distance": 324.6186178410291,
+    "total": 112.5
+  },
+  {
+    "id": "F000143",
+    "type": "outpatient",
+    "movement": 43.0,
+    "wait": 0.0,
+    "distance": 269.4373541249367,
+    "total": 87.0
+  },
+  {
+    "id": "F000144",
+    "type": "outpatient",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 262.9939678609645,
+    "total": 91.5
+  },
+  {
+    "id": "F000145",
+    "type": "outpatient",
+    "movement": 46.0,
+    "wait": 0.0,
+    "distance": 264.04530004383327,
+    "total": 92.0
+  },
+  {
+    "id": "F000146",
+    "type": "outpatient",
+    "movement": 50.0,
+    "wait": 0.0,
+    "distance": 333.513095572267,
+    "total": 100.0
+  },
+  {
+    "id": "F000147",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 0.5,
+    "distance": 336.6797041466563,
+    "total": 90.5
+  },
+  {
+    "id": "F000148",
+    "type": "outpatient",
+    "movement": 57.0,
+    "wait": 0.0,
+    "distance": 385.5301972117723,
+    "total": 109.0
+  },
+  {
+    "id": "F000149",
+    "type": "outpatient",
+    "movement": 52.5,
+    "wait": 0.0,
+    "distance": 319.22142675738223,
+    "total": 116.5
+  },
+  {
+    "id": "F000150",
+    "type": "outpatient",
+    "movement": 52.5,
+    "wait": 0.0,
+    "distance": 319.22142675738223,
+    "total": 109.5
+  },
+  {
+    "id": "F000151",
+    "type": "outpatient",
+    "movement": 8.5,
+    "wait": 0.0,
+    "distance": 70.6627864394826,
+    "total": 35.5
+  },
+  {
+    "id": "F000152",
+    "type": "outpatient",
+    "movement": 39.5,
+    "wait": 4.0,
+    "distance": 261.25051807821285,
+    "total": 89.5
+  },
+  {
+    "id": "F000153",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.0,
+    "distance": 233.856647679892,
+    "total": 81.0
+  },
+  {
+    "id": "F000154",
+    "type": "outpatient",
+    "movement": 43.5,
+    "wait": 1.0,
+    "distance": 294.7682270506352,
+    "total": 79.5
+  },
+  {
+    "id": "F000155",
+    "type": "outpatient",
+    "movement": 18.75,
+    "wait": 0.0,
+    "distance": 157.65573494761588,
+    "total": 59.75
+  },
+  {
+    "id": "F000156",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.0,
+    "distance": 246.57029316939295,
+    "total": 91.0
+  },
+  {
+    "id": "F000157",
+    "type": "outpatient",
+    "movement": 39.5,
+    "wait": 1.5,
+    "distance": 261.25051807821285,
+    "total": 78.0
+  },
+  {
+    "id": "F000158",
+    "type": "outpatient",
+    "movement": 39.5,
+    "wait": 2.0,
+    "distance": 261.25051807821285,
+    "total": 84.5
+  },
+  {
+    "id": "F000159",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 3.5,
+    "distance": 178.6753839637996,
+    "total": 67.0
+  },
+  {
+    "id": "F000160",
+    "type": "outpatient",
+    "movement": 18.75,
+    "wait": 0.0,
+    "distance": 157.65573494761588,
+    "total": 46.75
+  },
+  {
+    "id": "F000161",
+    "type": "outpatient",
+    "movement": 51.0,
+    "wait": 0.0,
+    "distance": 343.0010499734271,
+    "total": 107.0
+  },
+  {
+    "id": "F000162",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 0.0,
+    "distance": 336.6797041466563,
+    "total": 105.0
+  },
+  {
+    "id": "F000163",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.0,
+    "distance": 233.85151067734853,
+    "total": 77.0
+  },
+  {
+    "id": "F000164",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 1.0,
+    "distance": 336.6797041466563,
+    "total": 73.0
+  },
+  {
+    "id": "F000165",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 47.5
+  },
+  {
+    "id": "F000166",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 1.0,
+    "distance": 285.8610288165082,
+    "total": 102.5
+  },
+  {
+    "id": "F000167",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 2.5,
+    "distance": 336.6797041466563,
+    "total": 96.5
+  },
+  {
+    "id": "F000168",
+    "type": "outpatient",
+    "movement": 56.5,
+    "wait": 1.0,
+    "distance": 388.689222285816,
+    "total": 116.5
+  },
+  {
+    "id": "F000169",
+    "type": "outpatient",
+    "movement": 18.75,
+    "wait": 0.0,
+    "distance": 157.65573494761588,
+    "total": 55.75
+  },
+  {
+    "id": "F000170",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 270.60975178882666,
+    "total": 107.0
+  },
+  {
+    "id": "F000171",
+    "type": "outpatient",
+    "movement": 61.5,
+    "wait": 0.0,
+    "distance": 427.44167430779345,
+    "total": 117.5
+  },
+  {
+    "id": "F000172",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 0.0,
+    "distance": 313.26003621737254,
+    "total": 109.0
+  },
+  {
+    "id": "F000173",
+    "type": "outpatient",
+    "movement": 18.5,
+    "wait": 0.0,
+    "distance": 156.97538366960248,
+    "total": 66.5
+  },
+  {
+    "id": "F000174",
+    "type": "outpatient",
+    "movement": 18.5,
+    "wait": 0.0,
+    "distance": 156.97538366960248,
+    "total": 66.5
+  },
+  {
+    "id": "F000175",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 1.5,
+    "distance": 336.6797041466563,
+    "total": 87.5
+  },
+  {
+    "id": "F000176",
+    "type": "outpatient",
+    "movement": 38.0,
+    "wait": 1.0,
+    "distance": 230.69003910550276,
+    "total": 97.0
+  },
+  {
+    "id": "F000177",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 71.5
+  },
+  {
+    "id": "F000178",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 3.0,
+    "distance": 285.8661658190517,
+    "total": 102.5
+  },
+  {
+    "id": "F000179",
+    "type": "outpatient",
+    "movement": 56.5,
+    "wait": 0.0,
+    "distance": 388.689222285816,
+    "total": 124.5
+  },
+  {
+    "id": "F000180",
+    "type": "outpatient",
+    "movement": 39.5,
+    "wait": 0.0,
+    "distance": 261.25051807821285,
+    "total": 81.5
+  },
+  {
+    "id": "F000181",
+    "type": "outpatient",
+    "movement": 46.0,
+    "wait": 0.0,
+    "distance": 264.04530004383327,
+    "total": 105.0
+  },
+  {
+    "id": "F000182",
+    "type": "outpatient",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 176.68117305330043,
+    "total": 74.5
+  },
+  {
+    "id": "F000183",
+    "type": "outpatient",
+    "movement": 56.0,
+    "wait": 0.0,
+    "distance": 381.7535019954045,
+    "total": 119.0
+  },
+  {
+    "id": "F000184",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.0,
+    "distance": 246.57029316939295,
+    "total": 78.0
+  },
+  {
+    "id": "F000185",
+    "type": "outpatient",
+    "movement": 18.75,
+    "wait": 0.0,
+    "distance": 157.65573494761588,
+    "total": 51.75
+  },
+  {
+    "id": "F000186",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 0.0,
+    "distance": 206.0743913646639,
+    "total": 58.0
+  },
+  {
+    "id": "F000187",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 270.60975178882666,
+    "total": 107.0
+  },
+  {
+    "id": "F000188",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 2.5,
+    "distance": 336.6797041466563,
+    "total": 88.5
+  },
+  {
+    "id": "F000189",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 178.6753839637996,
+    "total": 59.5
+  },
+  {
+    "id": "F000190",
+    "type": "outpatient",
+    "movement": 37.0,
+    "wait": 0.0,
+    "distance": 239.59210033708624,
+    "total": 70.0
+  },
+  {
+    "id": "F000191",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 2.0,
+    "distance": 285.8661658190517,
+    "total": 108.5
+  },
+  {
+    "id": "F000192",
+    "type": "outpatient",
+    "movement": 18.75,
+    "wait": 0.0,
+    "distance": 157.65573494761588,
+    "total": 67.75
+  },
+  {
+    "id": "F000193",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 178.68052096634307,
+    "total": 51.5
+  },
+  {
+    "id": "F000194",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 5.25,
+    "distance": 233.85151067734853,
+    "total": 73.25
+  },
+  {
+    "id": "F000195",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 45.5
+  },
+  {
+    "id": "F000196",
+    "type": "outpatient",
+    "movement": 50.5,
+    "wait": 0.0,
+    "distance": 330.3540704982233,
+    "total": 95.5
+  },
+  {
+    "id": "F000197",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 0.0,
+    "distance": 313.26003621737254,
+    "total": 107.0
+  },
+  {
+    "id": "F000198",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 270.60975178882666,
+    "total": 101.0
+  },
+  {
+    "id": "F000199",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 228.4594565962452,
+    "total": 62.0
+  },
+  {
+    "id": "F000200",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 0.0,
+    "distance": 336.6797041466563,
+    "total": 79.0
+  },
+  {
+    "id": "F000201",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 71.5
+  },
+  {
+    "id": "F000202",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.0,
+    "distance": 235.81540512071842,
+    "total": 80.0
+  },
+  {
+    "id": "F000203",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 70.5
+  },
+  {
+    "id": "F000204",
+    "type": "outpatient",
+    "movement": 42.5,
+    "wait": 1.0,
+    "distance": 290.99153183426733,
+    "total": 90.5
+  },
+  {
+    "id": "F000205",
+    "type": "outpatient",
+    "movement": 57.0,
+    "wait": 0.0,
+    "distance": 385.5301972117723,
+    "total": 110.0
+  },
+  {
+    "id": "F000206",
+    "type": "outpatient",
+    "movement": 39.5,
+    "wait": 0.0,
+    "distance": 261.25051807821285,
+    "total": 70.5
+  },
+  {
+    "id": "F000207",
+    "type": "outpatient",
+    "movement": 38.0,
+    "wait": 1.0,
+    "distance": 230.6849021029593,
+    "total": 93.0
+  },
+  {
+    "id": "F000208",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.0,
+    "distance": 233.85151067734853,
+    "total": 81.0
+  },
+  {
+    "id": "F000209",
+    "type": "outpatient",
+    "movement": 55.0,
+    "wait": 3.0,
+    "distance": 372.2655475942444,
+    "total": 99.0
+  },
+  {
+    "id": "F000210",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 215.43362507527775,
+    "total": 88.5
+  },
+  {
+    "id": "F000211",
+    "type": "outpatient",
+    "movement": 46.0,
+    "wait": 0.0,
+    "distance": 264.04530004383327,
+    "total": 105.0
+  },
+  {
+    "id": "F000212",
+    "type": "outpatient",
+    "movement": 39.5,
+    "wait": 1.0,
+    "distance": 261.25051807821285,
+    "total": 89.5
+  },
+  {
+    "id": "F000213",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 0.0,
+    "distance": 287.8249232598781,
+    "total": 102.5
+  },
+  {
+    "id": "F000214",
+    "type": "outpatient",
+    "movement": 53.0,
+    "wait": 0.0,
+    "distance": 352.01248823935,
+    "total": 102.0
+  },
+  {
+    "id": "F000215",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 53.5
+  },
+  {
+    "id": "F000216",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 5.5,
+    "distance": 336.6797041466563,
+    "total": 90.5
+  },
+  {
+    "id": "F000217",
+    "type": "outpatient",
+    "movement": 39.5,
+    "wait": 2.5,
+    "distance": 261.25051807821285,
+    "total": 86.0
+  },
+  {
+    "id": "F000218",
+    "type": "outpatient",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 262.9939678609645,
+    "total": 86.5
+  },
+  {
+    "id": "F000219",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.0,
+    "distance": 233.85151067734853,
+    "total": 67.0
+  },
+  {
+    "id": "F000220",
+    "type": "outpatient",
+    "movement": 41.0,
+    "wait": 0.0,
+    "distance": 225.29284802185595,
+    "total": 92.0
+  },
+  {
+    "id": "F000221",
+    "type": "outpatient",
+    "movement": 52.5,
+    "wait": 0.0,
+    "distance": 319.22142675738223,
+    "total": 117.5
+  },
+  {
+    "id": "F000222",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 62.5
+  },
+  {
+    "id": "F000223",
+    "type": "outpatient",
+    "movement": 57.0,
+    "wait": 0.0,
+    "distance": 385.5301972117723,
+    "total": 131.0
+  },
+  {
+    "id": "F000224",
+    "type": "outpatient",
+    "movement": 38.0,
+    "wait": 0.0,
+    "distance": 230.69003910550276,
+    "total": 89.0
+  },
+  {
+    "id": "F000225",
+    "type": "outpatient",
+    "movement": 37.0,
+    "wait": 2.0,
+    "distance": 239.59210033708624,
+    "total": 63.0
+  },
+  {
+    "id": "F000226",
+    "type": "outpatient",
+    "movement": 38.0,
+    "wait": 2.0,
+    "distance": 230.69003910550276,
+    "total": 99.0
+  },
+  {
+    "id": "F000227",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 178.68052096634307,
+    "total": 74.5
+  },
+  {
+    "id": "F000228",
+    "type": "outpatient",
+    "movement": 45.5,
+    "wait": 1.5,
+    "distance": 291.60161847624596,
+    "total": 85.0
+  },
+  {
+    "id": "F000229",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 0.0,
+    "distance": 287.8249232598781,
+    "total": 92.5
+  },
+  {
+    "id": "F000230",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.5,
+    "distance": 178.6753839637996,
+    "total": 57.0
+  },
+  {
+    "id": "F000231",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 60.5
+  },
+  {
+    "id": "F000232",
+    "type": "outpatient",
+    "movement": 45.5,
+    "wait": 0.0,
+    "distance": 291.60161847624596,
+    "total": 110.5
+  },
+  {
+    "id": "F000233",
+    "type": "outpatient",
+    "movement": 18.75,
+    "wait": 0.0,
+    "distance": 157.65573494761588,
+    "total": 56.75
+  },
+  {
+    "id": "F000234",
+    "type": "outpatient",
+    "movement": 38.0,
+    "wait": 0.0,
+    "distance": 230.6849021029593,
+    "total": 86.0
+  },
+  {
+    "id": "F000235",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 3.0,
+    "distance": 178.68052096634307,
+    "total": 66.5
+  },
+  {
+    "id": "F000236",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 3.0,
+    "distance": 235.81540512071842,
+    "total": 75.0
+  },
+  {
+    "id": "F000237",
+    "type": "outpatient",
+    "movement": 38.0,
+    "wait": 1.5,
+    "distance": 230.69003910550276,
+    "total": 87.5
+  },
+  {
+    "id": "F000238",
+    "type": "outpatient",
+    "movement": 8.5,
+    "wait": 0.0,
+    "distance": 70.6627864394826,
+    "total": 37.5
+  },
+  {
+    "id": "F000239",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.5,
+    "distance": 233.856647679892,
+    "total": 79.5
+  },
+  {
+    "id": "F000240",
+    "type": "outpatient",
+    "movement": 46.0,
+    "wait": 0.0,
+    "distance": 264.04530004383327,
+    "total": 99.0
+  },
+  {
+    "id": "F000241",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 0.0,
+    "distance": 336.6797041466563,
+    "total": 96.0
+  },
+  {
+    "id": "F000242",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 0.0,
+    "distance": 206.0743913646639,
+    "total": 69.0
+  },
+  {
+    "id": "F000243",
+    "type": "outpatient",
+    "movement": 53.0,
+    "wait": 2.0,
+    "distance": 352.01248823935,
+    "total": 126.0
+  },
+  {
+    "id": "F000244",
+    "type": "outpatient",
+    "movement": 43.0,
+    "wait": 2.0,
+    "distance": 269.44249112748014,
+    "total": 102.0
+  },
+  {
+    "id": "F000245",
+    "type": "outpatient",
+    "movement": 42.5,
+    "wait": 4.5,
+    "distance": 290.99153183426733,
+    "total": 84.0
+  },
+  {
+    "id": "F000246",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 0.0,
+    "distance": 206.0743913646639,
+    "total": 66.0
+  },
+  {
+    "id": "F000247",
+    "type": "outpatient",
+    "movement": 43.0,
+    "wait": 0.0,
+    "distance": 269.44249112748014,
+    "total": 87.0
+  },
+  {
+    "id": "F000248",
+    "type": "outpatient",
+    "movement": 18.75,
+    "wait": 0.0,
+    "distance": 157.65573494761588,
+    "total": 59.75
+  },
+  {
+    "id": "F000249",
+    "type": "outpatient",
+    "movement": 8.5,
+    "wait": 0.0,
+    "distance": 70.6627864394826,
+    "total": 29.5
+  },
+  {
+    "id": "F000250",
+    "type": "outpatient",
+    "movement": 41.5,
+    "wait": 2.5,
+    "distance": 281.5035774331073,
+    "total": 86.0
+  },
+  {
+    "id": "F000251",
+    "type": "outpatient",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 262.9939678609645,
+    "total": 78.5
+  },
+  {
+    "id": "F000252",
+    "type": "outpatient",
+    "movement": 18.75,
+    "wait": 0.0,
+    "distance": 157.65573494761588,
+    "total": 50.75
+  },
+  {
+    "id": "F000253",
+    "type": "outpatient",
+    "movement": 47.5,
+    "wait": 0.0,
+    "distance": 280.46897473540486,
+    "total": 96.5
+  },
+  {
+    "id": "F000254",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 270.60975178882666,
+    "total": 87.0
+  },
+  {
+    "id": "F000255",
+    "type": "outpatient",
+    "movement": 46.0,
+    "wait": 0.0,
+    "distance": 264.04530004383327,
+    "total": 113.0
+  },
+  {
+    "id": "F000256",
+    "type": "outpatient",
+    "movement": 38.0,
+    "wait": 0.0,
+    "distance": 230.69003910550276,
+    "total": 92.0
+  },
+  {
+    "id": "F000257",
+    "type": "outpatient",
+    "movement": 43.5,
+    "wait": 0.0,
+    "distance": 294.7682270506352,
+    "total": 88.5
+  },
+  {
+    "id": "F000258",
+    "type": "outpatient",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 176.68117305330043,
+    "total": 91.5
+  },
+  {
+    "id": "F000259",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 72.5
+  },
+  {
+    "id": "F000260",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 0.0,
+    "distance": 285.8661658190517,
+    "total": 97.5
+  },
+  {
+    "id": "F000261",
+    "type": "outpatient",
+    "movement": 57.0,
+    "wait": 4.25,
+    "distance": 385.5301972117723,
+    "total": 126.25
+  },
+  {
+    "id": "F000262",
+    "type": "outpatient",
+    "movement": 43.5,
+    "wait": 0.0,
+    "distance": 294.7682270506352,
+    "total": 76.5
+  },
+  {
+    "id": "F000263",
+    "type": "outpatient",
+    "movement": 47.5,
+    "wait": 0.0,
+    "distance": 280.46897473540486,
+    "total": 107.5
+  },
+  {
+    "id": "F000264",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 4.0,
+    "distance": 233.85151067734853,
+    "total": 74.0
+  },
+  {
+    "id": "F000265",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 3.0,
+    "distance": 235.81540512071842,
+    "total": 82.0
+  },
+  {
+    "id": "F000266",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 70.5
+  },
+  {
+    "id": "F000267",
+    "type": "outpatient",
+    "movement": 43.0,
+    "wait": 0.0,
+    "distance": 269.4373541249367,
+    "total": 83.0
+  },
+  {
+    "id": "F000268",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 4.0,
+    "distance": 178.6753839637996,
+    "total": 61.5
+  },
+  {
+    "id": "F000269",
+    "type": "outpatient",
+    "movement": 18.5,
+    "wait": 0.0,
+    "distance": 156.97538366960248,
+    "total": 46.5
+  },
+  {
+    "id": "F000270",
+    "type": "outpatient",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 132.93592505016866,
+    "total": 47.5
+  },
+  {
+    "id": "F000271",
+    "type": "outpatient",
+    "movement": 46.0,
+    "wait": 0.0,
+    "distance": 264.04530004383327,
+    "total": 91.0
+  },
+  {
+    "id": "F000272",
+    "type": "outpatient",
+    "movement": 8.5,
+    "wait": 0.0,
+    "distance": 70.6627864394826,
+    "total": 47.5
+  },
+  {
+    "id": "F000273",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 2.0,
+    "distance": 235.81540512071842,
+    "total": 59.0
+  },
+  {
+    "id": "F000274",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.0,
+    "distance": 233.856647679892,
+    "total": 80.0
+  },
+  {
+    "id": "F000275",
+    "type": "outpatient",
+    "movement": 37.0,
+    "wait": 0.0,
+    "distance": 239.59210033708624,
+    "total": 70.0
+  },
+  {
+    "id": "F000276",
+    "type": "outpatient",
+    "movement": 49.5,
+    "wait": 1.0,
+    "distance": 324.6186178410291,
+    "total": 123.5
+  },
+  {
+    "id": "F000277",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 0.0,
+    "distance": 287.8249232598781,
+    "total": 93.5
+  },
+  {
+    "id": "F000278",
+    "type": "outpatient",
+    "movement": 53.0,
+    "wait": 3.0,
+    "distance": 352.01248823935,
+    "total": 97.0
+  },
+  {
+    "id": "F000279",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 3.0,
+    "distance": 336.6797041466563,
+    "total": 79.0
+  },
+  {
+    "id": "F000280",
+    "type": "outpatient",
+    "movement": 49.5,
+    "wait": 0.0,
+    "distance": 326.5773752818555,
+    "total": 111.5
+  },
+  {
+    "id": "F000281",
+    "type": "outpatient",
+    "movement": 46.0,
+    "wait": 0.0,
+    "distance": 264.04530004383327,
+    "total": 99.0
+  },
+  {
+    "id": "F000282",
+    "type": "outpatient",
+    "movement": 46.5,
+    "wait": 1.5,
+    "distance": 296.836361525801,
+    "total": 114.0
+  },
+  {
+    "id": "F000283",
+    "type": "outpatient",
+    "movement": 18.5,
+    "wait": 0.0,
+    "distance": 156.97538366960248,
+    "total": 55.5
+  },
+  {
+    "id": "F000284",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 4.0,
+    "distance": 206.0743913646639,
+    "total": 71.0
+  },
+  {
+    "id": "F000285",
+    "type": "outpatient",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 258.0839095038236,
+    "total": 103.5
+  },
+  {
+    "id": "F000286",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 2.5,
+    "distance": 233.856647679892,
+    "total": 78.5
+  },
+  {
+    "id": "F000287",
+    "type": "outpatient",
+    "movement": 51.0,
+    "wait": 0.0,
+    "distance": 343.0010499734271,
+    "total": 115.0
+  },
+  {
+    "id": "F000288",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 228.4594565962452,
+    "total": 73.0
+  },
+  {
+    "id": "F000289",
+    "type": "outpatient",
+    "movement": 41.5,
+    "wait": 5.0,
+    "distance": 281.5035774331073,
+    "total": 68.5
+  },
+  {
+    "id": "F000290",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 3.0,
+    "distance": 178.6753839637996,
+    "total": 63.5
+  },
+  {
+    "id": "F000291",
+    "type": "outpatient",
+    "movement": 46.0,
+    "wait": 0.0,
+    "distance": 264.04530004383327,
+    "total": 110.0
+  },
+  {
+    "id": "F000292",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 1.0,
+    "distance": 285.8661658190517,
+    "total": 86.5
+  },
+  {
+    "id": "F000293",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 3.0,
+    "distance": 235.81540512071842,
+    "total": 73.0
+  },
+  {
+    "id": "F000294",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 0.0,
+    "distance": 206.0743913646639,
+    "total": 72.0
+  },
+  {
+    "id": "F000295",
+    "type": "outpatient",
+    "movement": 38.0,
+    "wait": 0.0,
+    "distance": 230.6849021029593,
+    "total": 73.0
+  },
+  {
+    "id": "F000296",
+    "type": "outpatient",
+    "movement": 46.0,
+    "wait": 0.0,
+    "distance": 264.04530004383327,
+    "total": 97.0
+  },
+  {
+    "id": "F000297",
+    "type": "outpatient",
+    "movement": 44.5,
+    "wait": 1.0,
+    "distance": 287.8249232598781,
+    "total": 95.5
+  },
+  {
+    "id": "F000298",
+    "type": "outpatient",
+    "movement": 43.0,
+    "wait": 0.0,
+    "distance": 269.44249112748014,
+    "total": 111.0
+  },
+  {
+    "id": "F000299",
+    "type": "outpatient",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 176.68117305330043,
+    "total": 91.5
+  },
+  {
+    "id": "F000300",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.5,
+    "distance": 233.856647679892,
+    "total": 77.5
+  },
+  {
+    "id": "F000301",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 270.60975178882666,
+    "total": 101.0
+  },
+  {
+    "id": "F000302",
+    "type": "outpatient",
+    "movement": 48.0,
+    "wait": 0.0,
+    "distance": 336.6797041466563,
+    "total": 91.0
+  },
+  {
+    "id": "F000303",
+    "type": "outpatient",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 178.6753839637996,
+    "total": 57.5
+  },
+  {
+    "id": "F000304",
+    "type": "outpatient",
+    "movement": 49.5,
+    "wait": 4.0,
+    "distance": 326.5773752818555,
+    "total": 109.5
+  },
+  {
+    "id": "F000305",
+    "type": "outpatient",
+    "movement": 39.0,
+    "wait": 0.0,
+    "distance": 228.4594565962452,
+    "total": 90.0
+  },
+  {
+    "id": "F000306",
+    "type": "outpatient",
+    "movement": 52.0,
+    "wait": 0.0,
+    "distance": 346.7777451897949,
+    "total": 97.0
+  },
+  {
+    "id": "F000307",
+    "type": "outpatient",
+    "movement": 46.5,
+    "wait": 0.0,
+    "distance": 296.836361525801,
+    "total": 95.5
+  },
+  {
+    "id": "F000308",
+    "type": "outpatient",
+    "movement": 39.5,
+    "wait": 3.0,
+    "distance": 261.25051807821285,
+    "total": 90.5
+  },
+  {
+    "id": "F000309",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 0.0,
+    "distance": 233.85151067734853,
+    "total": 74.0
+  },
+  {
+    "id": "F000310",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 3.0,
+    "distance": 206.0743913646639,
+    "total": 55.0
+  },
+  {
+    "id": "F000311",
+    "type": "outpatient",
+    "movement": 18.5,
+    "wait": 0.0,
+    "distance": 156.97538366960248,
+    "total": 46.5
+  },
+  {
+    "id": "F000312",
+    "type": "outpatient",
+    "movement": 47.5,
+    "wait": 0.0,
+    "distance": 280.46897473540486,
+    "total": 106.5
+  },
+  {
+    "id": "F000313",
+    "type": "outpatient",
+    "movement": 56.5,
+    "wait": 0.0,
+    "distance": 388.689222285816,
+    "total": 135.5
+  },
+  {
+    "id": "F000314",
+    "type": "outpatient",
+    "movement": 52.5,
+    "wait": 0.0,
+    "distance": 319.22142675738223,
+    "total": 121.5
+  },
+  {
+    "id": "F000315",
+    "type": "outpatient",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 173.28332988269625,
+    "total": 72.5
+  },
+  {
+    "id": "F000316",
+    "type": "outpatient",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 281.5035774331073,
+    "total": 69.5
+  },
+  {
+    "id": "F000317",
+    "type": "outpatient",
+    "movement": 36.0,
+    "wait": 3.5,
+    "distance": 233.856647679892,
+    "total": 77.5
+  },
+  {
+    "id": "F000318",
+    "type": "outpatient",
+    "movement": 33.0,
+    "wait": 0.0,
+    "distance": 206.0743913646639,
+    "total": 58.0
+  },
+  {
+    "id": "F000319",
+    "type": "outpatient",
+    "movement": 27.5,
+    "wait": 1.5,
+    "distance": 176.68117305330043,
+    "total": 83.0
+  },
+  {
+    "id": "F000320",
+    "type": "outpatient",
+    "movement": 34.0,
+    "wait": 0.0,
+    "distance": 231.85729976684937,
+    "total": 82.0
+  },
+  {
+    "id": "F000321",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 53.0
+  },
+  {
+    "id": "F000322",
+    "type": "emergency_patient",
+    "movement": 23.25,
+    "wait": 0.0,
+    "distance": 198.23436740196428,
+    "total": 41.25
+  },
+  {
+    "id": "F000323",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 53.5
+  },
+  {
+    "id": "F000324",
+    "type": "emergency_patient",
+    "movement": 30.25,
+    "wait": 0.0,
+    "distance": 259.9945370899771,
+    "total": 44.25
+  },
+  {
+    "id": "F000325",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 50.0
+  },
+  {
+    "id": "F000326",
+    "type": "emergency_patient",
+    "movement": 23.25,
+    "wait": 0.0,
+    "distance": 198.23436740196428,
+    "total": 39.25
+  },
+  {
+    "id": "F000327",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 53.0
+  },
+  {
+    "id": "F000328",
+    "type": "emergency_patient",
+    "movement": 30.25,
+    "wait": 0.0,
+    "distance": 259.9945370899771,
+    "total": 47.25
+  },
+  {
+    "id": "F000329",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 59.5
+  },
+  {
+    "id": "F000330",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 47.0
+  },
+  {
+    "id": "F000331",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 42.0
+  },
+  {
+    "id": "F000332",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 46.0
+  },
+  {
+    "id": "F000333",
+    "type": "emergency_patient",
+    "movement": 24.0,
+    "wait": 0.0,
+    "distance": 204.48069182957684,
+    "total": 38.0
+  },
+  {
+    "id": "F000334",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 48.0
+  },
+  {
+    "id": "F000335",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 44.5
+  },
+  {
+    "id": "F000336",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 45.0
+  },
+  {
+    "id": "F000337",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 54.5
+  },
+  {
+    "id": "F000338",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 50.5
+  },
+  {
+    "id": "F000339",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 51.0
+  },
+  {
+    "id": "F000340",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 48.5
+  },
+  {
+    "id": "F000341",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 46.5
+  },
+  {
+    "id": "F000342",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 55.5
+  },
+  {
+    "id": "F000343",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 55.5
+  },
+  {
+    "id": "F000344",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 48.5
+  },
+  {
+    "id": "F000345",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 47.0
+  },
+  {
+    "id": "F000346",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 50.5
+  },
+  {
+    "id": "F000347",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 58.5
+  },
+  {
+    "id": "F000348",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 47.5
+  },
+  {
+    "id": "F000349",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 48.5
+  },
+  {
+    "id": "F000350",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 49.0
+  },
+  {
+    "id": "F000351",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 42.0
+  },
+  {
+    "id": "F000352",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 51.5
+  },
+  {
+    "id": "F000353",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 50.5
+  },
+  {
+    "id": "F000354",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.5,
+    "distance": 288.10916292717025,
+    "total": 55.0
+  },
+  {
+    "id": "F000355",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 55.0
+  },
+  {
+    "id": "F000356",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 46.5
+  },
+  {
+    "id": "F000357",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 44.5
+  },
+  {
+    "id": "F000358",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 46.0
+  },
+  {
+    "id": "F000359",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 50.0
+  },
+  {
+    "id": "F000360",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 1.0,
+    "distance": 249.35671090519287,
+    "total": 47.0
+  },
+  {
+    "id": "F000361",
+    "type": "emergency_patient",
+    "movement": 26.5,
+    "wait": 0.0,
+    "distance": 227.84179024091173,
+    "total": 44.5
+  },
+  {
+    "id": "F000362",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 46.0
+  },
+  {
+    "id": "F000363",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 46.0
+  },
+  {
+    "id": "F000364",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 52.0
+  },
+  {
+    "id": "F000365",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 1.5,
+    "distance": 288.10916292717025,
+    "total": 51.0
+  },
+  {
+    "id": "F000366",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 52.5
+  },
+  {
+    "id": "F000367",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 52.5
+  },
+  {
+    "id": "F000368",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 44.0
+  },
+  {
+    "id": "F000369",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 43.0
+  },
+  {
+    "id": "F000370",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 44.0
+  },
+  {
+    "id": "F000371",
+    "type": "emergency_patient",
+    "movement": 26.5,
+    "wait": 0.0,
+    "distance": 227.84179024091173,
+    "total": 40.5
+  },
+  {
+    "id": "F000372",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 48.0
+  },
+  {
+    "id": "F000373",
+    "type": "emergency_patient",
+    "movement": 24.0,
+    "wait": 0.0,
+    "distance": 204.48069182957684,
+    "total": 33.0
+  },
+  {
+    "id": "F000374",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 53.5
+  },
+  {
+    "id": "F000375",
+    "type": "emergency_patient",
+    "movement": 23.25,
+    "wait": 0.0,
+    "distance": 198.23436740196428,
+    "total": 39.25
+  },
+  {
+    "id": "F000376",
+    "type": "emergency_patient",
+    "movement": 30.25,
+    "wait": 0.0,
+    "distance": 259.9945370899771,
+    "total": 40.25
+  },
+  {
+    "id": "F000377",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 52.5
+  },
+  {
+    "id": "F000378",
+    "type": "emergency_patient",
+    "movement": 26.5,
+    "wait": 0.0,
+    "distance": 227.84179024091173,
+    "total": 41.5
+  },
+  {
+    "id": "F000379",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 41.0
+  },
+  {
+    "id": "F000380",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.5,
+    "distance": 288.10916292717025,
+    "total": 53.0
+  },
+  {
+    "id": "F000381",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 2.0,
+    "distance": 249.35671090519287,
+    "total": 47.0
+  },
+  {
+    "id": "F000382",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 46.0
+  },
+  {
+    "id": "F000383",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 42.0
+  },
+  {
+    "id": "F000384",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 46.5
+  },
+  {
+    "id": "F000385",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.5,
+    "distance": 288.10916292717025,
+    "total": 55.0
+  },
+  {
+    "id": "F000386",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 51.5
+  },
+  {
+    "id": "F000387",
+    "type": "emergency_patient",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 288.10916292717025,
+    "total": 54.5
+  },
+  {
+    "id": "F000388",
+    "type": "emergency_patient",
+    "movement": 23.25,
+    "wait": 0.0,
+    "distance": 198.23436740196428,
+    "total": 41.25
+  },
+  {
+    "id": "F000389",
+    "type": "emergency_patient",
+    "movement": 23.25,
+    "wait": 0.0,
+    "distance": 198.23436740196428,
+    "total": 37.25
+  },
+  {
+    "id": "F000390",
+    "type": "emergency_patient",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 249.35671090519287,
+    "total": 49.0
+  },
+  {
+    "id": "F000391",
+    "type": "inpatient_transfer",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 205.0682182199229,
+    "total": 49.5
+  },
+  {
+    "id": "F000392",
+    "type": "inpatient_transfer",
+    "movement": 28.0,
+    "wait": 0.5,
+    "distance": 144.15051861256237,
+    "total": 59.5
+  },
+  {
+    "id": "F000393",
+    "type": "inpatient_transfer",
+    "movement": 40.0,
+    "wait": 0.0,
+    "distance": 242.18220312323893,
+    "total": 64.0
+  },
+  {
+    "id": "F000394",
+    "type": "inpatient_transfer",
+    "movement": 33.5,
+    "wait": 0.0,
+    "distance": 191.37465868326296,
+    "total": 58.5
+  },
+  {
+    "id": "F000395",
+    "type": "inpatient_transfer",
+    "movement": 32.5,
+    "wait": 5.0,
+    "distance": 186.97527344501324,
+    "total": 55.5
+  },
+  {
+    "id": "F000396",
+    "type": "inpatient_transfer",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 171.5420618695605,
+    "total": 64.0
+  },
+  {
+    "id": "F000397",
+    "type": "inpatient_transfer",
+    "movement": 28.0,
+    "wait": 3.0,
+    "distance": 144.15051861256237,
+    "total": 55.0
+  },
+  {
+    "id": "F000398",
+    "type": "inpatient_transfer",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 171.5420618695605,
+    "total": 56.0
+  },
+  {
+    "id": "F000399",
+    "type": "inpatient_transfer",
+    "movement": 24.0,
+    "wait": 1.75,
+    "distance": 126.05757383765271,
+    "total": 50.75
+  },
+  {
+    "id": "F000400",
+    "type": "inpatient_transfer",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 164.81002585963006,
+    "total": 46.5
+  },
+  {
+    "id": "F000401",
+    "type": "inpatient_transfer",
+    "movement": 46.0,
+    "wait": 4.0,
+    "distance": 287.1005936774706,
+    "total": 66.0
+  },
+  {
+    "id": "F000402",
+    "type": "inpatient_transfer",
+    "movement": 40.0,
+    "wait": 0.0,
+    "distance": 242.18220312323893,
+    "total": 68.0
+  },
+  {
+    "id": "F000403",
+    "type": "inpatient_transfer",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 236.85914671517077,
+    "total": 76.5
+  },
+  {
+    "id": "F000404",
+    "type": "inpatient_transfer",
+    "movement": 35.5,
+    "wait": 3.0,
+    "distance": 192.55608251167368,
+    "total": 51.5
+  },
+  {
+    "id": "F000405",
+    "type": "inpatient_transfer",
+    "movement": 24.0,
+    "wait": 0.75,
+    "distance": 126.05757383765271,
+    "total": 59.75
+  },
+  {
+    "id": "F000406",
+    "type": "inpatient_transfer",
+    "movement": 33.5,
+    "wait": 0.0,
+    "distance": 182.90297063453968,
+    "total": 61.5
+  },
+  {
+    "id": "F000407",
+    "type": "inpatient_transfer",
+    "movement": 40.0,
+    "wait": 0.0,
+    "distance": 242.18220312323893,
+    "total": 61.0
+  },
+  {
+    "id": "F000408",
+    "type": "inpatient_transfer",
+    "movement": 32.5,
+    "wait": 2.75,
+    "distance": 186.97527344501324,
+    "total": 51.25
+  },
+  {
+    "id": "F000409",
+    "type": "inpatient_transfer",
+    "movement": 31.5,
+    "wait": 0.0,
+    "distance": 165.16453925467556,
+    "total": 56.5
+  },
+  {
+    "id": "F000410",
+    "type": "inpatient_transfer",
+    "movement": 31.5,
+    "wait": 0.0,
+    "distance": 181.2645035158784,
+    "total": 54.5
+  },
+  {
+    "id": "F000411",
+    "type": "inpatient_transfer",
+    "movement": 31.5,
+    "wait": 2.25,
+    "distance": 181.2645035158784,
+    "total": 51.75
+  },
+  {
+    "id": "F000412",
+    "type": "inpatient_transfer",
+    "movement": 27.5,
+    "wait": 3.0,
+    "distance": 147.0715944797659,
+    "total": 64.5
+  },
+  {
+    "id": "F000413",
+    "type": "inpatient_transfer",
+    "movement": 27.5,
+    "wait": 3.0,
+    "distance": 147.0715944797659,
+    "total": 46.5
+  },
+  {
+    "id": "F000414",
+    "type": "inpatient_transfer",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 210.29451389153783,
+    "total": 49.5
+  },
+  {
+    "id": "F000415",
+    "type": "inpatient_transfer",
+    "movement": 37.5,
+    "wait": 3.0,
+    "distance": 209.46760345817262,
+    "total": 56.5
+  },
+  {
+    "id": "F000416",
+    "type": "inpatient_transfer",
+    "movement": 47.0,
+    "wait": 6.25,
+    "distance": 291.49997891572036,
+    "total": 81.25
+  },
+  {
+    "id": "F000417",
+    "type": "inpatient_transfer",
+    "movement": 27.5,
+    "wait": 0.75,
+    "distance": 147.0715944797659,
+    "total": 61.25
+  },
+  {
+    "id": "F000418",
+    "type": "inpatient_transfer",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 226.18289407011005,
+    "total": 52.5
+  },
+  {
+    "id": "F000419",
+    "type": "inpatient_transfer",
+    "movement": 32.5,
+    "wait": 3.0,
+    "distance": 186.97527344501324,
+    "total": 68.5
+  },
+  {
+    "id": "F000420",
+    "type": "inpatient_transfer",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 144.15051861256237,
+    "total": 59.0
+  },
+  {
+    "id": "F000421",
+    "type": "inpatient_transfer",
+    "movement": 33.5,
+    "wait": 4.0,
+    "distance": 182.90297063453968,
+    "total": 72.5
+  },
+  {
+    "id": "F000422",
+    "type": "inpatient_transfer",
+    "movement": 37.5,
+    "wait": 5.0,
+    "distance": 210.29451389153783,
+    "total": 59.5
+  },
+  {
+    "id": "F000423",
+    "type": "inpatient_transfer",
+    "movement": 41.5,
+    "wait": 0.5,
+    "distance": 236.85914671517077,
+    "total": 77.0
+  },
+  {
+    "id": "F000424",
+    "type": "inpatient_transfer",
+    "movement": 46.0,
+    "wait": 7.0,
+    "distance": 287.1005936774706,
+    "total": 88.0
+  },
+  {
+    "id": "F000425",
+    "type": "inpatient_transfer",
+    "movement": 40.5,
+    "wait": 5.0,
+    "distance": 232.45976147692105,
+    "total": 70.5
+  },
+  {
+    "id": "F000426",
+    "type": "inpatient_transfer",
+    "movement": 40.0,
+    "wait": 0.0,
+    "distance": 242.18220312323893,
+    "total": 57.0
+  },
+  {
+    "id": "F000427",
+    "type": "inpatient_transfer",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 186.97527344501324,
+    "total": 48.5
+  },
+  {
+    "id": "F000428",
+    "type": "inpatient_transfer",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 236.85914671517077,
+    "total": 70.5
+  },
+  {
+    "id": "F000429",
+    "type": "inpatient_transfer",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 144.15051861256237,
+    "total": 45.0
+  },
+  {
+    "id": "F000430",
+    "type": "inpatient_transfer",
+    "movement": 40.0,
+    "wait": 3.0,
+    "distance": 242.18220312323893,
+    "total": 63.0
+  },
+  {
+    "id": "F000431",
+    "type": "inpatient_transfer",
+    "movement": 33.5,
+    "wait": 0.0,
+    "distance": 182.90297063453968,
+    "total": 57.5
+  },
+  {
+    "id": "F000432",
+    "type": "inpatient_transfer",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 226.18289407011005,
+    "total": 52.5
+  },
+  {
+    "id": "F000433",
+    "type": "inpatient_transfer",
+    "movement": 32.5,
+    "wait": 3.0,
+    "distance": 186.97527344501324,
+    "total": 67.5
+  },
+  {
+    "id": "F000434",
+    "type": "inpatient_transfer",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 164.81002585963006,
+    "total": 51.5
+  },
+  {
+    "id": "F000435",
+    "type": "inpatient_transfer",
+    "movement": 31.5,
+    "wait": 1.0,
+    "distance": 165.16453925467556,
+    "total": 45.5
+  },
+  {
+    "id": "F000436",
+    "type": "inpatient_transfer",
+    "movement": 41.0,
+    "wait": 4.0,
+    "distance": 247.19691471222322,
+    "total": 73.0
+  },
+  {
+    "id": "F000437",
+    "type": "inpatient_transfer",
+    "movement": 24.0,
+    "wait": 5.5,
+    "distance": 126.05757383765271,
+    "total": 48.5
+  },
+  {
+    "id": "F000438",
+    "type": "inpatient_transfer",
+    "movement": 43.0,
+    "wait": 2.0,
+    "distance": 264.9353460920874,
+    "total": 68.0
+  },
+  {
+    "id": "F000439",
+    "type": "inpatient_transfer",
+    "movement": 43.0,
+    "wait": 2.0,
+    "distance": 264.9353460920874,
+    "total": 61.0
+  },
+  {
+    "id": "F000440",
+    "type": "inpatient_transfer",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 210.29451389153783,
+    "total": 69.5
+  },
+  {
+    "id": "F000441",
+    "type": "inpatient_transfer",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 209.46760345817262,
+    "total": 49.5
+  },
+  {
+    "id": "F000442",
+    "type": "inpatient_transfer",
+    "movement": 41.0,
+    "wait": 0.25,
+    "distance": 246.58158836148866,
+    "total": 54.25
+  },
+  {
+    "id": "F000443",
+    "type": "inpatient_transfer",
+    "movement": 33.5,
+    "wait": 7.0,
+    "distance": 191.37465868326296,
+    "total": 73.5
+  },
+  {
+    "id": "F000444",
+    "type": "inpatient_transfer",
+    "movement": 33.5,
+    "wait": 0.75,
+    "distance": 191.37465868326296,
+    "total": 63.25
+  },
+  {
+    "id": "F000445",
+    "type": "inpatient_transfer",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 209.46760345817262,
+    "total": 68.5
+  },
+  {
+    "id": "F000446",
+    "type": "inpatient_transfer",
+    "movement": 40.0,
+    "wait": 2.25,
+    "distance": 242.18220312323893,
+    "total": 69.25
+  },
+  {
+    "id": "F000447",
+    "type": "inpatient_transfer",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 236.85914671517077,
+    "total": 54.5
+  },
+  {
+    "id": "F000448",
+    "type": "inpatient_transfer",
+    "movement": 31.5,
+    "wait": 0.0,
+    "distance": 165.16453925467556,
+    "total": 66.5
+  },
+  {
+    "id": "F000449",
+    "type": "inpatient_transfer",
+    "movement": 47.0,
+    "wait": 0.0,
+    "distance": 291.49997891572036,
+    "total": 66.0
+  },
+  {
+    "id": "F000450",
+    "type": "inpatient_transfer",
+    "movement": 40.0,
+    "wait": 5.25,
+    "distance": 242.18220312323893,
+    "total": 76.25
+  },
+  {
+    "id": "F000451",
+    "type": "inpatient_transfer",
+    "movement": 24.0,
+    "wait": 0.0,
+    "distance": 126.05757383765271,
+    "total": 44.0
+  },
+  {
+    "id": "F000452",
+    "type": "inpatient_transfer",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 205.0682182199229,
+    "total": 68.5
+  },
+  {
+    "id": "F000453",
+    "type": "inpatient_transfer",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 144.15051861256237,
+    "total": 49.0
+  },
+  {
+    "id": "F000454",
+    "type": "inpatient_transfer",
+    "movement": 31.5,
+    "wait": 0.0,
+    "distance": 165.16453925467556,
+    "total": 52.5
+  },
+  {
+    "id": "F000455",
+    "type": "inpatient_transfer",
+    "movement": 40.0,
+    "wait": 0.0,
+    "distance": 242.18220312323893,
+    "total": 54.0
+  },
+  {
+    "id": "F000456",
+    "type": "inpatient_transfer",
+    "movement": 40.0,
+    "wait": 6.0,
+    "distance": 242.18220312323893,
+    "total": 68.0
+  },
+  {
+    "id": "F000457",
+    "type": "inpatient_transfer",
+    "movement": 31.5,
+    "wait": 4.0,
+    "distance": 165.16453925467556,
+    "total": 57.5
+  },
+  {
+    "id": "F000458",
+    "type": "inpatient_transfer",
+    "movement": 35.5,
+    "wait": 0.0,
+    "distance": 192.55608251167368,
+    "total": 65.5
+  },
+  {
+    "id": "F000459",
+    "type": "inpatient_transfer",
+    "movement": 32.5,
+    "wait": 6.0,
+    "distance": 186.97527344501324,
+    "total": 64.5
+  },
+  {
+    "id": "F000460",
+    "type": "inpatient_transfer",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 209.46760345817262,
+    "total": 57.5
+  },
+  {
+    "id": "F000461",
+    "type": "inpatient_transfer",
+    "movement": 33.5,
+    "wait": 5.75,
+    "distance": 191.37465868326296,
+    "total": 68.25
+  },
+  {
+    "id": "F000462",
+    "type": "inpatient_transfer",
+    "movement": 40.0,
+    "wait": 3.25,
+    "distance": 242.18220312323893,
+    "total": 73.25
+  },
+  {
+    "id": "F000463",
+    "type": "inpatient_transfer",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 144.15051861256237,
+    "total": 57.0
+  },
+  {
+    "id": "F000464",
+    "type": "inpatient_transfer",
+    "movement": 37.5,
+    "wait": 1.75,
+    "distance": 226.18289407011005,
+    "total": 53.25
+  },
+  {
+    "id": "F000465",
+    "type": "inpatient_transfer",
+    "movement": 40.0,
+    "wait": 0.25,
+    "distance": 242.18220312323893,
+    "total": 52.25
+  },
+  {
+    "id": "F000466",
+    "type": "inpatient_transfer",
+    "movement": 29.5,
+    "wait": 8.0,
+    "distance": 164.81002585963006,
+    "total": 57.5
+  },
+  {
+    "id": "F000467",
+    "type": "inpatient_transfer",
+    "movement": 37.0,
+    "wait": 0.0,
+    "distance": 220.01695553785572,
+    "total": 50.0
+  },
+  {
+    "id": "F000468",
+    "type": "inpatient_transfer",
+    "movement": 27.5,
+    "wait": 5.0,
+    "distance": 147.0715944797659,
+    "total": 49.5
+  },
+  {
+    "id": "F000469",
+    "type": "inpatient_transfer",
+    "movement": 32.5,
+    "wait": 4.75,
+    "distance": 186.97527344501324,
+    "total": 63.25
+  },
+  {
+    "id": "F000470",
+    "type": "inpatient_transfer",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 171.5420618695605,
+    "total": 49.0
+  },
+  {
+    "id": "F000471",
+    "type": "inpatient_transfer",
+    "movement": 37.5,
+    "wait": 7.5,
+    "distance": 210.29451389153783,
+    "total": 60.0
+  },
+  {
+    "id": "F000472",
+    "type": "inpatient_transfer",
+    "movement": 32.5,
+    "wait": 3.0,
+    "distance": 186.97527344501324,
+    "total": 64.5
+  },
+  {
+    "id": "F000473",
+    "type": "inpatient_transfer",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 147.0715944797659,
+    "total": 51.5
+  },
+  {
+    "id": "F000474",
+    "type": "inpatient_transfer",
+    "movement": 32.5,
+    "wait": 0.5,
+    "distance": 186.97527344501324,
+    "total": 61.0
+  },
+  {
+    "id": "F000475",
+    "type": "inpatient_transfer",
+    "movement": 32.0,
+    "wait": 6.5,
+    "distance": 171.5420618695605,
+    "total": 50.5
+  },
+  {
+    "id": "F000476",
+    "type": "inpatient_transfer",
+    "movement": 46.0,
+    "wait": 3.0,
+    "distance": 287.1005936774706,
+    "total": 68.0
+  },
+  {
+    "id": "F000477",
+    "type": "inpatient_transfer",
+    "movement": 24.0,
+    "wait": 0.0,
+    "distance": 126.05757383765271,
+    "total": 52.0
+  },
+  {
+    "id": "F000478",
+    "type": "inpatient_transfer",
+    "movement": 29.5,
+    "wait": 2.75,
+    "distance": 164.81002585963006,
+    "total": 46.25
+  },
+  {
+    "id": "F000479",
+    "type": "inpatient_transfer",
+    "movement": 33.5,
+    "wait": 0.0,
+    "distance": 191.37465868326296,
+    "total": 50.5
+  },
+  {
+    "id": "F000480",
+    "type": "inpatient_transfer",
+    "movement": 24.0,
+    "wait": 3.25,
+    "distance": 126.05757383765271,
+    "total": 48.25
+  },
+  {
+    "id": "F000481",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 5.5,
+    "distance": 198.71971061263363,
+    "total": 72.0
+  },
+  {
+    "id": "F000482",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 253.92664029085932,
+    "total": 98.5
+  },
+  {
+    "id": "F000483",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 2.0,
+    "distance": 244.2041986445414,
+    "total": 120.5
+  },
+  {
+    "id": "F000484",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 99.5
+  },
+  {
+    "id": "F000485",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 68.5
+  },
+  {
+    "id": "F000486",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 88.5
+  },
+  {
+    "id": "F000487",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 118.5
+  },
+  {
+    "id": "F000488",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 97.5
+  },
+  {
+    "id": "F000489",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 1.0,
+    "distance": 198.71971061263363,
+    "total": 113.5
+  },
+  {
+    "id": "F000490",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 103.5
+  },
+  {
+    "id": "F000491",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 121.5
+  },
+  {
+    "id": "F000492",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 90.5
+  },
+  {
+    "id": "F000493",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 105.5
+  },
+  {
+    "id": "F000494",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 101.5
+  },
+  {
+    "id": "F000495",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 4.0,
+    "distance": 253.92664029085932,
+    "total": 117.5
+  },
+  {
+    "id": "F000496",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 2.5,
+    "distance": 253.92664029085932,
+    "total": 69.0
+  },
+  {
+    "id": "F000497",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 118.5
+  },
+  {
+    "id": "F000498",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 127.5
+  },
+  {
+    "id": "F000499",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 122.5
+  },
+  {
+    "id": "F000500",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 2.5,
+    "distance": 198.71971061263363,
+    "total": 115.0
+  },
+  {
+    "id": "F000501",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 66.5
+  },
+  {
+    "id": "F000502",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 2.5,
+    "distance": 253.92664029085932,
+    "total": 87.0
+  },
+  {
+    "id": "F000503",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 89.5
+  },
+  {
+    "id": "F000504",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 4.0,
+    "distance": 253.92664029085932,
+    "total": 103.5
+  },
+  {
+    "id": "F000505",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 79.5
+  },
+  {
+    "id": "F000506",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 86.5
+  },
+  {
+    "id": "F000507",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 1.0,
+    "distance": 244.2041986445414,
+    "total": 133.5
+  },
+  {
+    "id": "F000508",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 72.5
+  },
+  {
+    "id": "F000509",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 3.5,
+    "distance": 198.71971061263363,
+    "total": 100.0
+  },
+  {
+    "id": "F000510",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 4.5,
+    "distance": 198.71971061263363,
+    "total": 95.0
+  },
+  {
+    "id": "F000511",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 96.5
+  },
+  {
+    "id": "F000512",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 82.5
+  },
+  {
+    "id": "F000513",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 1.0,
+    "distance": 253.92664029085932,
+    "total": 97.5
+  },
+  {
+    "id": "F000514",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 81.5
+  },
+  {
+    "id": "F000515",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.5,
+    "distance": 298.845030845091,
+    "total": 77.0
+  },
+  {
+    "id": "F000516",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 121.5
+  },
+  {
+    "id": "F000517",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 66.5
+  },
+  {
+    "id": "F000518",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 77.5
+  },
+  {
+    "id": "F000519",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 4.5,
+    "distance": 253.92664029085932,
+    "total": 110.0
+  },
+  {
+    "id": "F000520",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 73.5
+  },
+  {
+    "id": "F000521",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 84.5
+  },
+  {
+    "id": "F000522",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 97.5
+  },
+  {
+    "id": "F000523",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 5.5,
+    "distance": 298.845030845091,
+    "total": 105.0
+  },
+  {
+    "id": "F000524",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 1.5,
+    "distance": 298.845030845091,
+    "total": 94.0
+  },
+  {
+    "id": "F000525",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 77.5
+  },
+  {
+    "id": "F000526",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 253.92664029085932,
+    "total": 101.5
+  },
+  {
+    "id": "F000527",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 103.5
+  },
+  {
+    "id": "F000528",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 98.5
+  },
+  {
+    "id": "F000529",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 112.5
+  },
+  {
+    "id": "F000530",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 94.5
+  },
+  {
+    "id": "F000531",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 2.0,
+    "distance": 198.71971061263363,
+    "total": 110.5
+  },
+  {
+    "id": "F000532",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 67.5
+  },
+  {
+    "id": "F000533",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 100.5
+  },
+  {
+    "id": "F000534",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 253.92664029085932,
+    "total": 110.5
+  },
+  {
+    "id": "F000535",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 3.0,
+    "distance": 216.81265538754326,
+    "total": 75.5
+  },
+  {
+    "id": "F000536",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.5,
+    "distance": 198.71971061263363,
+    "total": 112.0
+  },
+  {
+    "id": "F000537",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 253.92664029085932,
+    "total": 83.5
+  },
+  {
+    "id": "F000538",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 3.0,
+    "distance": 298.845030845091,
+    "total": 90.5
+  },
+  {
+    "id": "F000539",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 98.5
+  },
+  {
+    "id": "F000540",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 253.92664029085932,
+    "total": 87.5
+  },
+  {
+    "id": "F000541",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 3.0,
+    "distance": 198.71971061263363,
+    "total": 94.5
+  },
+  {
+    "id": "F000542",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 103.5
+  },
+  {
+    "id": "F000543",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 2.5,
+    "distance": 198.71971061263363,
+    "total": 106.0
+  },
+  {
+    "id": "F000544",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 91.5
+  },
+  {
+    "id": "F000545",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 1.5,
+    "distance": 298.845030845091,
+    "total": 106.0
+  },
+  {
+    "id": "F000546",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 1.0,
+    "distance": 253.92664029085932,
+    "total": 110.5
+  },
+  {
+    "id": "F000547",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 6.0,
+    "distance": 198.71971061263363,
+    "total": 93.5
+  },
+  {
+    "id": "F000548",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 104.5
+  },
+  {
+    "id": "F000549",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 1.5,
+    "distance": 244.2041986445414,
+    "total": 112.0
+  },
+  {
+    "id": "F000550",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 253.92664029085932,
+    "total": 120.5
+  },
+  {
+    "id": "F000551",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 1.5,
+    "distance": 298.845030845091,
+    "total": 105.0
+  },
+  {
+    "id": "F000552",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 3.0,
+    "distance": 216.81265538754326,
+    "total": 81.5
+  },
+  {
+    "id": "F000553",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 253.92664029085932,
+    "total": 68.5
+  },
+  {
+    "id": "F000554",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 2.0,
+    "distance": 198.71971061263363,
+    "total": 97.5
+  },
+  {
+    "id": "F000555",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 107.5
+  },
+  {
+    "id": "F000556",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 73.5
+  },
+  {
+    "id": "F000557",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 100.5
+  },
+  {
+    "id": "F000558",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 103.5
+  },
+  {
+    "id": "F000559",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 64.5
+  },
+  {
+    "id": "F000560",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.5,
+    "distance": 298.845030845091,
+    "total": 75.0
+  },
+  {
+    "id": "F000561",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 82.5
+  },
+  {
+    "id": "F000562",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 110.5
+  },
+  {
+    "id": "F000563",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 253.92664029085932,
+    "total": 83.5
+  },
+  {
+    "id": "F000564",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 1.0,
+    "distance": 198.71971061263363,
+    "total": 62.5
+  },
+  {
+    "id": "F000565",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 253.92664029085932,
+    "total": 101.5
+  },
+  {
+    "id": "F000566",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 75.5
+  },
+  {
+    "id": "F000567",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 81.5
+  },
+  {
+    "id": "F000568",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 114.5
+  },
+  {
+    "id": "F000569",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 93.5
+  },
+  {
+    "id": "F000570",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 3.0,
+    "distance": 198.71971061263363,
+    "total": 125.5
+  },
+  {
+    "id": "F000571",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 74.5
+  },
+  {
+    "id": "F000572",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 4.5,
+    "distance": 298.845030845091,
+    "total": 79.0
+  },
+  {
+    "id": "F000573",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 2.0,
+    "distance": 198.71971061263363,
+    "total": 69.5
+  },
+  {
+    "id": "F000574",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 2.0,
+    "distance": 253.92664029085932,
+    "total": 117.5
+  },
+  {
+    "id": "F000575",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 1.5,
+    "distance": 198.71971061263363,
+    "total": 93.0
+  },
+  {
+    "id": "F000576",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 118.5
+  },
+  {
+    "id": "F000577",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 88.5
+  },
+  {
+    "id": "F000578",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 4.0,
+    "distance": 298.845030845091,
+    "total": 80.5
+  },
+  {
+    "id": "F000579",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 71.5
+  },
+  {
+    "id": "F000580",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 101.5
+  },
+  {
+    "id": "F000581",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 95.5
+  },
+  {
+    "id": "F000582",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 114.5
+  },
+  {
+    "id": "F000583",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 116.5
+  },
+  {
+    "id": "F000584",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 71.5
+  },
+  {
+    "id": "F000585",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 131.5
+  },
+  {
+    "id": "F000586",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 105.5
+  },
+  {
+    "id": "F000587",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 97.5
+  },
+  {
+    "id": "F000588",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 65.5
+  },
+  {
+    "id": "F000589",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 121.5
+  },
+  {
+    "id": "F000590",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 69.5
+  },
+  {
+    "id": "F000591",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 3.0,
+    "distance": 253.92664029085932,
+    "total": 73.5
+  },
+  {
+    "id": "F000592",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 107.5
+  },
+  {
+    "id": "F000593",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 96.5
+  },
+  {
+    "id": "F000594",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 107.5
+  },
+  {
+    "id": "F000595",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 97.5
+  },
+  {
+    "id": "F000596",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 90.5
+  },
+  {
+    "id": "F000597",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 3.5,
+    "distance": 253.92664029085932,
+    "total": 88.0
+  },
+  {
+    "id": "F000598",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 3.5,
+    "distance": 198.71971061263363,
+    "total": 114.0
+  },
+  {
+    "id": "F000599",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 87.5
+  },
+  {
+    "id": "F000600",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 3.0,
+    "distance": 198.71971061263363,
+    "total": 104.5
+  },
+  {
+    "id": "F000601",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 4.5,
+    "distance": 216.81265538754326,
+    "total": 131.0
+  },
+  {
+    "id": "F000602",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 5.0,
+    "distance": 298.845030845091,
+    "total": 135.5
+  },
+  {
+    "id": "F000603",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 1.0,
+    "distance": 198.71971061263363,
+    "total": 114.5
+  },
+  {
+    "id": "F000604",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 105.5
+  },
+  {
+    "id": "F000605",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 85.5
+  },
+  {
+    "id": "F000606",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 66.5
+  },
+  {
+    "id": "F000607",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 98.5
+  },
+  {
+    "id": "F000608",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 3.5,
+    "distance": 298.845030845091,
+    "total": 118.0
+  },
+  {
+    "id": "F000609",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 2.0,
+    "distance": 198.71971061263363,
+    "total": 99.5
+  },
+  {
+    "id": "F000610",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 66.5
+  },
+  {
+    "id": "F000611",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 253.92664029085932,
+    "total": 117.5
+  },
+  {
+    "id": "F000612",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 253.92664029085932,
+    "total": 68.5
+  },
+  {
+    "id": "F000613",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 102.5
+  },
+  {
+    "id": "F000614",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 112.5
+  },
+  {
+    "id": "F000615",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 94.5
+  },
+  {
+    "id": "F000616",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 4.5,
+    "distance": 198.71971061263363,
+    "total": 76.0
+  },
+  {
+    "id": "F000617",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 1.0,
+    "distance": 253.92664029085932,
+    "total": 124.5
+  },
+  {
+    "id": "F000618",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 198.71971061263363,
+    "total": 98.5
+  },
+  {
+    "id": "F000619",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 0.5,
+    "distance": 198.71971061263363,
+    "total": 78.0
+  },
+  {
+    "id": "F000620",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 4.5,
+    "distance": 253.92664029085932,
+    "total": 88.0
+  },
+  {
+    "id": "F000621",
+    "type": "visitor",
+    "movement": 41.5,
+    "wait": 0.0,
+    "distance": 298.845030845091,
+    "total": 107.5
+  },
+  {
+    "id": "F000622",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 114.5
+  },
+  {
+    "id": "F000623",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 109.5
+  },
+  {
+    "id": "F000624",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 126.5
+  },
+  {
+    "id": "F000625",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 118.5
+  },
+  {
+    "id": "F000626",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 3.5,
+    "distance": 198.71971061263363,
+    "total": 119.0
+  },
+  {
+    "id": "F000627",
+    "type": "visitor",
+    "movement": 34.5,
+    "wait": 0.0,
+    "distance": 216.81265538754326,
+    "total": 90.5
+  },
+  {
+    "id": "F000628",
+    "type": "visitor",
+    "movement": 30.5,
+    "wait": 2.0,
+    "distance": 198.71971061263363,
+    "total": 109.5
+  },
+  {
+    "id": "F000629",
+    "type": "visitor",
+    "movement": 36.5,
+    "wait": 0.0,
+    "distance": 253.92664029085932,
+    "total": 104.5
+  },
+  {
+    "id": "F000630",
+    "type": "visitor",
+    "movement": 37.5,
+    "wait": 0.0,
+    "distance": 244.2041986445414,
+    "total": 122.5
+  },
+  {
+    "id": "F000631",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 1.0,
+    "distance": 176.84528959128866,
+    "total": 29.25
+  },
+  {
+    "id": "F000632",
+    "type": "staff",
+    "movement": 28.5,
+    "wait": 0.0,
+    "distance": 181.88584813466244,
+    "total": 32.5
+  },
+  {
+    "id": "F000633",
+    "type": "staff",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 184.01384295964962,
+    "total": 33.0
+  },
+  {
+    "id": "F000634",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 25.0
+  },
+  {
+    "id": "F000635",
+    "type": "staff",
+    "movement": 17.25,
+    "wait": 0.0,
+    "distance": 122.50668528913118,
+    "total": 21.25
+  },
+  {
+    "id": "F000636",
+    "type": "staff",
+    "movement": 17.25,
+    "wait": 0.0,
+    "distance": 122.50668528913118,
+    "total": 18.25
+  },
+  {
+    "id": "F000637",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.8861729667741,
+    "total": 28.5
+  },
+  {
+    "id": "F000638",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 197.66215942821506,
+    "total": 30.5
+  },
+  {
+    "id": "F000639",
+    "type": "staff",
+    "movement": 28.5,
+    "wait": 0.0,
+    "distance": 181.88584813466244,
+    "total": 32.5
+  },
+  {
+    "id": "F000640",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 23.25
+  },
+  {
+    "id": "F000641",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 2.0,
+    "distance": 197.66215942821506,
+    "total": 36.5
+  },
+  {
+    "id": "F000642",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 24.25
+  },
+  {
+    "id": "F000643",
+    "type": "staff",
+    "movement": 17.25,
+    "wait": 0.0,
+    "distance": 122.50668528913118,
+    "total": 22.25
+  },
+  {
+    "id": "F000644",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 1.0,
+    "distance": 176.84528959128866,
+    "total": 31.25
+  },
+  {
+    "id": "F000645",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 23.0
+  },
+  {
+    "id": "F000646",
+    "type": "staff",
+    "movement": 28.5,
+    "wait": 0.0,
+    "distance": 181.88584813466244,
+    "total": 30.5
+  },
+  {
+    "id": "F000647",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 2.0,
+    "distance": 162.6599644857895,
+    "total": 28.0
+  },
+  {
+    "id": "F000648",
+    "type": "staff",
+    "movement": 27.0,
+    "wait": 0.0,
+    "distance": 163.33479802759663,
+    "total": 28.0
+  },
+  {
+    "id": "F000649",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 1.0,
+    "distance": 165.80217761792815,
+    "total": 26.25
+  },
+  {
+    "id": "F000650",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 26.25
+  },
+  {
+    "id": "F000651",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 29.25
+  },
+  {
+    "id": "F000652",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 24.0
+  },
+  {
+    "id": "F000653",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 25.0
+  },
+  {
+    "id": "F000654",
+    "type": "staff",
+    "movement": 27.0,
+    "wait": 0.0,
+    "distance": 163.33479802759663,
+    "total": 30.0
+  },
+  {
+    "id": "F000655",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.8861729667741,
+    "total": 29.5
+  },
+  {
+    "id": "F000656",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 185.93184736739056,
+    "total": 29.25
+  },
+  {
+    "id": "F000657",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 185.93184736739056,
+    "total": 29.25
+  },
+  {
+    "id": "F000658",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 24.25
+  },
+  {
+    "id": "F000659",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 197.66215942821506,
+    "total": 31.5
+  },
+  {
+    "id": "F000660",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 31.25
+  },
+  {
+    "id": "F000661",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 176.84528959128866,
+    "total": 30.25
+  },
+  {
+    "id": "F000662",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 22.0
+  },
+  {
+    "id": "F000663",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 31.5
+  },
+  {
+    "id": "F000664",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 25.25
+  },
+  {
+    "id": "F000665",
+    "type": "staff",
+    "movement": 28.5,
+    "wait": 0.0,
+    "distance": 181.88584813466244,
+    "total": 29.5
+  },
+  {
+    "id": "F000666",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 185.93184736739056,
+    "total": 32.25
+  },
+  {
+    "id": "F000667",
+    "type": "staff",
+    "movement": 22.25,
+    "wait": 0.0,
+    "distance": 168.70085616059166,
+    "total": 23.25
+  },
+  {
+    "id": "F000668",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 197.66215942821506,
+    "total": 30.5
+  },
+  {
+    "id": "F000669",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 176.84528959128866,
+    "total": 29.25
+  },
+  {
+    "id": "F000670",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 30.25
+  },
+  {
+    "id": "F000671",
+    "type": "staff",
+    "movement": 28.5,
+    "wait": 2.0,
+    "distance": 181.88584813466244,
+    "total": 34.5
+  },
+  {
+    "id": "F000672",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 185.93184736739056,
+    "total": 29.25
+  },
+  {
+    "id": "F000673",
+    "type": "staff",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 184.01384295964962,
+    "total": 32.0
+  },
+  {
+    "id": "F000674",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 22.25
+  },
+  {
+    "id": "F000675",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 185.93184736739056,
+    "total": 31.25
+  },
+  {
+    "id": "F000676",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 197.66215942821506,
+    "total": 30.5
+  },
+  {
+    "id": "F000677",
+    "type": "staff",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 184.01384295964962,
+    "total": 30.0
+  },
+  {
+    "id": "F000678",
+    "type": "staff",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 184.01384295964962,
+    "total": 31.0
+  },
+  {
+    "id": "F000679",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 26.25
+  },
+  {
+    "id": "F000680",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.8861729667741,
+    "total": 32.5
+  },
+  {
+    "id": "F000681",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 26.0
+  },
+  {
+    "id": "F000682",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 1.0,
+    "distance": 185.93184736739056,
+    "total": 33.25
+  },
+  {
+    "id": "F000683",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 22.25
+  },
+  {
+    "id": "F000684",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 176.84528959128866,
+    "total": 32.25
+  },
+  {
+    "id": "F000685",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 29.25
+  },
+  {
+    "id": "F000686",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 26.25
+  },
+  {
+    "id": "F000687",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 185.93184736739056,
+    "total": 30.25
+  },
+  {
+    "id": "F000688",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 197.66215942821506,
+    "total": 32.5
+  },
+  {
+    "id": "F000689",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 185.93184736739056,
+    "total": 32.25
+  },
+  {
+    "id": "F000690",
+    "type": "staff",
+    "movement": 17.25,
+    "wait": 0.0,
+    "distance": 122.50668528913118,
+    "total": 21.25
+  },
+  {
+    "id": "F000691",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 23.25
+  },
+  {
+    "id": "F000692",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 30.25
+  },
+  {
+    "id": "F000693",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 26.25
+  },
+  {
+    "id": "F000694",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.8861729667741,
+    "total": 29.5
+  },
+  {
+    "id": "F000695",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 30.25
+  },
+  {
+    "id": "F000696",
+    "type": "staff",
+    "movement": 17.25,
+    "wait": 0.0,
+    "distance": 122.50668528913118,
+    "total": 20.25
+  },
+  {
+    "id": "F000697",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.8861729667741,
+    "total": 32.5
+  },
+  {
+    "id": "F000698",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 28.5
+  },
+  {
+    "id": "F000699",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 185.93184736739056,
+    "total": 28.25
+  },
+  {
+    "id": "F000700",
+    "type": "staff",
+    "movement": 28.5,
+    "wait": 1.0,
+    "distance": 181.88584813466244,
+    "total": 31.5
+  },
+  {
+    "id": "F000701",
+    "type": "staff",
+    "movement": 28.0,
+    "wait": 1.0,
+    "distance": 184.01384295964962,
+    "total": 30.0
+  },
+  {
+    "id": "F000702",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 24.0
+  },
+  {
+    "id": "F000703",
+    "type": "staff",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 184.01384295964962,
+    "total": 30.0
+  },
+  {
+    "id": "F000704",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 31.25
+  },
+  {
+    "id": "F000705",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 32.5
+  },
+  {
+    "id": "F000706",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 25.25
+  },
+  {
+    "id": "F000707",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 176.84528959128866,
+    "total": 31.25
+  },
+  {
+    "id": "F000708",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 32.25
+  },
+  {
+    "id": "F000709",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 23.25
+  },
+  {
+    "id": "F000710",
+    "type": "staff",
+    "movement": 28.5,
+    "wait": 0.0,
+    "distance": 181.88584813466244,
+    "total": 33.5
+  },
+  {
+    "id": "F000711",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 31.5
+  },
+  {
+    "id": "F000712",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 28.5
+  },
+  {
+    "id": "F000713",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 29.25
+  },
+  {
+    "id": "F000714",
+    "type": "staff",
+    "movement": 17.25,
+    "wait": 0.0,
+    "distance": 122.50668528913118,
+    "total": 19.25
+  },
+  {
+    "id": "F000715",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 27.25
+  },
+  {
+    "id": "F000716",
+    "type": "staff",
+    "movement": 27.0,
+    "wait": 0.0,
+    "distance": 163.33479802759663,
+    "total": 31.0
+  },
+  {
+    "id": "F000717",
+    "type": "staff",
+    "movement": 22.25,
+    "wait": 0.0,
+    "distance": 168.70085616059166,
+    "total": 25.25
+  },
+  {
+    "id": "F000718",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 31.5
+  },
+  {
+    "id": "F000719",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 32.25
+  },
+  {
+    "id": "F000720",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 28.5
+  },
+  {
+    "id": "F000721",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 28.25
+  },
+  {
+    "id": "F000722",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 26.25
+  },
+  {
+    "id": "F000723",
+    "type": "staff",
+    "movement": 22.25,
+    "wait": 0.0,
+    "distance": 168.70085616059166,
+    "total": 26.25
+  },
+  {
+    "id": "F000724",
+    "type": "staff",
+    "movement": 27.0,
+    "wait": 0.0,
+    "distance": 163.33479802759663,
+    "total": 30.0
+  },
+  {
+    "id": "F000725",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.8861729667741,
+    "total": 32.5
+  },
+  {
+    "id": "F000726",
+    "type": "staff",
+    "movement": 22.25,
+    "wait": 0.0,
+    "distance": 168.70085616059166,
+    "total": 23.25
+  },
+  {
+    "id": "F000727",
+    "type": "staff",
+    "movement": 17.25,
+    "wait": 0.0,
+    "distance": 122.50668528913118,
+    "total": 19.25
+  },
+  {
+    "id": "F000728",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 22.0
+  },
+  {
+    "id": "F000729",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 23.0
+  },
+  {
+    "id": "F000730",
+    "type": "staff",
+    "movement": 17.25,
+    "wait": 0.0,
+    "distance": 122.50668528913118,
+    "total": 21.25
+  },
+  {
+    "id": "F000731",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 29.25
+  },
+  {
+    "id": "F000732",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 29.5
+  },
+  {
+    "id": "F000733",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 197.66215942821506,
+    "total": 31.5
+  },
+  {
+    "id": "F000734",
+    "type": "staff",
+    "movement": 28.0,
+    "wait": 3.0,
+    "distance": 184.01384295964962,
+    "total": 32.0
+  },
+  {
+    "id": "F000735",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 27.25
+  },
+  {
+    "id": "F000736",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 26.0
+  },
+  {
+    "id": "F000737",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 197.66215942821506,
+    "total": 33.5
+  },
+  {
+    "id": "F000738",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 1.0,
+    "distance": 180.88607418080187,
+    "total": 31.5
+  },
+  {
+    "id": "F000739",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 1.0,
+    "distance": 165.00661233505522,
+    "total": 29.25
+  },
+  {
+    "id": "F000740",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 28.25
+  },
+  {
+    "id": "F000741",
+    "type": "staff",
+    "movement": 28.5,
+    "wait": 1.0,
+    "distance": 181.88584813466244,
+    "total": 33.5
+  },
+  {
+    "id": "F000742",
+    "type": "staff",
+    "movement": 22.25,
+    "wait": 0.0,
+    "distance": 168.70085616059166,
+    "total": 25.25
+  },
+  {
+    "id": "F000743",
+    "type": "staff",
+    "movement": 28.0,
+    "wait": 1.0,
+    "distance": 184.01384295964962,
+    "total": 33.0
+  },
+  {
+    "id": "F000744",
+    "type": "staff",
+    "movement": 17.25,
+    "wait": 2.0,
+    "distance": 122.50668528913118,
+    "total": 24.25
+  },
+  {
+    "id": "F000745",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 30.5
+  },
+  {
+    "id": "F000746",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 30.25
+  },
+  {
+    "id": "F000747",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 1.0,
+    "distance": 165.00661233505522,
+    "total": 30.25
+  },
+  {
+    "id": "F000748",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.8861729667741,
+    "total": 31.5
+  },
+  {
+    "id": "F000749",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 29.25
+  },
+  {
+    "id": "F000750",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 185.93184736739056,
+    "total": 28.25
+  },
+  {
+    "id": "F000751",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 176.84528959128866,
+    "total": 28.25
+  },
+  {
+    "id": "F000752",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.8861729667741,
+    "total": 29.5
+  },
+  {
+    "id": "F000753",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 176.84528959128866,
+    "total": 32.25
+  },
+  {
+    "id": "F000754",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 176.84528959128866,
+    "total": 31.25
+  },
+  {
+    "id": "F000755",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 23.25
+  },
+  {
+    "id": "F000756",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 31.5
+  },
+  {
+    "id": "F000757",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 30.5
+  },
+  {
+    "id": "F000758",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 1.0,
+    "distance": 197.66215942821506,
+    "total": 33.5
+  },
+  {
+    "id": "F000759",
+    "type": "staff",
+    "movement": 27.0,
+    "wait": 2.0,
+    "distance": 163.33479802759663,
+    "total": 34.0
+  },
+  {
+    "id": "F000760",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 31.25
+  },
+  {
+    "id": "F000761",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 197.66215942821506,
+    "total": 33.5
+  },
+  {
+    "id": "F000762",
+    "type": "staff",
+    "movement": 27.0,
+    "wait": 0.0,
+    "distance": 163.33479802759663,
+    "total": 32.0
+  },
+  {
+    "id": "F000763",
+    "type": "staff",
+    "movement": 28.5,
+    "wait": 2.0,
+    "distance": 181.88584813466244,
+    "total": 31.5
+  },
+  {
+    "id": "F000764",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 30.5
+  },
+  {
+    "id": "F000765",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 28.5
+  },
+  {
+    "id": "F000766",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 197.66215942821506,
+    "total": 31.5
+  },
+  {
+    "id": "F000767",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 23.25
+  },
+  {
+    "id": "F000768",
+    "type": "staff",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 184.01384295964962,
+    "total": 29.0
+  },
+  {
+    "id": "F000769",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 23.0
+  },
+  {
+    "id": "F000770",
+    "type": "staff",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 184.01384295964962,
+    "total": 31.0
+  },
+  {
+    "id": "F000771",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 22.25
+  },
+  {
+    "id": "F000772",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 31.25
+  },
+  {
+    "id": "F000773",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 29.25
+  },
+  {
+    "id": "F000774",
+    "type": "staff",
+    "movement": 22.25,
+    "wait": 0.0,
+    "distance": 168.70085616059166,
+    "total": 23.25
+  },
+  {
+    "id": "F000775",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 28.25
+  },
+  {
+    "id": "F000776",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 197.66215942821506,
+    "total": 31.5
+  },
+  {
+    "id": "F000777",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 29.5
+  },
+  {
+    "id": "F000778",
+    "type": "staff",
+    "movement": 27.0,
+    "wait": 0.0,
+    "distance": 163.33479802759663,
+    "total": 30.0
+  },
+  {
+    "id": "F000779",
+    "type": "staff",
+    "movement": 22.25,
+    "wait": 0.0,
+    "distance": 168.70085616059166,
+    "total": 26.25
+  },
+  {
+    "id": "F000780",
+    "type": "staff",
+    "movement": 27.5,
+    "wait": 0.0,
+    "distance": 180.88607418080187,
+    "total": 32.5
+  },
+  {
+    "id": "F000781",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 29.25
+  },
+  {
+    "id": "F000782",
+    "type": "staff",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 184.01384295964962,
+    "total": 32.0
+  },
+  {
+    "id": "F000783",
+    "type": "staff",
+    "movement": 27.0,
+    "wait": 0.0,
+    "distance": 163.33479802759663,
+    "total": 32.0
+  },
+  {
+    "id": "F000784",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 22.0
+  },
+  {
+    "id": "F000785",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 30.25
+  },
+  {
+    "id": "F000786",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 2.0,
+    "distance": 197.66215942821506,
+    "total": 33.5
+  },
+  {
+    "id": "F000787",
+    "type": "staff",
+    "movement": 21.25,
+    "wait": 0.0,
+    "distance": 165.80217761792815,
+    "total": 23.25
+  },
+  {
+    "id": "F000788",
+    "type": "staff",
+    "movement": 17.25,
+    "wait": 0.0,
+    "distance": 122.50668528913118,
+    "total": 18.25
+  },
+  {
+    "id": "F000789",
+    "type": "staff",
+    "movement": 17.25,
+    "wait": 0.0,
+    "distance": 122.50668528913118,
+    "total": 22.25
+  },
+  {
+    "id": "F000790",
+    "type": "staff",
+    "movement": 22.25,
+    "wait": 0.0,
+    "distance": 168.70085616059166,
+    "total": 26.25
+  },
+  {
+    "id": "F000791",
+    "type": "staff",
+    "movement": 28.5,
+    "wait": 0.0,
+    "distance": 181.88584813466244,
+    "total": 32.5
+  },
+  {
+    "id": "F000792",
+    "type": "staff",
+    "movement": 22.25,
+    "wait": 0.0,
+    "distance": 168.70085616059166,
+    "total": 25.25
+  },
+  {
+    "id": "F000793",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 2.0,
+    "distance": 176.84528959128866,
+    "total": 34.25
+  },
+  {
+    "id": "F000794",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 174.63231413375638,
+    "total": 29.25
+  },
+  {
+    "id": "F000795",
+    "type": "staff",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 165.00661233505522,
+    "total": 27.25
+  },
+  {
+    "id": "F000796",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 176.84528959128866,
+    "total": 32.25
+  },
+  {
+    "id": "F000797",
+    "type": "staff",
+    "movement": 17.25,
+    "wait": 0.0,
+    "distance": 122.50668528913118,
+    "total": 19.25
+  },
+  {
+    "id": "F000798",
+    "type": "staff",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 162.6599644857895,
+    "total": 22.0
+  },
+  {
+    "id": "F000799",
+    "type": "staff",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 197.66215942821506,
+    "total": 30.5
+  },
+  {
+    "id": "F000800",
+    "type": "staff",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 176.84528959128866,
+    "total": 31.25
+  },
+  {
+    "id": "F000801",
+    "type": "clean_supply",
+    "movement": 14.0,
+    "wait": 0.0,
+    "distance": 85.67329978614671,
+    "total": 19.0
+  },
+  {
+    "id": "F000802",
+    "type": "clean_supply",
+    "movement": 30.0,
+    "wait": 0.0,
+    "distance": 164.0072712984713,
+    "total": 36.0
+  },
+  {
+    "id": "F000803",
+    "type": "clean_supply",
+    "movement": 31.75,
+    "wait": 4.5,
+    "distance": 168.53475042247211,
+    "total": 46.25
+  },
+  {
+    "id": "F000804",
+    "type": "clean_supply",
+    "movement": 31.75,
+    "wait": 0.0,
+    "distance": 168.53475042247211,
+    "total": 37.75
+  },
+  {
+    "id": "F000805",
+    "type": "clean_supply",
+    "movement": 28.75,
+    "wait": 0.0,
+    "distance": 150.1277106667524,
+    "total": 34.75
+  },
+  {
+    "id": "F000806",
+    "type": "clean_supply",
+    "movement": 30.0,
+    "wait": 0.0,
+    "distance": 164.0072712984713,
+    "total": 36.0
+  },
+  {
+    "id": "F000807",
+    "type": "clean_supply",
+    "movement": 33.75,
+    "wait": 0.0,
+    "distance": 170.9418497131692,
+    "total": 40.75
+  },
+  {
+    "id": "F000808",
+    "type": "clean_supply",
+    "movement": 32.75,
+    "wait": 2.5,
+    "distance": 175.02654007827707,
+    "total": 40.25
+  },
+  {
+    "id": "F000809",
+    "type": "clean_supply",
+    "movement": 28.75,
+    "wait": 0.0,
+    "distance": 150.1277106667524,
+    "total": 38.75
+  },
+  {
+    "id": "F000810",
+    "type": "clean_supply",
+    "movement": 29.25,
+    "wait": 0.0,
+    "distance": 157.75341246545358,
+    "total": 33.25
+  },
+  {
+    "id": "F000811",
+    "type": "clean_supply",
+    "movement": 30.0,
+    "wait": 2.0,
+    "distance": 164.00717251249907,
+    "total": 40.0
+  },
+  {
+    "id": "F000812",
+    "type": "clean_supply",
+    "movement": 30.0,
+    "wait": 1.0,
+    "distance": 164.00717251249907,
+    "total": 35.0
+  },
+  {
+    "id": "F000813",
+    "type": "clean_supply",
+    "movement": 14.0,
+    "wait": 0.0,
+    "distance": 85.67329978614671,
+    "total": 18.0
+  },
+  {
+    "id": "F000814",
+    "type": "clean_supply",
+    "movement": 23.0,
+    "wait": 0.0,
+    "distance": 138.20423208751603,
+    "total": 28.0
+  },
+  {
+    "id": "F000815",
+    "type": "clean_supply",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 180.7832577599123,
+    "total": 42.75
+  },
+  {
+    "id": "F000816",
+    "type": "clean_supply",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 180.7832577599123,
+    "total": 39.75
+  },
+  {
+    "id": "F000817",
+    "type": "clean_supply",
+    "movement": 33.25,
+    "wait": 3.5,
+    "distance": 178.7038804542922,
+    "total": 46.75
+  },
+  {
+    "id": "F000818",
+    "type": "clean_supply",
+    "movement": 31.75,
+    "wait": 0.0,
+    "distance": 168.53475042247211,
+    "total": 37.75
+  },
+  {
+    "id": "F000819",
+    "type": "clean_supply",
+    "movement": 33.25,
+    "wait": 0.0,
+    "distance": 178.7038804542922,
+    "total": 39.25
+  },
+  {
+    "id": "F000820",
+    "type": "clean_supply",
+    "movement": 23.0,
+    "wait": 0.0,
+    "distance": 138.20423208751603,
+    "total": 31.0
+  },
+  {
+    "id": "F000821",
+    "type": "clean_supply",
+    "movement": 31.75,
+    "wait": 0.0,
+    "distance": 168.53475042247211,
+    "total": 37.75
+  },
+  {
+    "id": "F000822",
+    "type": "clean_supply",
+    "movement": 29.25,
+    "wait": 0.0,
+    "distance": 157.75341246545358,
+    "total": 35.25
+  },
+  {
+    "id": "F000823",
+    "type": "clean_supply",
+    "movement": 14.0,
+    "wait": 0.0,
+    "distance": 85.67329978614671,
+    "total": 20.0
+  },
+  {
+    "id": "F000824",
+    "type": "clean_supply",
+    "movement": 30.0,
+    "wait": 4.0,
+    "distance": 164.0072712984713,
+    "total": 40.0
+  },
+  {
+    "id": "F000825",
+    "type": "clean_supply",
+    "movement": 23.0,
+    "wait": 0.0,
+    "distance": 138.20423208751603,
+    "total": 33.0
+  },
+  {
+    "id": "F000826",
+    "type": "clean_supply",
+    "movement": 33.75,
+    "wait": 0.0,
+    "distance": 170.9418497131692,
+    "total": 38.75
+  },
+  {
+    "id": "F000827",
+    "type": "clean_supply",
+    "movement": 30.0,
+    "wait": 0.0,
+    "distance": 164.00717251249907,
+    "total": 40.0
+  },
+  {
+    "id": "F000828",
+    "type": "clean_supply",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 175.02654007827707,
+    "total": 40.75
+  },
+  {
+    "id": "F000829",
+    "type": "clean_supply",
+    "movement": 30.0,
+    "wait": 2.0,
+    "distance": 164.00717251249907,
+    "total": 41.0
+  },
+  {
+    "id": "F000830",
+    "type": "clean_supply",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 180.7832577599123,
+    "total": 36.75
+  },
+  {
+    "id": "F000831",
+    "type": "clean_supply",
+    "movement": 33.25,
+    "wait": 0.0,
+    "distance": 178.7038804542922,
+    "total": 39.25
+  },
+  {
+    "id": "F000832",
+    "type": "clean_supply",
+    "movement": 33.25,
+    "wait": 0.0,
+    "distance": 178.7038804542922,
+    "total": 40.25
+  },
+  {
+    "id": "F000833",
+    "type": "clean_supply",
+    "movement": 25.75,
+    "wait": 0.0,
+    "distance": 126.93381246545357,
+    "total": 31.75
+  },
+  {
+    "id": "F000834",
+    "type": "clean_supply",
+    "movement": 23.0,
+    "wait": 0.0,
+    "distance": 138.20423208751603,
+    "total": 33.0
+  },
+  {
+    "id": "F000835",
+    "type": "clean_supply",
+    "movement": 33.75,
+    "wait": 0.0,
+    "distance": 170.9418497131692,
+    "total": 37.75
+  },
+  {
+    "id": "F000836",
+    "type": "clean_supply",
+    "movement": 33.25,
+    "wait": 0.0,
+    "distance": 178.7038804542922,
+    "total": 40.25
+  },
+  {
+    "id": "F000837",
+    "type": "clean_supply",
+    "movement": 31.75,
+    "wait": 1.0,
+    "distance": 168.53475042247211,
+    "total": 39.75
+  },
+  {
+    "id": "F000838",
+    "type": "clean_supply",
+    "movement": 33.75,
+    "wait": 0.0,
+    "distance": 170.9418497131692,
+    "total": 38.75
+  },
+  {
+    "id": "F000839",
+    "type": "clean_supply",
+    "movement": 23.0,
+    "wait": 0.0,
+    "distance": 138.20423208751603,
+    "total": 28.0
+  },
+  {
+    "id": "F000840",
+    "type": "clean_supply",
+    "movement": 29.25,
+    "wait": 0.0,
+    "distance": 157.75341246545358,
+    "total": 34.25
+  },
+  {
+    "id": "F000841",
+    "type": "clean_supply",
+    "movement": 28.0,
+    "wait": 2.0,
+    "distance": 140.62958409395264,
+    "total": 37.0
+  },
+  {
+    "id": "F000842",
+    "type": "clean_supply",
+    "movement": 23.0,
+    "wait": 0.0,
+    "distance": 138.20423208751603,
+    "total": 33.0
+  },
+  {
+    "id": "F000843",
+    "type": "clean_supply",
+    "movement": 33.75,
+    "wait": 0.0,
+    "distance": 170.9418497131692,
+    "total": 41.75
+  },
+  {
+    "id": "F000844",
+    "type": "clean_supply",
+    "movement": 32.75,
+    "wait": 1.0,
+    "distance": 180.7832577599123,
+    "total": 42.75
+  },
+  {
+    "id": "F000845",
+    "type": "clean_supply",
+    "movement": 29.25,
+    "wait": 0.0,
+    "distance": 157.75341246545358,
+    "total": 33.25
+  },
+  {
+    "id": "F000846",
+    "type": "clean_supply",
+    "movement": 25.75,
+    "wait": 0.0,
+    "distance": 126.93381246545357,
+    "total": 31.75
+  },
+  {
+    "id": "F000847",
+    "type": "clean_supply",
+    "movement": 33.25,
+    "wait": 0.0,
+    "distance": 178.7038804542922,
+    "total": 42.25
+  },
+  {
+    "id": "F000848",
+    "type": "clean_supply",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 140.62958409395264,
+    "total": 37.0
+  },
+  {
+    "id": "F000849",
+    "type": "clean_supply",
+    "movement": 29.25,
+    "wait": 0.0,
+    "distance": 157.75341246545358,
+    "total": 37.25
+  },
+  {
+    "id": "F000850",
+    "type": "clean_supply",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 159.9663879229859,
+    "total": 35.5
+  },
+  {
+    "id": "F000851",
+    "type": "clean_supply",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 140.62958409395264,
+    "total": 35.0
+  },
+  {
+    "id": "F000852",
+    "type": "clean_supply",
+    "movement": 28.0,
+    "wait": 0.0,
+    "distance": 140.62958409395264,
+    "total": 32.0
+  },
+  {
+    "id": "F000853",
+    "type": "clean_supply",
+    "movement": 31.75,
+    "wait": 0.0,
+    "distance": 168.53475042247211,
+    "total": 37.75
+  },
+  {
+    "id": "F000854",
+    "type": "clean_supply",
+    "movement": 31.75,
+    "wait": 6.25,
+    "distance": 168.53475042247211,
+    "total": 43.0
+  },
+  {
+    "id": "F000855",
+    "type": "clean_supply",
+    "movement": 30.0,
+    "wait": 0.0,
+    "distance": 164.0072712984713,
+    "total": 37.0
+  },
+  {
+    "id": "F000856",
+    "type": "clean_supply",
+    "movement": 30.0,
+    "wait": 0.0,
+    "distance": 164.0072712984713,
+    "total": 39.0
+  },
+  {
+    "id": "F000857",
+    "type": "clean_supply",
+    "movement": 14.0,
+    "wait": 0.0,
+    "distance": 85.67329978614671,
+    "total": 22.0
+  },
+  {
+    "id": "F000858",
+    "type": "clean_supply",
+    "movement": 31.75,
+    "wait": 0.0,
+    "distance": 168.53475042247211,
+    "total": 41.75
+  },
+  {
+    "id": "F000859",
+    "type": "clean_supply",
+    "movement": 29.25,
+    "wait": 0.0,
+    "distance": 157.75341246545358,
+    "total": 36.25
+  },
+  {
+    "id": "F000860",
+    "type": "clean_supply",
+    "movement": 33.25,
+    "wait": 0.0,
+    "distance": 178.7038804542922,
+    "total": 39.25
+  },
+  {
+    "id": "F000861",
+    "type": "clean_supply",
+    "movement": 29.25,
+    "wait": 1.0,
+    "distance": 157.75341246545358,
+    "total": 34.25
+  },
+  {
+    "id": "F000862",
+    "type": "clean_supply",
+    "movement": 23.0,
+    "wait": 0.0,
+    "distance": 138.20423208751603,
+    "total": 28.0
+  },
+  {
+    "id": "F000863",
+    "type": "clean_supply",
+    "movement": 25.75,
+    "wait": 0.0,
+    "distance": 126.93381246545357,
+    "total": 31.75
+  },
+  {
+    "id": "F000864",
+    "type": "clean_supply",
+    "movement": 33.75,
+    "wait": 5.0,
+    "distance": 170.9418497131692,
+    "total": 42.75
+  },
+  {
+    "id": "F000865",
+    "type": "clean_supply",
+    "movement": 14.0,
+    "wait": 0.0,
+    "distance": 85.67329978614671,
+    "total": 22.0
+  },
+  {
+    "id": "F000866",
+    "type": "medicine",
+    "movement": 29.75,
+    "wait": 0.0,
+    "distance": 179.02654007827707,
+    "total": 34.75
+  },
+  {
+    "id": "F000867",
+    "type": "medicine",
+    "movement": 27.75,
+    "wait": 0.0,
+    "distance": 171.13494129134685,
+    "total": 33.75
+  },
+  {
+    "id": "F000868",
+    "type": "medicine",
+    "movement": 29.75,
+    "wait": 0.0,
+    "distance": 179.02654007827707,
+    "total": 35.75
+  },
+  {
+    "id": "F000869",
+    "type": "medicine",
+    "movement": 26.25,
+    "wait": 0.0,
+    "distance": 154.1277106667524,
+    "total": 28.25
+  },
+  {
+    "id": "F000870",
+    "type": "medicine",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 184.7832577599123,
+    "total": 35.5
+  },
+  {
+    "id": "F000871",
+    "type": "medicine",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 130.93381246545357,
+    "total": 28.75
+  },
+  {
+    "id": "F000872",
+    "type": "medicine",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 142.20423208751603,
+    "total": 27.0
+  },
+  {
+    "id": "F000873",
+    "type": "medicine",
+    "movement": 29.5,
+    "wait": 2.0,
+    "distance": 184.7832577599123,
+    "total": 33.5
+  },
+  {
+    "id": "F000874",
+    "type": "medicine",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 130.93381246545357,
+    "total": 29.75
+  },
+  {
+    "id": "F000875",
+    "type": "medicine",
+    "movement": 28.75,
+    "wait": 0.0,
+    "distance": 172.5347504224721,
+    "total": 34.75
+  },
+  {
+    "id": "F000876",
+    "type": "medicine",
+    "movement": 26.25,
+    "wait": 0.0,
+    "distance": 154.1277106667524,
+    "total": 29.25
+  },
+  {
+    "id": "F000877",
+    "type": "medicine",
+    "movement": 29.75,
+    "wait": 21.75,
+    "distance": 179.02654007827707,
+    "total": 56.5
+  },
+  {
+    "id": "F000878",
+    "type": "medicine",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 184.7832577599123,
+    "total": 35.5
+  },
+  {
+    "id": "F000879",
+    "type": "medicine",
+    "movement": 29.75,
+    "wait": 0.0,
+    "distance": 179.02654007827707,
+    "total": 31.75
+  },
+  {
+    "id": "F000880",
+    "type": "medicine",
+    "movement": 27.75,
+    "wait": 0.0,
+    "distance": 171.13494129134685,
+    "total": 32.75
+  },
+  {
+    "id": "F000881",
+    "type": "medicine",
+    "movement": 29.75,
+    "wait": 0.0,
+    "distance": 179.02654007827707,
+    "total": 31.75
+  },
+  {
+    "id": "F000882",
+    "type": "medicine",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 130.93381246545357,
+    "total": 28.75
+  },
+  {
+    "id": "F000883",
+    "type": "medicine",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 130.93381246545357,
+    "total": 29.75
+  },
+  {
+    "id": "F000884",
+    "type": "medicine",
+    "movement": 26.25,
+    "wait": 0.0,
+    "distance": 154.1277106667524,
+    "total": 31.25
+  },
+  {
+    "id": "F000885",
+    "type": "medicine",
+    "movement": 25.75,
+    "wait": 0.0,
+    "distance": 144.62958409395264,
+    "total": 31.75
+  },
+  {
+    "id": "F000886",
+    "type": "medicine",
+    "movement": 29.75,
+    "wait": 0.0,
+    "distance": 179.02654007827707,
+    "total": 32.75
+  },
+  {
+    "id": "F000887",
+    "type": "medicine",
+    "movement": 28.75,
+    "wait": 0.0,
+    "distance": 172.5347504224721,
+    "total": 31.75
+  },
+  {
+    "id": "F000888",
+    "type": "medicine",
+    "movement": 25.75,
+    "wait": 0.0,
+    "distance": 144.62958409395264,
+    "total": 27.75
+  },
+  {
+    "id": "F000889",
+    "type": "medicine",
+    "movement": 29.75,
+    "wait": 0.0,
+    "distance": 179.02654007827707,
+    "total": 35.75
+  },
+  {
+    "id": "F000890",
+    "type": "medicine",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 130.93381246545357,
+    "total": 26.75
+  },
+  {
+    "id": "F000891",
+    "type": "medicine",
+    "movement": 29.5,
+    "wait": 0.25,
+    "distance": 184.7832577599123,
+    "total": 31.75
+  },
+  {
+    "id": "F000892",
+    "type": "medicine",
+    "movement": 25.75,
+    "wait": 0.0,
+    "distance": 144.62958409395264,
+    "total": 29.75
+  },
+  {
+    "id": "F000893",
+    "type": "medicine",
+    "movement": 28.75,
+    "wait": 0.0,
+    "distance": 172.5347504224721,
+    "total": 32.75
+  },
+  {
+    "id": "F000894",
+    "type": "medicine",
+    "movement": 29.75,
+    "wait": 0.0,
+    "distance": 179.02654007827707,
+    "total": 33.75
+  },
+  {
+    "id": "F000895",
+    "type": "medicine",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 130.93381246545357,
+    "total": 26.75
+  },
+  {
+    "id": "F000896",
+    "type": "medicine",
+    "movement": 28.75,
+    "wait": 0.0,
+    "distance": 172.5347504224721,
+    "total": 33.75
+  },
+  {
+    "id": "F000897",
+    "type": "medicine",
+    "movement": 25.75,
+    "wait": 0.0,
+    "distance": 144.62958409395264,
+    "total": 28.75
+  },
+  {
+    "id": "F000898",
+    "type": "medicine",
+    "movement": 30.75,
+    "wait": 0.0,
+    "distance": 174.9418497131692,
+    "total": 34.75
+  },
+  {
+    "id": "F000899",
+    "type": "medicine",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 184.7832577599123,
+    "total": 35.5
+  },
+  {
+    "id": "F000900",
+    "type": "medicine",
+    "movement": 26.25,
+    "wait": 0.0,
+    "distance": 154.1277106667524,
+    "total": 28.25
+  },
+  {
+    "id": "F000901",
+    "type": "medicine",
+    "movement": 29.5,
+    "wait": 0.0,
+    "distance": 184.7832577599123,
+    "total": 31.5
+  },
+  {
+    "id": "F000902",
+    "type": "medicine",
+    "movement": 30.75,
+    "wait": 0.0,
+    "distance": 174.9418497131692,
+    "total": 36.75
+  },
+  {
+    "id": "F000903",
+    "type": "medicine",
+    "movement": 23.75,
+    "wait": 0.25,
+    "distance": 130.93381246545357,
+    "total": 29.0
+  },
+  {
+    "id": "F000904",
+    "type": "medicine",
+    "movement": 29.75,
+    "wait": 0.0,
+    "distance": 179.02654007827707,
+    "total": 33.75
+  },
+  {
+    "id": "F000905",
+    "type": "medicine",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 130.93381246545357,
+    "total": 28.75
+  },
+  {
+    "id": "F000906",
+    "type": "medicine",
+    "movement": 25.75,
+    "wait": 0.0,
+    "distance": 144.62958409395264,
+    "total": 31.75
+  },
+  {
+    "id": "F000907",
+    "type": "medicine",
+    "movement": 21.0,
+    "wait": 0.0,
+    "distance": 142.20423208751603,
+    "total": 23.0
+  },
+  {
+    "id": "F000908",
+    "type": "medicine",
+    "movement": 30.75,
+    "wait": 0.0,
+    "distance": 174.9418497131692,
+    "total": 36.75
+  },
+  {
+    "id": "F000909",
+    "type": "medicine",
+    "movement": 26.25,
+    "wait": 0.0,
+    "distance": 154.1277106667524,
+    "total": 28.25
+  },
+  {
+    "id": "F000910",
+    "type": "medicine",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 130.93381246545357,
+    "total": 27.75
+  },
+  {
+    "id": "F000911",
+    "type": "blood_product",
+    "movement": 16.0,
+    "wait": 0.0,
+    "distance": 107.14725694576893,
+    "total": 16.0
+  },
+  {
+    "id": "F000912",
+    "type": "blood_product",
+    "movement": 15.75,
+    "wait": 0.0,
+    "distance": 112.97596921097096,
+    "total": 15.75
+  },
+  {
+    "id": "F000913",
+    "type": "blood_product",
+    "movement": 16.0,
+    "wait": 0.0,
+    "distance": 107.14725694576893,
+    "total": 16.0
+  },
+  {
+    "id": "F000914",
+    "type": "blood_product",
+    "movement": 8.25,
+    "wait": 0.0,
+    "distance": 74.84279348070442,
+    "total": 8.25
+  },
+  {
+    "id": "F000915",
+    "type": "blood_product",
+    "movement": 4.5,
+    "wait": 0.0,
+    "distance": 42.69004663163906,
+    "total": 4.5
+  },
+  {
+    "id": "F000916",
+    "type": "blood_product",
+    "movement": 8.25,
+    "wait": 0.0,
+    "distance": 74.84279348070442,
+    "total": 8.25
+  },
+  {
+    "id": "F000917",
+    "type": "blood_product",
+    "movement": 16.0,
+    "wait": 0.0,
+    "distance": 107.14725694576893,
+    "total": 16.0
+  },
+  {
+    "id": "F000918",
+    "type": "blood_product",
+    "movement": 15.5,
+    "wait": 0.0,
+    "distance": 112.00847776892788,
+    "total": 15.5
+  },
+  {
+    "id": "F000919",
+    "type": "blood_product",
+    "movement": 15.75,
+    "wait": 0.0,
+    "distance": 112.97596921097096,
+    "total": 15.75
+  },
+  {
+    "id": "F000920",
+    "type": "blood_product",
+    "movement": 4.5,
+    "wait": 0.0,
+    "distance": 42.69004663163906,
+    "total": 4.5
+  },
+  {
+    "id": "F000921",
+    "type": "blood_product",
+    "movement": 16.0,
+    "wait": 0.0,
+    "distance": 107.14725694576893,
+    "total": 16.0
+  },
+  {
+    "id": "F000922",
+    "type": "blood_product",
+    "movement": 8.25,
+    "wait": 0.0,
+    "distance": 74.84279348070442,
+    "total": 8.25
+  },
+  {
+    "id": "F000923",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 19.0,
+    "distance": 106.29106077367908,
+    "total": 41.25
+  },
+  {
+    "id": "F000924",
+    "type": "meal",
+    "movement": 21.5,
+    "wait": 0.0,
+    "distance": 96.7929342008793,
+    "total": 21.5
+  },
+  {
+    "id": "F000925",
+    "type": "meal",
+    "movement": 21.5,
+    "wait": 4.0,
+    "distance": 96.7929342008793,
+    "total": 25.5
+  },
+  {
+    "id": "F000926",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 20.0,
+    "distance": 131.18989018520372,
+    "total": 46.5
+  },
+  {
+    "id": "F000927",
+    "type": "meal",
+    "movement": 21.5,
+    "wait": 0.0,
+    "distance": 96.7929342008793,
+    "total": 21.5
+  },
+  {
+    "id": "F000928",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 32.0,
+    "distance": 131.18989018520372,
+    "total": 58.5
+  },
+  {
+    "id": "F000929",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 2.25,
+    "distance": 106.29106077367908,
+    "total": 24.5
+  },
+  {
+    "id": "F000930",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 16.0,
+    "distance": 124.69810052939877,
+    "total": 41.5
+  },
+  {
+    "id": "F000931",
+    "type": "meal",
+    "movement": 21.5,
+    "wait": 0.0,
+    "distance": 96.7929342008793,
+    "total": 21.5
+  },
+  {
+    "id": "F000932",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 4.0,
+    "distance": 131.18989018520372,
+    "total": 30.5
+  },
+  {
+    "id": "F000933",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 0.0,
+    "distance": 106.29106077367908,
+    "total": 22.25
+  },
+  {
+    "id": "F000934",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 12.0,
+    "distance": 106.29106077367908,
+    "total": 34.25
+  },
+  {
+    "id": "F000935",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 3.0,
+    "distance": 131.18989018520372,
+    "total": 29.5
+  },
+  {
+    "id": "F000936",
+    "type": "meal",
+    "movement": 21.5,
+    "wait": 2.0,
+    "distance": 96.7929342008793,
+    "total": 23.5
+  },
+  {
+    "id": "F000937",
+    "type": "meal",
+    "movement": 0,
+    "wait": 0.0,
+    "distance": 0.0,
+    "total": 0.0
+  },
+  {
+    "id": "F000938",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 26.0,
+    "distance": 106.29106077367908,
+    "total": 48.25
+  },
+  {
+    "id": "F000939",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 8.0,
+    "distance": 106.29106077367908,
+    "total": 30.25
+  },
+  {
+    "id": "F000940",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 7.0,
+    "distance": 131.18989018520372,
+    "total": 33.5
+  },
+  {
+    "id": "F000941",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 5.0,
+    "distance": 106.29106077367908,
+    "total": 27.25
+  },
+  {
+    "id": "F000942",
+    "type": "meal",
+    "movement": 21.5,
+    "wait": 9.0,
+    "distance": 96.7929342008793,
+    "total": 30.5
+  },
+  {
+    "id": "F000943",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 20.0,
+    "distance": 124.69810052939877,
+    "total": 45.5
+  },
+  {
+    "id": "F000944",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 5.25,
+    "distance": 106.29106077367908,
+    "total": 27.5
+  },
+  {
+    "id": "F000945",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 11.0,
+    "distance": 124.69810052939877,
+    "total": 36.5
+  },
+  {
+    "id": "F000946",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 14.0,
+    "distance": 106.29106077367908,
+    "total": 36.25
+  },
+  {
+    "id": "F000947",
+    "type": "meal",
+    "movement": 19.0,
+    "wait": 0.0,
+    "distance": 83.09716257238023,
+    "total": 19.0
+  },
+  {
+    "id": "F000948",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 22.0,
+    "distance": 131.18989018520372,
+    "total": 48.5
+  },
+  {
+    "id": "F000949",
+    "type": "meal",
+    "movement": 0,
+    "wait": 0.0,
+    "distance": 0.0,
+    "total": 0.0
+  },
+  {
+    "id": "F000950",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 7.0,
+    "distance": 124.69810052939877,
+    "total": 32.5
+  },
+  {
+    "id": "F000951",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 3.0,
+    "distance": 124.69810052939877,
+    "total": 28.5
+  },
+  {
+    "id": "F000952",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 22.0,
+    "distance": 124.69810052939877,
+    "total": 47.5
+  },
+  {
+    "id": "F000953",
+    "type": "meal",
+    "movement": 0,
+    "wait": 0.0,
+    "distance": 0.0,
+    "total": 0.0
+  },
+  {
+    "id": "F000954",
+    "type": "meal",
+    "movement": 19.0,
+    "wait": 0.25,
+    "distance": 83.09716257238023,
+    "total": 19.25
+  },
+  {
+    "id": "F000955",
+    "type": "meal",
+    "movement": 0,
+    "wait": 0.0,
+    "distance": 0.0,
+    "total": 0.0
+  },
+  {
+    "id": "F000956",
+    "type": "meal",
+    "movement": 0,
+    "wait": 0.0,
+    "distance": 0.0,
+    "total": 0.0
+  },
+  {
+    "id": "F000957",
+    "type": "meal",
+    "movement": 0,
+    "wait": 0.0,
+    "distance": 0.0,
+    "total": 0.0
+  },
+  {
+    "id": "F000958",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 4.0,
+    "distance": 124.69810052939877,
+    "total": 29.5
+  },
+  {
+    "id": "F000959",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 30.0,
+    "distance": 106.29106077367908,
+    "total": 52.25
+  },
+  {
+    "id": "F000960",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 17.0,
+    "distance": 131.18989018520372,
+    "total": 43.5
+  },
+  {
+    "id": "F000961",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 14.0,
+    "distance": 124.69810052939877,
+    "total": 39.5
+  },
+  {
+    "id": "F000962",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 28.0,
+    "distance": 131.18989018520372,
+    "total": 54.5
+  },
+  {
+    "id": "F000963",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 0.25,
+    "distance": 106.29106077367908,
+    "total": 22.5
+  },
+  {
+    "id": "F000964",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 15.0,
+    "distance": 131.18989018520372,
+    "total": 41.5
+  },
+  {
+    "id": "F000965",
+    "type": "meal",
+    "movement": 19.0,
+    "wait": 6.0,
+    "distance": 83.09716257238023,
+    "total": 25.0
+  },
+  {
+    "id": "F000966",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 9.0,
+    "distance": 106.29106077367908,
+    "total": 31.25
+  },
+  {
+    "id": "F000967",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 6.25,
+    "distance": 131.18989018520372,
+    "total": 32.75
+  },
+  {
+    "id": "F000968",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 0.0,
+    "distance": 124.69810052939877,
+    "total": 25.5
+  },
+  {
+    "id": "F000969",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 16.0,
+    "distance": 124.69810052939877,
+    "total": 41.5
+  },
+  {
+    "id": "F000970",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 2.0,
+    "distance": 131.18989018520372,
+    "total": 28.5
+  },
+  {
+    "id": "F000971",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 6.0,
+    "distance": 124.69810052939877,
+    "total": 31.5
+  },
+  {
+    "id": "F000972",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 23.0,
+    "distance": 131.18989018520372,
+    "total": 49.5
+  },
+  {
+    "id": "F000973",
+    "type": "meal",
+    "movement": 22.25,
+    "wait": 0.0,
+    "distance": 106.29106077367908,
+    "total": 22.25
+  },
+  {
+    "id": "F000974",
+    "type": "meal",
+    "movement": 0,
+    "wait": 0.0,
+    "distance": 0.0,
+    "total": 0.0
+  },
+  {
+    "id": "F000975",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 33.0,
+    "distance": 124.69810052939877,
+    "total": 58.5
+  },
+  {
+    "id": "F000976",
+    "type": "meal",
+    "movement": 25.5,
+    "wait": 14.0,
+    "distance": 124.69810052939877,
+    "total": 39.5
+  },
+  {
+    "id": "F000977",
+    "type": "meal",
+    "movement": 26.5,
+    "wait": 22.0,
+    "distance": 131.18989018520372,
+    "total": 48.5
+  },
+  {
+    "id": "F000978",
+    "type": "clean_linen",
+    "movement": 32.75,
+    "wait": 0.75,
+    "distance": 166.21658628522655,
+    "total": 36.5
+  },
+  {
+    "id": "F000979",
+    "type": "clean_linen",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 166.21658628522655,
+    "total": 38.75
+  },
+  {
+    "id": "F000980",
+    "type": "clean_linen",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 118.12385867240306,
+    "total": 30.25
+  },
+  {
+    "id": "F000981",
+    "type": "clean_linen",
+    "movement": 27.75,
+    "wait": 0.0,
+    "distance": 131.81963030090213,
+    "total": 31.75
+  },
+  {
+    "id": "F000982",
+    "type": "clean_linen",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 158.32498749829634,
+    "total": 33.5
+  },
+  {
+    "id": "F000983",
+    "type": "clean_linen",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 166.21658628522655,
+    "total": 40.75
+  },
+  {
+    "id": "F000984",
+    "type": "clean_linen",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 158.32498749829634,
+    "total": 35.5
+  },
+  {
+    "id": "F000985",
+    "type": "clean_linen",
+    "movement": 25.25,
+    "wait": 0.75,
+    "distance": 118.12385867240306,
+    "total": 30.0
+  },
+  {
+    "id": "F000986",
+    "type": "clean_linen",
+    "movement": 25.25,
+    "wait": 0.0,
+    "distance": 118.12385867240306,
+    "total": 29.25
+  },
+  {
+    "id": "F000987",
+    "type": "clean_linen",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 166.21658628522655,
+    "total": 36.75
+  },
+  {
+    "id": "F000988",
+    "type": "clean_linen",
+    "movement": 25.25,
+    "wait": 0.25,
+    "distance": 118.12385867240306,
+    "total": 31.5
+  },
+  {
+    "id": "F000989",
+    "type": "clean_linen",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 166.21658628522655,
+    "total": 37.75
+  },
+  {
+    "id": "F000990",
+    "type": "clean_linen",
+    "movement": 31.75,
+    "wait": 0.5,
+    "distance": 159.7247966294216,
+    "total": 36.25
+  },
+  {
+    "id": "F000991",
+    "type": "clean_linen",
+    "movement": 27.75,
+    "wait": 0.75,
+    "distance": 131.81963030090213,
+    "total": 31.5
+  },
+  {
+    "id": "F000992",
+    "type": "clean_linen",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 158.32498749829634,
+    "total": 34.5
+  },
+  {
+    "id": "F000993",
+    "type": "clean_linen",
+    "movement": 30.0,
+    "wait": 0.5,
+    "distance": 155.19721871944856,
+    "total": 37.5
+  },
+  {
+    "id": "F000994",
+    "type": "clean_linen",
+    "movement": 25.25,
+    "wait": 1.25,
+    "distance": 118.12385867240306,
+    "total": 32.5
+  },
+  {
+    "id": "F000995",
+    "type": "clean_linen",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 166.21658628522655,
+    "total": 39.75
+  },
+  {
+    "id": "F000996",
+    "type": "clean_linen",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 166.21658628522655,
+    "total": 37.75
+  },
+  {
+    "id": "F000997",
+    "type": "clean_linen",
+    "movement": 30.0,
+    "wait": 0.0,
+    "distance": 155.19721871944856,
+    "total": 36.0
+  },
+  {
+    "id": "F000998",
+    "type": "clean_linen",
+    "movement": 30.5,
+    "wait": 0.0,
+    "distance": 158.32498749829634,
+    "total": 33.5
+  },
+  {
+    "id": "F000999",
+    "type": "clean_linen",
+    "movement": 30.0,
+    "wait": 1.0,
+    "distance": 155.19721871944856,
+    "total": 38.0
+  },
+  {
+    "id": "F001000",
+    "type": "clean_linen",
+    "movement": 27.75,
+    "wait": 0.0,
+    "distance": 131.81963030090213,
+    "total": 32.75
+  },
+  {
+    "id": "F001001",
+    "type": "clean_linen",
+    "movement": 33.0,
+    "wait": 0.0,
+    "distance": 171.97330396686178,
+    "total": 37.0
+  },
+  {
+    "id": "F001002",
+    "type": "clean_linen",
+    "movement": 33.0,
+    "wait": 0.0,
+    "distance": 171.97330396686178,
+    "total": 36.0
+  },
+  {
+    "id": "F001003",
+    "type": "clean_linen",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 166.21658628522655,
+    "total": 39.75
+  },
+  {
+    "id": "F001004",
+    "type": "clean_linen",
+    "movement": 33.0,
+    "wait": 0.0,
+    "distance": 171.97330396686178,
+    "total": 38.0
+  },
+  {
+    "id": "F001005",
+    "type": "clean_linen",
+    "movement": 30.0,
+    "wait": 0.0,
+    "distance": 155.19721871944856,
+    "total": 38.0
+  },
+  {
+    "id": "F001006",
+    "type": "clean_linen",
+    "movement": 32.75,
+    "wait": 0.75,
+    "distance": 166.21658628522655,
+    "total": 38.5
+  },
+  {
+    "id": "F001007",
+    "type": "clean_linen",
+    "movement": 27.75,
+    "wait": 0.0,
+    "distance": 131.81963030090213,
+    "total": 34.75
+  },
+  {
+    "id": "F001008",
+    "type": "clean_linen",
+    "movement": 28.5,
+    "wait": 0.0,
+    "distance": 141.3177568737019,
+    "total": 36.5
+  },
+  {
+    "id": "F001009",
+    "type": "clean_linen",
+    "movement": 31.75,
+    "wait": 0.0,
+    "distance": 159.7247966294216,
+    "total": 38.75
+  },
+  {
+    "id": "F001010",
+    "type": "clean_linen",
+    "movement": 30.5,
+    "wait": 2.0,
+    "distance": 158.32498749829634,
+    "total": 39.5
+  },
+  {
+    "id": "F001011",
+    "type": "clean_linen",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 166.21658628522655,
+    "total": 38.75
+  },
+  {
+    "id": "F001012",
+    "type": "clean_linen",
+    "movement": 30.0,
+    "wait": 0.0,
+    "distance": 155.19721871944856,
+    "total": 37.0
+  },
+  {
+    "id": "F001013",
+    "type": "dirty_linen",
+    "movement": 27.25,
+    "wait": 2.25,
+    "distance": 124.08558009430564,
+    "total": 33.5
+  },
+  {
+    "id": "F001014",
+    "type": "dirty_linen",
+    "movement": 29.0,
+    "wait": 0.0,
+    "distance": 137.9650419400523,
+    "total": 31.0
+  },
+  {
+    "id": "F001015",
+    "type": "dirty_linen",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 100.89168189300682,
+    "total": 27.75
+  },
+  {
+    "id": "F001016",
+    "type": "dirty_linen",
+    "movement": 29.0,
+    "wait": 0.25,
+    "distance": 137.9650419400523,
+    "total": 32.25
+  },
+  {
+    "id": "F001017",
+    "type": "dirty_linen",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 37.0
+  },
+  {
+    "id": "F001018",
+    "type": "dirty_linen",
+    "movement": 29.75,
+    "wait": 0.0,
+    "distance": 141.09281071890007,
+    "total": 31.75
+  },
+  {
+    "id": "F001019",
+    "type": "dirty_linen",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 36.0
+  },
+  {
+    "id": "F001020",
+    "type": "dirty_linen",
+    "movement": 23.75,
+    "wait": 4.0,
+    "distance": 100.89168189300682,
+    "total": 33.75
+  },
+  {
+    "id": "F001021",
+    "type": "dirty_linen",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 154.7411271874655,
+    "total": 37.5
+  },
+  {
+    "id": "F001022",
+    "type": "dirty_linen",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 34.0
+  },
+  {
+    "id": "F001023",
+    "type": "dirty_linen",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 34.0
+  },
+  {
+    "id": "F001024",
+    "type": "dirty_linen",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 37.0
+  },
+  {
+    "id": "F001025",
+    "type": "dirty_linen",
+    "movement": 31.0,
+    "wait": 0.0,
+    "distance": 142.49261985002533,
+    "total": 33.0
+  },
+  {
+    "id": "F001026",
+    "type": "dirty_linen",
+    "movement": 26.25,
+    "wait": 0.0,
+    "distance": 114.58745352150588,
+    "total": 31.25
+  },
+  {
+    "id": "F001027",
+    "type": "dirty_linen",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 38.0
+  },
+  {
+    "id": "F001028",
+    "type": "dirty_linen",
+    "movement": 29.0,
+    "wait": 0.0,
+    "distance": 137.9650419400523,
+    "total": 31.0
+  },
+  {
+    "id": "F001029",
+    "type": "dirty_linen",
+    "movement": 32.5,
+    "wait": 0.0,
+    "distance": 154.7411271874655,
+    "total": 38.5
+  },
+  {
+    "id": "F001030",
+    "type": "dirty_linen",
+    "movement": 27.25,
+    "wait": 3.75,
+    "distance": 124.08558009430564,
+    "total": 35.0
+  },
+  {
+    "id": "F001031",
+    "type": "dirty_linen",
+    "movement": 31.0,
+    "wait": 0.0,
+    "distance": 142.49261985002533,
+    "total": 34.0
+  },
+  {
+    "id": "F001032",
+    "type": "dirty_linen",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 100.89168189300682,
+    "total": 28.75
+  },
+  {
+    "id": "F001033",
+    "type": "dirty_linen",
+    "movement": 29.75,
+    "wait": 0.0,
+    "distance": 141.09281071890007,
+    "total": 32.75
+  },
+  {
+    "id": "F001034",
+    "type": "dirty_linen",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 100.89168189300682,
+    "total": 26.75
+  },
+  {
+    "id": "F001035",
+    "type": "dirty_linen",
+    "movement": 32.0,
+    "wait": 1.5,
+    "distance": 148.98440950583029,
+    "total": 35.5
+  },
+  {
+    "id": "F001036",
+    "type": "dirty_linen",
+    "movement": 26.25,
+    "wait": 0.0,
+    "distance": 114.58745352150588,
+    "total": 32.25
+  },
+  {
+    "id": "F001037",
+    "type": "dirty_linen",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 34.0
+  },
+  {
+    "id": "F001038",
+    "type": "dirty_linen",
+    "movement": 26.25,
+    "wait": 0.0,
+    "distance": 114.58745352150588,
+    "total": 31.25
+  },
+  {
+    "id": "F001039",
+    "type": "dirty_linen",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 36.0
+  },
+  {
+    "id": "F001040",
+    "type": "dirty_linen",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 38.0
+  },
+  {
+    "id": "F001041",
+    "type": "dirty_linen",
+    "movement": 29.75,
+    "wait": 0.0,
+    "distance": 141.09281071890007,
+    "total": 31.75
+  },
+  {
+    "id": "F001042",
+    "type": "dirty_linen",
+    "movement": 31.0,
+    "wait": 0.0,
+    "distance": 142.49261985002533,
+    "total": 33.0
+  },
+  {
+    "id": "F001043",
+    "type": "infectious_waste",
+    "movement": 35.5,
+    "wait": 0.0,
+    "distance": 154.7411271874655,
+    "total": 39.5
+  },
+  {
+    "id": "F001044",
+    "type": "infectious_waste",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 141.09281071890007,
+    "total": 38.75
+  },
+  {
+    "id": "F001045",
+    "type": "infectious_waste",
+    "movement": 35.25,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 42.25
+  },
+  {
+    "id": "F001046",
+    "type": "infectious_waste",
+    "movement": 31.25,
+    "wait": 0.0,
+    "distance": 133.9242573505391,
+    "total": 34.25
+  },
+  {
+    "id": "F001047",
+    "type": "infectious_waste",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 137.9650419400523,
+    "total": 36.0
+  },
+  {
+    "id": "F001048",
+    "type": "infectious_waste",
+    "movement": 35.25,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 38.25
+  },
+  {
+    "id": "F001049",
+    "type": "infectious_waste",
+    "movement": 26.0,
+    "wait": 3.25,
+    "distance": 100.89168189300682,
+    "total": 35.25
+  },
+  {
+    "id": "F001050",
+    "type": "infectious_waste",
+    "movement": 26.0,
+    "wait": 0.0,
+    "distance": 100.89168189300682,
+    "total": 33.0
+  },
+  {
+    "id": "F001051",
+    "type": "infectious_waste",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 137.9650419400523,
+    "total": 40.0
+  },
+  {
+    "id": "F001052",
+    "type": "infectious_waste",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 137.9650419400523,
+    "total": 39.0
+  },
+  {
+    "id": "F001053",
+    "type": "infectious_waste",
+    "movement": 35.25,
+    "wait": 1.5,
+    "distance": 148.98440950583029,
+    "total": 40.75
+  },
+  {
+    "id": "F001054",
+    "type": "infectious_waste",
+    "movement": 14.0,
+    "wait": 0.0,
+    "distance": 66.40489731218898,
+    "total": 20.0
+  },
+  {
+    "id": "F001055",
+    "type": "infectious_waste",
+    "movement": 35.25,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 43.25
+  },
+  {
+    "id": "F001056",
+    "type": "infectious_waste",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 137.9650419400523,
+    "total": 39.0
+  },
+  {
+    "id": "F001057",
+    "type": "infectious_waste",
+    "movement": 34.0,
+    "wait": 0.0,
+    "distance": 143.39263751375208,
+    "total": 37.0
+  },
+  {
+    "id": "F001058",
+    "type": "infectious_waste",
+    "movement": 35.25,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 40.25
+  },
+  {
+    "id": "F001059",
+    "type": "infectious_waste",
+    "movement": 35.25,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 41.25
+  },
+  {
+    "id": "F001060",
+    "type": "infectious_waste",
+    "movement": 30.0,
+    "wait": 0.0,
+    "distance": 124.08558009430564,
+    "total": 37.0
+  },
+  {
+    "id": "F001061",
+    "type": "infectious_waste",
+    "movement": 35.5,
+    "wait": 0.0,
+    "distance": 154.7411271874655,
+    "total": 38.5
+  },
+  {
+    "id": "F001062",
+    "type": "infectious_waste",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 141.09281071890007,
+    "total": 39.75
+  },
+  {
+    "id": "F001063",
+    "type": "infectious_waste",
+    "movement": 35.25,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 38.25
+  },
+  {
+    "id": "F001064",
+    "type": "infectious_waste",
+    "movement": 32.75,
+    "wait": 0.0,
+    "distance": 141.09281071890007,
+    "total": 37.75
+  },
+  {
+    "id": "F001065",
+    "type": "infectious_waste",
+    "movement": 31.25,
+    "wait": 0.0,
+    "distance": 133.9242573505391,
+    "total": 34.25
+  },
+  {
+    "id": "F001066",
+    "type": "infectious_waste",
+    "movement": 28.75,
+    "wait": 0.0,
+    "distance": 114.58745352150588,
+    "total": 31.75
+  },
+  {
+    "id": "F001067",
+    "type": "infectious_waste",
+    "movement": 34.0,
+    "wait": 0.75,
+    "distance": 143.39263751375208,
+    "total": 37.75
+  },
+  {
+    "id": "F001068",
+    "type": "infectious_waste",
+    "movement": 35.5,
+    "wait": 0.0,
+    "distance": 154.7411271874655,
+    "total": 42.5
+  },
+  {
+    "id": "F001069",
+    "type": "infectious_waste",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 137.9650419400523,
+    "total": 36.0
+  },
+  {
+    "id": "F001070",
+    "type": "infectious_waste",
+    "movement": 35.25,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 41.25
+  },
+  {
+    "id": "F001071",
+    "type": "infectious_waste",
+    "movement": 31.25,
+    "wait": 0.0,
+    "distance": 133.9242573505391,
+    "total": 37.25
+  },
+  {
+    "id": "F001072",
+    "type": "infectious_waste",
+    "movement": 35.25,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 42.25
+  },
+  {
+    "id": "F001073",
+    "type": "general_waste",
+    "movement": 33.75,
+    "wait": 0.0,
+    "distance": 154.74073271816417,
+    "total": 37.75
+  },
+  {
+    "id": "F001074",
+    "type": "general_waste",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 124.08558009430564,
+    "total": 32.25
+  },
+  {
+    "id": "F001075",
+    "type": "general_waste",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 34.0
+  },
+  {
+    "id": "F001076",
+    "type": "general_waste",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 36.0
+  },
+  {
+    "id": "F001077",
+    "type": "general_waste",
+    "movement": 34.75,
+    "wait": 0.0,
+    "distance": 159.8406692110029,
+    "total": 38.75
+  },
+  {
+    "id": "F001078",
+    "type": "general_waste",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 124.08558009430564,
+    "total": 30.25
+  },
+  {
+    "id": "F001079",
+    "type": "general_waste",
+    "movement": 12.75,
+    "wait": 0.0,
+    "distance": 65.48404351913847,
+    "total": 18.75
+  },
+  {
+    "id": "F001080",
+    "type": "general_waste",
+    "movement": 12.75,
+    "wait": 0.0,
+    "distance": 65.48404351913847,
+    "total": 17.75
+  },
+  {
+    "id": "F001081",
+    "type": "general_waste",
+    "movement": 35.5,
+    "wait": 0.0,
+    "distance": 162.97605120573934,
+    "total": 39.5
+  },
+  {
+    "id": "F001082",
+    "type": "general_waste",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 100.89168189300682,
+    "total": 27.75
+  },
+  {
+    "id": "F001083",
+    "type": "general_waste",
+    "movement": 26.25,
+    "wait": 0.0,
+    "distance": 114.58745352150588,
+    "total": 29.25
+  },
+  {
+    "id": "F001084",
+    "type": "general_waste",
+    "movement": 12.75,
+    "wait": 0.0,
+    "distance": 65.48404351913847,
+    "total": 18.75
+  },
+  {
+    "id": "F001085",
+    "type": "general_waste",
+    "movement": 35.5,
+    "wait": 0.0,
+    "distance": 162.97605120573934,
+    "total": 39.5
+  },
+  {
+    "id": "F001086",
+    "type": "general_waste",
+    "movement": 34.75,
+    "wait": 0.0,
+    "distance": 159.8406692110029,
+    "total": 38.75
+  },
+  {
+    "id": "F001087",
+    "type": "general_waste",
+    "movement": 26.25,
+    "wait": 0.0,
+    "distance": 114.58745352150588,
+    "total": 30.25
+  },
+  {
+    "id": "F001088",
+    "type": "general_waste",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 100.89168189300682,
+    "total": 26.75
+  },
+  {
+    "id": "F001089",
+    "type": "general_waste",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 37.0
+  },
+  {
+    "id": "F001090",
+    "type": "general_waste",
+    "movement": 35.5,
+    "wait": 0.0,
+    "distance": 162.97605120573934,
+    "total": 37.5
+  },
+  {
+    "id": "F001091",
+    "type": "general_waste",
+    "movement": 23.75,
+    "wait": 0.0,
+    "distance": 100.89168189300682,
+    "total": 29.75
+  },
+  {
+    "id": "F001092",
+    "type": "general_waste",
+    "movement": 34.75,
+    "wait": 0.0,
+    "distance": 159.8406692110029,
+    "total": 37.75
+  },
+  {
+    "id": "F001093",
+    "type": "general_waste",
+    "movement": 12.75,
+    "wait": 0.0,
+    "distance": 65.48404351913847,
+    "total": 17.75
+  },
+  {
+    "id": "F001094",
+    "type": "general_waste",
+    "movement": 35.5,
+    "wait": 0.0,
+    "distance": 162.97605120573934,
+    "total": 41.5
+  },
+  {
+    "id": "F001095",
+    "type": "general_waste",
+    "movement": 32.0,
+    "wait": 0.0,
+    "distance": 148.98440950583029,
+    "total": 36.0
+  },
+  {
+    "id": "F001096",
+    "type": "general_waste",
+    "movement": 27.25,
+    "wait": 0.0,
+    "distance": 124.08558009430564,
+    "total": 30.25
+  },
+  {
+    "id": "F001097",
+    "type": "general_waste",
+    "movement": 12.75,
+    "wait": 0.0,
+    "distance": 65.48404351913847,
+    "total": 14.75
+  },
+  {
+    "id": "F001098",
+    "type": "equipment",
+    "movement": 65.5,
+    "wait": 0.0,
+    "distance": 284.5863827119171,
+    "total": 96.5
+  },
+  {
+    "id": "F001099",
+    "type": "equipment",
+    "movement": 64.0,
+    "wait": 0.0,
+    "distance": 278.3308451542216,
+    "total": 98.0
+  },
+  {
+    "id": "F001100",
+    "type": "equipment",
+    "movement": 70.5,
+    "wait": 12.75,
+    "distance": 300.3695802857776,
+    "total": 94.25
+  },
+  {
+    "id": "F001101",
+    "type": "equipment",
+    "movement": 70.5,
+    "wait": 0.0,
+    "distance": 300.3695802857776,
+    "total": 88.5
+  },
+  {
+    "id": "F001102",
+    "type": "equipment",
+    "movement": 64.0,
+    "wait": 0.0,
+    "distance": 278.3308451542216,
+    "total": 98.0
+  },
+  {
+    "id": "F001103",
+    "type": "equipment",
+    "movement": 64.0,
+    "wait": 0.0,
+    "distance": 278.3308451542216,
+    "total": 85.0
+  },
+  {
+    "id": "F001104",
+    "type": "equipment",
+    "movement": 62.5,
+    "wait": 0.0,
+    "distance": 270.24927597519525,
+    "total": 97.5
+  },
+  {
+    "id": "F001105",
+    "type": "equipment",
+    "movement": 65.5,
+    "wait": 0.0,
+    "distance": 284.5863827119171,
+    "total": 98.5
+  },
+  {
+    "id": "F001106",
+    "type": "equipment",
+    "movement": 12.5,
+    "wait": 0.0,
+    "distance": 60.030066308944,
+    "total": 37.5
+  },
+  {
+    "id": "F001107",
+    "type": "equipment",
+    "movement": 70.5,
+    "wait": 6.5,
+    "distance": 300.3695802857776,
+    "total": 96.0
+  },
+  {
+    "id": "F001108",
+    "type": "equipment",
+    "movement": 12.5,
+    "wait": 0.0,
+    "distance": 60.030066308944,
+    "total": 38.5
+  },
+  {
+    "id": "F001109",
+    "type": "equipment",
+    "movement": 60.0,
+    "wait": 10.75,
+    "distance": 250.5719214627283,
+    "total": 84.75
+  },
+  {
+    "id": "F001110",
+    "type": "equipment",
+    "movement": 72.0,
+    "wait": 0.0,
+    "distance": 292.2001995555619,
+    "total": 94.0
+  },
+  {
+    "id": "F001111",
+    "type": "equipment",
+    "movement": 57.5,
+    "wait": 0.0,
+    "distance": 231.57566831712876,
+    "total": 77.5
+  },
+  {
+    "id": "F001112",
+    "type": "equipment",
+    "movement": 27.0,
+    "wait": 0.0,
+    "distance": 132.2625936849277,
+    "total": 60.0
+  },
+  {
+    "id": "F001113",
+    "type": "equipment",
+    "movement": 12.5,
+    "wait": 0.0,
+    "distance": 60.030066308944,
+    "total": 40.5
+  },
+  {
+    "id": "F001114",
+    "type": "body_transport",
+    "movement": 26.5,
+    "wait": 0.0,
+    "distance": 107.32493147052023,
+    "total": 26.5
+  },
+  {
+    "id": "F001115",
+    "type": "body_transport",
+    "movement": 22.5,
+    "wait": 0.0,
+    "distance": 84.1310332692214,
+    "total": 22.5
+  }
+]

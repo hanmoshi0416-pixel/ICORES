@@ -1,0 +1,13 @@
+﻿rule,metric,scenario_count,paired_seeds_per_scenario,L1_mean,L2_mean,difference_L2_minus_L1,aggregation
+distance,average_distance,5,10,206.61575862747708,205.56595303108122,-1.0498055963958797,"five fixed scenarios equally weighted; descriptive, no new significance claim"
+distance,average_travel_time_min,5,10,33.28493672724237,33.382518929555204,0.09758220231283446,"five fixed scenarios equally weighted; descriptive, no new significance claim"
+distance,average_wait_min,5,10,8.74230950048768,8.698090485943244,-0.044219014544435886,"five fixed scenarios equally weighted; descriptive, no new significance claim"
+distance,emergency_average_total_min,5,10,48.714,48.692800000000005,-0.02119999999999976,"five fixed scenarios equally weighted; descriptive, no new significance claim"
+distance,delivery_on_time_all_generated_pct,5,10,90.04199999999999,89.61200000000001,-0.42999999999999944,"five fixed scenarios equally weighted; descriptive, no new significance claim"
+distance,clean_dirty_edge_minute_conflicts,5,10,196.75,183.67,-13.08,"five fixed scenarios equally weighted; descriptive, no new significance claim"
+linear,average_distance,5,10,207.11611780040627,206.0683882534928,-1.0477295469134094,"five fixed scenarios equally weighted; descriptive, no new significance claim"
+linear,average_travel_time_min,5,10,33.377070894254594,33.47324282622498,0.09617193197039142,"five fixed scenarios equally weighted; descriptive, no new significance claim"
+linear,average_wait_min,5,10,8.287384290648307,8.246838677344112,-0.04054561330419628,"five fixed scenarios equally weighted; descriptive, no new significance claim"
+linear,emergency_average_total_min,5,10,48.4728,48.4722,-0.0006000000000000227,"five fixed scenarios equally weighted; descriptive, no new significance claim"
+linear,delivery_on_time_all_generated_pct,5,10,90.28,89.83800000000001,-0.4419999999999999,"five fixed scenarios equally weighted; descriptive, no new significance claim"
+linear,clean_dirty_edge_minute_conflicts,5,10,227.045,219.425,-7.62,"five fixed scenarios equally weighted; descriptive, no new significance claim"

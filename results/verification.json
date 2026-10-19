@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "finite_nonnegative_OD",
+      "passed": true,
+      "detail": {
+        "P": 1219.3999999999992,
+        "S": 170.0,
+        "M": 480.5000000000002,
+        "W": 201.4999999999999
+      }
+    },
+    {
+      "check": "all_30976_distance_path_pairs",
+      "passed": true,
+      "detail": {
+        "max_error": 0.0,
+        "policy_violations": 0
+      }
+    },
+    {
+      "check": "all_paths_obey_permissions",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check": "12_enumeration_matches",
+      "passed": true,
+      "detail": {
+        "n": 12,
+        "max_error": 1.4551915228366852e-11
+      }
+    },
+    {
+      "check": "eight_full_layouts_feasible_objectives_recomputed",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "run_table_matches_json_count",
+      "passed": true,
+      "detail": 1760
+    },
+    {
+      "check": "paired_tasks_identical",
+      "passed": true,
+      "detail": "same scenario/seed/demand across layouts and engines"
+    },
+    {
+      "check": "no_route_permission_violation",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check": "saved_event_traces_time_decomposition",
+      "passed": true,
+      "detail": {
+        "traces": 11,
+        "max_error": 0.0
+      }
+    },
+    {
+      "check": "saved_event_traces_capacity",
+      "passed": true,
+      "detail": {
+        "max_excess": 0.0
+      }
+    },
+    {
+      "check": "cached_aliases_match_executed_source",
+      "passed": true,
+      "detail": {
+        "executed": 800,
+        "aliases": 960
+      }
+    },
+    {
+      "check": "polishing_dynamic_invariance",
+      "passed": true,
+      "detail": {
+        "pairs": 10
+      }
+    },
+    {
+      "check": "area_sensitivity_feasible_incumbents",
+      "passed": true,
+      "detail": {
+        "cases": 12,
+        "feasible": 6,
+        "scope": "fixed centers only"
+      }
+    },
+    {
+      "check": "figures_have_files_and_sources",
+      "passed": true,
+      "detail": {
+        "figures": 22
+      }
+    }
+  ],
+  "checked_at": "2026-09-25T02:19:37+0800"
+}

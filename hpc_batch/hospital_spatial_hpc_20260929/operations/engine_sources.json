@@ -1,0 +1,26 @@
+[
+  {
+    "source": "论文重构与三维展示/代码/运行优化.py",
+    "source_sha256": "e9adb8a5ca63b74b5fabcba99bc75c9338ac751807afd822aeeaeef8be9e36d9",
+    "class_name": "RoutingEngine",
+    "extracted_class_sha256": "632cbea265593bec5a904f1b44e0ab40329ec010e377e7020222d4b96ff0d5ac"
+  },
+  {
+    "source": "论文补充实验/scripts/time_step.py",
+    "source_sha256": "e7f2fad105d0d23452108a700a2481649754ed21b69639170c724738b5ff2a6e",
+    "class_name": "QuantumEngine",
+    "extracted_class_sha256": "38b4238f140db0b9ae80c379639bebf94f453abac4f9c3c4ed5f07ad674e5605"
+  },
+  {
+    "source": "论文重构与三维展示/代码/补充运行检查.py",
+    "source_sha256": "db282d19c3e3a314a01eb33098323f47092f9e3cbcf2b1c5c36d42ad9767ade7",
+    "class_name": "QuantumRouting",
+    "extracted_class_sha256": "8dbcafb593ce5bf89afb851bd1fffcec2cc3af89f50328d7a65f4491ad004afc"
+  },
+  {
+    "source": "博士标准审阅与重构/代码/新证据实验.py",
+    "source_sha256": "1f6e5eb3021020404ffbd307903547d7d0bd5804300bcd35ae6666c7c45a9aed",
+    "class_name": "Engine",
+    "extracted_class_sha256": "6e10027e51e8db38fa1584468a3ae030dedec30e7a75942a76c7f48e30b53cd1"
+  }
+]

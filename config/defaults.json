@@ -1,0 +1,25 @@
+{
+  "flow_weights": {"P": 1.0, "S": 1.0, "M": 1.0, "W": 1.0},
+  "clean_load_weights": {"P": 1.0, "S": 1.0, "M": 1.0},
+  "dirty_load_weight": 1.0,
+  "top_q_percent": 100.0,
+  "rho": 1.0,
+  "beta": 0.0,
+  "exposure_window_min": 60.0,
+  "hard_zoning": false,
+  "protected_edge_categories": ["elevator"],
+  "separation_pairs": [],
+  "r_instance": {
+    "floors": [1, 2],
+    "min_functions": 20,
+    "max_functions": 25,
+    "target_functions": 20,
+    "max_locations": 36,
+    "compact_zone_count": 24,
+    "apply_hammerfest_locks": false,
+    "area_increase_pct": 8.0
+  },
+  "time_limit_s": 7200,
+  "threads": 4,
+  "seed": 20260818
+}

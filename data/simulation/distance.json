@@ -1,0 +1,1429 @@
+{
+  "floors": {
+    "1": {
+      "edges": [
+        {
+          "from": "C1",
+          "to": "C2",
+          "distance": 4
+        },
+        {
+          "from": "C1",
+          "to": "C3",
+          "distance": 5
+        },
+        {
+          "from": "C2",
+          "to": "C5",
+          "distance": 4
+        },
+        {
+          "from": "C3",
+          "to": "C4",
+          "distance": 3
+        },
+        {
+          "from": "C4",
+          "to": "C6",
+          "distance": 3
+        },
+        {
+          "from": "C4",
+          "to": "C11",
+          "distance": 4
+        },
+        {
+          "from": "C5",
+          "to": "C11",
+          "distance": 4
+        },
+        {
+          "from": "C5",
+          "to": "C17",
+          "distance": 4
+        },
+        {
+          "from": "C5",
+          "to": "C13",
+          "distance": 2
+        },
+        {
+          "from": "C5",
+          "to": "C20",
+          "distance": 4
+        },
+        {
+          "from": "C6",
+          "to": "C7",
+          "distance": 3
+        },
+        {
+          "from": "C6",
+          "to": "C15",
+          "distance": 4
+        },
+        {
+          "from": "C7",
+          "to": "C8",
+          "distance": 5
+        },
+        {
+          "from": "C8",
+          "to": "C9",
+          "distance": 4
+        },
+        {
+          "from": "C9",
+          "to": "C10",
+          "distance": 4
+        },
+        {
+          "from": "C10",
+          "to": "C15",
+          "distance": 4
+        },
+        {
+          "from": "C10",
+          "to": "C14",
+          "distance": 2
+        },
+        {
+          "from": "C10",
+          "to": "C27",
+          "distance": 4
+        },
+        {
+          "from": "C10",
+          "to": "C26",
+          "distance": 4
+        },
+        {
+          "from": "C12",
+          "to": "C29",
+          "distance": 3
+        },
+        {
+          "from": "C12",
+          "to": "C31",
+          "distance": 3
+        },
+        {
+          "from": "C13",
+          "to": "C31",
+          "distance": 1
+        },
+        {
+          "from": "C14",
+          "to": "C32",
+          "distance": 1
+        },
+        {
+          "from": "C16",
+          "to": "C30",
+          "distance": 3
+        },
+        {
+          "from": "C16",
+          "to": "C32",
+          "distance": 3
+        },
+        {
+          "from": "C17",
+          "to": "C18",
+          "distance": 4
+        },
+        {
+          "from": "C18",
+          "to": "C19",
+          "distance": 5
+        },
+        {
+          "from": "C19",
+          "to": "C22",
+          "distance": 3
+        },
+        {
+          "from": "C20",
+          "to": "C22",
+          "distance": 4
+        },
+        {
+          "from": "C21",
+          "to": "C31",
+          "distance": 3
+        },
+        {
+          "from": "C21",
+          "to": "C33",
+          "distance": 3
+        },
+        {
+          "from": "C22",
+          "to": "C23",
+          "distance": 3
+        },
+        {
+          "from": "C23",
+          "to": "C24",
+          "distance": 3
+        },
+        {
+          "from": "C23",
+          "to": "C27",
+          "distance": 4
+        },
+        {
+          "from": "C24",
+          "to": "C25",
+          "distance": 5
+        },
+        {
+          "from": "C25",
+          "to": "C26",
+          "distance": 4
+        },
+        {
+          "from": "C28",
+          "to": "C32",
+          "distance": 3
+        },
+        {
+          "from": "C28",
+          "to": "C34",
+          "distance": 3
+        },
+        {
+          "from": "C29",
+          "to": "C30",
+          "distance": 1
+        },
+        {
+          "from": "C31",
+          "to": "C32",
+          "distance": 6
+        },
+        {
+          "from": "C33",
+          "to": "C34",
+          "distance": 1
+        },
+        {
+          "from": "E1",
+          "to": "C13",
+          "distance": 1
+        },
+        {
+          "from": "E2",
+          "to": "C13",
+          "distance": 1
+        },
+        {
+          "from": "E3",
+          "to": "C14",
+          "distance": 1
+        },
+        {
+          "from": "E4",
+          "to": "C14",
+          "distance": 1
+        },
+        {
+          "from": "L1",
+          "to": "C3",
+          "distance": 1
+        },
+        {
+          "from": "L2",
+          "to": "C2",
+          "distance": 1
+        },
+        {
+          "from": "L3",
+          "to": "C11",
+          "distance": 1
+        },
+        {
+          "from": "L3",
+          "to": "C12",
+          "distance": 1
+        },
+        {
+          "from": "L4",
+          "to": "C1",
+          "distance": 1
+        },
+        {
+          "from": "L5",
+          "to": "C5",
+          "distance": 1
+        },
+        {
+          "from": "L6",
+          "to": "C4",
+          "distance": 1
+        },
+        {
+          "from": "L7",
+          "to": "C7",
+          "distance": 1
+        },
+        {
+          "from": "L8",
+          "to": "C9",
+          "distance": 1
+        },
+        {
+          "from": "L9",
+          "to": "C15",
+          "distance": 1
+        },
+        {
+          "from": "L9",
+          "to": "C16",
+          "distance": 1
+        },
+        {
+          "from": "L10",
+          "to": "C8",
+          "distance": 1
+        },
+        {
+          "from": "L11",
+          "to": "C10",
+          "distance": 1
+        },
+        {
+          "from": "L12",
+          "to": "C6",
+          "distance": 1
+        },
+        {
+          "from": "L13",
+          "to": "C19",
+          "distance": 1
+        },
+        {
+          "from": "L14",
+          "to": "C17",
+          "distance": 1
+        },
+        {
+          "from": "L15",
+          "to": "C20",
+          "distance": 1
+        },
+        {
+          "from": "L15",
+          "to": "C21",
+          "distance": 1
+        },
+        {
+          "from": "L16",
+          "to": "C18",
+          "distance": 1
+        },
+        {
+          "from": "L17",
+          "to": "C5",
+          "distance": 1
+        },
+        {
+          "from": "L18",
+          "to": "C22",
+          "distance": 1
+        },
+        {
+          "from": "L19",
+          "to": "C24",
+          "distance": 1
+        },
+        {
+          "from": "L20",
+          "to": "C26",
+          "distance": 1
+        },
+        {
+          "from": "L21",
+          "to": "C27",
+          "distance": 1
+        },
+        {
+          "from": "L21",
+          "to": "C28",
+          "distance": 1
+        },
+        {
+          "from": "L22",
+          "to": "C25",
+          "distance": 1
+        },
+        {
+          "from": "L23",
+          "to": "C10",
+          "distance": 1
+        },
+        {
+          "from": "L24",
+          "to": "C23",
+          "distance": 1
+        },
+        {
+          "from": "L25",
+          "to": "C35",
+          "distance": 4
+        },
+        {
+          "from": "C8",
+          "to": "C35",
+          "distance": 3
+        },
+        {
+          "from": "L26",
+          "to": "C31",
+          "distance": 3
+        },
+        {
+          "from": "L26",
+          "to": "C32",
+          "distance": 3
+        }
+      ]
+    },
+    "2": {
+      "edges": [
+        {
+          "from": "C1",
+          "to": "C2",
+          "distance": 4
+        },
+        {
+          "from": "C1",
+          "to": "C3",
+          "distance": 5
+        },
+        {
+          "from": "C2",
+          "to": "C5",
+          "distance": 4
+        },
+        {
+          "from": "C3",
+          "to": "C4",
+          "distance": 3
+        },
+        {
+          "from": "C4",
+          "to": "C6",
+          "distance": 3
+        },
+        {
+          "from": "C4",
+          "to": "C11",
+          "distance": 4
+        },
+        {
+          "from": "C5",
+          "to": "C11",
+          "distance": 4
+        },
+        {
+          "from": "C5",
+          "to": "C17",
+          "distance": 4
+        },
+        {
+          "from": "C5",
+          "to": "C13",
+          "distance": 2
+        },
+        {
+          "from": "C5",
+          "to": "C20",
+          "distance": 4
+        },
+        {
+          "from": "C6",
+          "to": "C7",
+          "distance": 3
+        },
+        {
+          "from": "C6",
+          "to": "C15",
+          "distance": 4
+        },
+        {
+          "from": "C7",
+          "to": "C8",
+          "distance": 5
+        },
+        {
+          "from": "C8",
+          "to": "C9",
+          "distance": 4
+        },
+        {
+          "from": "C9",
+          "to": "C10",
+          "distance": 4
+        },
+        {
+          "from": "C10",
+          "to": "C15",
+          "distance": 4
+        },
+        {
+          "from": "C10",
+          "to": "C14",
+          "distance": 2
+        },
+        {
+          "from": "C10",
+          "to": "C27",
+          "distance": 4
+        },
+        {
+          "from": "C10",
+          "to": "C26",
+          "distance": 4
+        },
+        {
+          "from": "C12",
+          "to": "C29",
+          "distance": 3
+        },
+        {
+          "from": "C12",
+          "to": "C31",
+          "distance": 3
+        },
+        {
+          "from": "C13",
+          "to": "C31",
+          "distance": 1
+        },
+        {
+          "from": "C14",
+          "to": "C32",
+          "distance": 1
+        },
+        {
+          "from": "C16",
+          "to": "C30",
+          "distance": 3
+        },
+        {
+          "from": "C16",
+          "to": "C32",
+          "distance": 3
+        },
+        {
+          "from": "C17",
+          "to": "C18",
+          "distance": 4
+        },
+        {
+          "from": "C18",
+          "to": "C19",
+          "distance": 5
+        },
+        {
+          "from": "C19",
+          "to": "C22",
+          "distance": 3
+        },
+        {
+          "from": "C20",
+          "to": "C22",
+          "distance": 4
+        },
+        {
+          "from": "C21",
+          "to": "C31",
+          "distance": 3
+        },
+        {
+          "from": "C21",
+          "to": "C33",
+          "distance": 3
+        },
+        {
+          "from": "C22",
+          "to": "C23",
+          "distance": 3
+        },
+        {
+          "from": "C23",
+          "to": "C24",
+          "distance": 3
+        },
+        {
+          "from": "C23",
+          "to": "C27",
+          "distance": 4
+        },
+        {
+          "from": "C24",
+          "to": "C25",
+          "distance": 5
+        },
+        {
+          "from": "C25",
+          "to": "C26",
+          "distance": 4
+        },
+        {
+          "from": "C28",
+          "to": "C32",
+          "distance": 3
+        },
+        {
+          "from": "C28",
+          "to": "C34",
+          "distance": 3
+        },
+        {
+          "from": "C29",
+          "to": "C30",
+          "distance": 1
+        },
+        {
+          "from": "C31",
+          "to": "C32",
+          "distance": 6
+        },
+        {
+          "from": "C33",
+          "to": "C34",
+          "distance": 1
+        },
+        {
+          "from": "E1",
+          "to": "C13",
+          "distance": 1
+        },
+        {
+          "from": "E2",
+          "to": "C13",
+          "distance": 1
+        },
+        {
+          "from": "E3",
+          "to": "C14",
+          "distance": 1
+        },
+        {
+          "from": "E4",
+          "to": "C14",
+          "distance": 1
+        },
+        {
+          "from": "L27",
+          "to": "C3",
+          "distance": 1
+        },
+        {
+          "from": "L28",
+          "to": "C2",
+          "distance": 1
+        },
+        {
+          "from": "L29",
+          "to": "C11",
+          "distance": 1
+        },
+        {
+          "from": "L29",
+          "to": "C12",
+          "distance": 1
+        },
+        {
+          "from": "L30",
+          "to": "C1",
+          "distance": 1
+        },
+        {
+          "from": "L31",
+          "to": "C5",
+          "distance": 1
+        },
+        {
+          "from": "L32",
+          "to": "C4",
+          "distance": 1
+        },
+        {
+          "from": "L33",
+          "to": "C7",
+          "distance": 1
+        },
+        {
+          "from": "L34",
+          "to": "C9",
+          "distance": 1
+        },
+        {
+          "from": "L35",
+          "to": "C15",
+          "distance": 1
+        },
+        {
+          "from": "L35",
+          "to": "C16",
+          "distance": 1
+        },
+        {
+          "from": "L36",
+          "to": "C8",
+          "distance": 1
+        },
+        {
+          "from": "L37",
+          "to": "C10",
+          "distance": 1
+        },
+        {
+          "from": "L38",
+          "to": "C6",
+          "distance": 1
+        },
+        {
+          "from": "L39",
+          "to": "C19",
+          "distance": 1
+        },
+        {
+          "from": "L40",
+          "to": "C17",
+          "distance": 1
+        },
+        {
+          "from": "L41",
+          "to": "C20",
+          "distance": 1
+        },
+        {
+          "from": "L41",
+          "to": "C21",
+          "distance": 1
+        },
+        {
+          "from": "L42",
+          "to": "C18",
+          "distance": 1
+        },
+        {
+          "from": "L43",
+          "to": "C5",
+          "distance": 1
+        },
+        {
+          "from": "L44",
+          "to": "C22",
+          "distance": 1
+        },
+        {
+          "from": "L45",
+          "to": "C24",
+          "distance": 1
+        },
+        {
+          "from": "L46",
+          "to": "C26",
+          "distance": 1
+        },
+        {
+          "from": "L47",
+          "to": "C27",
+          "distance": 1
+        },
+        {
+          "from": "L47",
+          "to": "C28",
+          "distance": 1
+        },
+        {
+          "from": "L48",
+          "to": "C25",
+          "distance": 1
+        },
+        {
+          "from": "L49",
+          "to": "C10",
+          "distance": 1
+        },
+        {
+          "from": "L50",
+          "to": "C23",
+          "distance": 1
+        },
+        {
+          "from": "L51",
+          "to": "C35",
+          "distance": 4
+        },
+        {
+          "from": "C8",
+          "to": "C35",
+          "distance": 3
+        }
+      ]
+    },
+    "3": {
+      "edges": [
+        {
+          "from": "C1",
+          "to": "C2",
+          "distance": 4
+        },
+        {
+          "from": "C1",
+          "to": "C3",
+          "distance": 5
+        },
+        {
+          "from": "C2",
+          "to": "C5",
+          "distance": 4
+        },
+        {
+          "from": "C3",
+          "to": "C4",
+          "distance": 3
+        },
+        {
+          "from": "C4",
+          "to": "C11",
+          "distance": 4
+        },
+        {
+          "from": "C5",
+          "to": "C11",
+          "distance": 4
+        },
+        {
+          "from": "C5",
+          "to": "C17",
+          "distance": 4
+        },
+        {
+          "from": "C5",
+          "to": "C13",
+          "distance": 2
+        },
+        {
+          "from": "C5",
+          "to": "C20",
+          "distance": 4
+        },
+        {
+          "from": "C10",
+          "to": "C14",
+          "distance": 2
+        },
+        {
+          "from": "C10",
+          "to": "C27",
+          "distance": 4
+        },
+        {
+          "from": "C10",
+          "to": "C26",
+          "distance": 4
+        },
+        {
+          "from": "C12",
+          "to": "C29",
+          "distance": 3
+        },
+        {
+          "from": "C12",
+          "to": "C31",
+          "distance": 3
+        },
+        {
+          "from": "C13",
+          "to": "C31",
+          "distance": 1
+        },
+        {
+          "from": "C14",
+          "to": "C32",
+          "distance": 1
+        },
+        {
+          "from": "C16",
+          "to": "C30",
+          "distance": 3
+        },
+        {
+          "from": "C16",
+          "to": "C32",
+          "distance": 3
+        },
+        {
+          "from": "C17",
+          "to": "C18",
+          "distance": 4
+        },
+        {
+          "from": "C18",
+          "to": "C19",
+          "distance": 5
+        },
+        {
+          "from": "C19",
+          "to": "C22",
+          "distance": 3
+        },
+        {
+          "from": "C20",
+          "to": "C22",
+          "distance": 4
+        },
+        {
+          "from": "C21",
+          "to": "C31",
+          "distance": 3
+        },
+        {
+          "from": "C21",
+          "to": "C33",
+          "distance": 3
+        },
+        {
+          "from": "C22",
+          "to": "C23",
+          "distance": 3
+        },
+        {
+          "from": "C23",
+          "to": "C24",
+          "distance": 3
+        },
+        {
+          "from": "C23",
+          "to": "C27",
+          "distance": 4
+        },
+        {
+          "from": "C24",
+          "to": "C25",
+          "distance": 5
+        },
+        {
+          "from": "C25",
+          "to": "C26",
+          "distance": 4
+        },
+        {
+          "from": "C28",
+          "to": "C32",
+          "distance": 3
+        },
+        {
+          "from": "C28",
+          "to": "C34",
+          "distance": 3
+        },
+        {
+          "from": "C29",
+          "to": "C30",
+          "distance": 1
+        },
+        {
+          "from": "C31",
+          "to": "C32",
+          "distance": 6
+        },
+        {
+          "from": "C33",
+          "to": "C34",
+          "distance": 1
+        },
+        {
+          "from": "E1",
+          "to": "C13",
+          "distance": 1
+        },
+        {
+          "from": "E2",
+          "to": "C13",
+          "distance": 1
+        },
+        {
+          "from": "E3",
+          "to": "C14",
+          "distance": 1
+        },
+        {
+          "from": "E4",
+          "to": "C14",
+          "distance": 1
+        },
+        {
+          "from": "L52",
+          "to": "C3",
+          "distance": 1
+        },
+        {
+          "from": "L53",
+          "to": "C2",
+          "distance": 1
+        },
+        {
+          "from": "L54",
+          "to": "C11",
+          "distance": 1
+        },
+        {
+          "from": "L54",
+          "to": "C12",
+          "distance": 1
+        },
+        {
+          "from": "L55",
+          "to": "C1",
+          "distance": 1
+        },
+        {
+          "from": "L56",
+          "to": "C5",
+          "distance": 1
+        },
+        {
+          "from": "L57",
+          "to": "C4",
+          "distance": 1
+        },
+        {
+          "from": "L58",
+          "to": "C16",
+          "distance": 1
+        },
+        {
+          "from": "L59",
+          "to": "C19",
+          "distance": 1
+        },
+        {
+          "from": "L60",
+          "to": "C17",
+          "distance": 1
+        },
+        {
+          "from": "L61",
+          "to": "C20",
+          "distance": 1
+        },
+        {
+          "from": "L61",
+          "to": "C21",
+          "distance": 1
+        },
+        {
+          "from": "L62",
+          "to": "C18",
+          "distance": 1
+        },
+        {
+          "from": "L63",
+          "to": "C5",
+          "distance": 1
+        },
+        {
+          "from": "L64",
+          "to": "C22",
+          "distance": 1
+        },
+        {
+          "from": "L65",
+          "to": "C24",
+          "distance": 1
+        },
+        {
+          "from": "L66",
+          "to": "C26",
+          "distance": 1
+        },
+        {
+          "from": "L67",
+          "to": "C27",
+          "distance": 1
+        },
+        {
+          "from": "L67",
+          "to": "C28",
+          "distance": 1
+        },
+        {
+          "from": "L68",
+          "to": "C25",
+          "distance": 1
+        },
+        {
+          "from": "L69",
+          "to": "C10",
+          "distance": 1
+        },
+        {
+          "from": "L70",
+          "to": "C23",
+          "distance": 1
+        }
+      ]
+    },
+    "4": {
+      "edges": [
+        {
+          "from": "C5",
+          "to": "C17",
+          "distance": 4
+        },
+        {
+          "from": "C5",
+          "to": "C13",
+          "distance": 2
+        },
+        {
+          "from": "C5",
+          "to": "C20",
+          "distance": 4
+        },
+        {
+          "from": "C10",
+          "to": "C14",
+          "distance": 2
+        },
+        {
+          "from": "C10",
+          "to": "C27",
+          "distance": 4
+        },
+        {
+          "from": "C10",
+          "to": "C26",
+          "distance": 4
+        },
+        {
+          "from": "C12",
+          "to": "C29",
+          "distance": 3
+        },
+        {
+          "from": "C12",
+          "to": "C31",
+          "distance": 3
+        },
+        {
+          "from": "C13",
+          "to": "C31",
+          "distance": 1
+        },
+        {
+          "from": "C14",
+          "to": "C32",
+          "distance": 1
+        },
+        {
+          "from": "C16",
+          "to": "C30",
+          "distance": 3
+        },
+        {
+          "from": "C16",
+          "to": "C32",
+          "distance": 3
+        },
+        {
+          "from": "C17",
+          "to": "C18",
+          "distance": 4
+        },
+        {
+          "from": "C18",
+          "to": "C19",
+          "distance": 5
+        },
+        {
+          "from": "C19",
+          "to": "C22",
+          "distance": 3
+        },
+        {
+          "from": "C20",
+          "to": "C22",
+          "distance": 4
+        },
+        {
+          "from": "C21",
+          "to": "C31",
+          "distance": 3
+        },
+        {
+          "from": "C21",
+          "to": "C33",
+          "distance": 3
+        },
+        {
+          "from": "C22",
+          "to": "C23",
+          "distance": 3
+        },
+        {
+          "from": "C23",
+          "to": "C24",
+          "distance": 3
+        },
+        {
+          "from": "C23",
+          "to": "C27",
+          "distance": 4
+        },
+        {
+          "from": "C24",
+          "to": "C25",
+          "distance": 5
+        },
+        {
+          "from": "C25",
+          "to": "C26",
+          "distance": 4
+        },
+        {
+          "from": "C28",
+          "to": "C32",
+          "distance": 3
+        },
+        {
+          "from": "C28",
+          "to": "C34",
+          "distance": 3
+        },
+        {
+          "from": "C29",
+          "to": "C30",
+          "distance": 1
+        },
+        {
+          "from": "C31",
+          "to": "C32",
+          "distance": 6
+        },
+        {
+          "from": "C33",
+          "to": "C34",
+          "distance": 1
+        },
+        {
+          "from": "E1",
+          "to": "C13",
+          "distance": 1
+        },
+        {
+          "from": "E2",
+          "to": "C13",
+          "distance": 1
+        },
+        {
+          "from": "E3",
+          "to": "C14",
+          "distance": 1
+        },
+        {
+          "from": "E4",
+          "to": "C14",
+          "distance": 1
+        },
+        {
+          "from": "L71",
+          "to": "C12",
+          "distance": 1
+        },
+        {
+          "from": "L72",
+          "to": "C16",
+          "distance": 1
+        },
+        {
+          "from": "L73",
+          "to": "C19",
+          "distance": 1
+        },
+        {
+          "from": "L74",
+          "to": "C17",
+          "distance": 1
+        },
+        {
+          "from": "L75",
+          "to": "C20",
+          "distance": 1
+        },
+        {
+          "from": "L75",
+          "to": "C21",
+          "distance": 1
+        },
+        {
+          "from": "L76",
+          "to": "C18",
+          "distance": 1
+        },
+        {
+          "from": "L77",
+          "to": "C5",
+          "distance": 1
+        },
+        {
+          "from": "L78",
+          "to": "C22",
+          "distance": 1
+        },
+        {
+          "from": "L79",
+          "to": "C24",
+          "distance": 1
+        },
+        {
+          "from": "L80",
+          "to": "C26",
+          "distance": 1
+        },
+        {
+          "from": "L81",
+          "to": "C27",
+          "distance": 1
+        },
+        {
+          "from": "L81",
+          "to": "C28",
+          "distance": 1
+        },
+        {
+          "from": "L82",
+          "to": "C25",
+          "distance": 1
+        },
+        {
+          "from": "L83",
+          "to": "C10",
+          "distance": 1
+        },
+        {
+          "from": "L84",
+          "to": "C23",
+          "distance": 1
+        }
+      ]
+    },
+    "5": {
+      "edges": [
+        {
+          "from": "C12",
+          "to": "C29",
+          "distance": 3
+        },
+        {
+          "from": "C12",
+          "to": "C31",
+          "distance": 3
+        },
+        {
+          "from": "C13",
+          "to": "C31",
+          "distance": 1
+        },
+        {
+          "from": "C14",
+          "to": "C32",
+          "distance": 1
+        },
+        {
+          "from": "C16",
+          "to": "C30",
+          "distance": 3
+        },
+        {
+          "from": "C16",
+          "to": "C32",
+          "distance": 3
+        },
+        {
+          "from": "C21",
+          "to": "C31",
+          "distance": 3
+        },
+        {
+          "from": "C21",
+          "to": "C33",
+          "distance": 3
+        },
+        {
+          "from": "C28",
+          "to": "C32",
+          "distance": 3
+        },
+        {
+          "from": "C28",
+          "to": "C34",
+          "distance": 3
+        },
+        {
+          "from": "C29",
+          "to": "C30",
+          "distance": 1
+        },
+        {
+          "from": "C31",
+          "to": "C32",
+          "distance": 6
+        },
+        {
+          "from": "C33",
+          "to": "C34",
+          "distance": 1
+        },
+        {
+          "from": "E1",
+          "to": "C13",
+          "distance": 1
+        },
+        {
+          "from": "E2",
+          "to": "C13",
+          "distance": 1
+        },
+        {
+          "from": "E3",
+          "to": "C14",
+          "distance": 1
+        },
+        {
+          "from": "E4",
+          "to": "C14",
+          "distance": 1
+        },
+        {
+          "from": "L85",
+          "to": "C12",
+          "distance": 1
+        },
+        {
+          "from": "L86",
+          "to": "C16",
+          "distance": 1
+        },
+        {
+          "from": "L87",
+          "to": "C21",
+          "distance": 1
+        },
+        {
+          "from": "L88",
+          "to": "C28",
+          "distance": 1
+        }
+      ]
+    }
+  }
+}

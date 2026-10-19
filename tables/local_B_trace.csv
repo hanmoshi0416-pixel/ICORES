@@ -1,0 +1,61 @@
+﻿round,check,move,candidate_objective,previous_objective,accepted,reason,elapsed
+0,1,"{12: 11, 41: 15}",196732.79571029765,208858.33046249894,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,1.8788890838623047
+0,2,"{3: 15, 12: 23}",196875.14408550342,208858.33046249894,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,1.894279956817627
+0,3,"{2: 15, 12: 9}",198918.97617527904,208858.33046249894,False,Allocation polishing stage allocated_area was not optimal: Infeasible,2.1020050048828125
+0,4,"{11: 5, 42: 38}",199368.04927309253,208858.33046249894,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,2.117877721786499
+0,5,"{3: 13, 13: 23}",199940.3331114367,208858.33046249894,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,2.1752169132232666
+0,6,{12: 8},199998.80626940925,208858.33046249894,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,2.19032883644104
+0,7,{11: 3},200122.3804139714,208858.33046249894,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,2.2058019638061523
+0,8,{6: 3},200481.89648302572,208858.33046249894,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,2.220961809158325
+0,9,{12: 20},200636.34103670577,208858.33046249894,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,2.2342820167541504
+0,10,"{12: 20, 24: 15}",200636.34103670577,208858.33046249894,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,2.249547004699707
+0,11,"{12: 9, 55: 15}",200650.952266627,208858.33046249894,True,,2.957566022872925
+1,12,"{11: 5, 42: 38}",191341.09029552946,200650.952266627,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,4.845639944076538
+1,13,"{3: 13, 13: 23}",191732.95491556474,200650.952266627,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,4.912360906600952
+1,14,{11: 3},192036.40007646274,200650.952266627,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,4.927388906478882
+1,15,"{6: 3, 8: 26}",192266.8557459976,200650.952266627,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,4.940370082855225
+1,16,{6: 3},192274.51828715377,200650.952266627,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,4.955361843109131
+1,17,"{13: 11, 41: 13}",192965.43674380798,200650.952266627,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,4.9707629680633545
+1,18,{11: 8},193073.82946134856,200650.952266627,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,4.985821008682251
+1,19,{13: 8},193389.04656524814,200650.952266627,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,5.009845733642578
+1,20,"{2: 13, 13: 9}",193583.64067487107,200650.952266627,True,,5.455918788909912
+2,21,"{6: 3, 8: 26}",185078.4634142417,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.325204133987427
+2,22,"{11: 5, 42: 38}",185199.92596695572,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.341346979141235
+2,23,{6: 3},185207.20669539785,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.35705304145813
+2,24,{11: 3},186349.75459181357,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.372642993927002
+2,25,{11: 15},186756.7503626936,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.385851860046387
+2,26,"{11: 15, 55: 38}",186756.7503626936,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.409203052520752
+2,27,"{11: 63, 37: 38}",187009.11855508044,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.425075054168701
+2,28,"{11: 32, 31: 38}",187069.55526369676,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.439997911453247
+2,29,"{11: 56, 39: 38}",187184.17313413817,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.452924013137817
+2,30,{11: 27},187896.9705103866,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.469022989273071
+2,31,{10: 27},187994.5363199782,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.484631776809692
+2,32,{11: 2},188060.87932976987,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.533326864242554
+2,33,{11: 8},188126.06109260782,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.549031972885132
+2,34,{11: 14},188129.9251028085,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.564219951629639
+2,35,{50: 81},188265.96618189334,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.577079772949219
+2,36,{11: 61},188267.88495222133,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.591420888900757
+2,37,"{8: 38, 11: 3}",188367.57674144165,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.6133599281311035
+2,38,"{11: 31, 18: 38}",188503.6150656793,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.628726959228516
+2,39,"{10: 77, 22: 72}",188540.29679836583,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.643553733825684
+2,40,{11: 60},188542.0643485823,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.6590118408203125
+2,41,"{10: 32, 31: 72}",188696.02477066862,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.673663139343262
+2,42,{38: 3},188701.698611365,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.689121961593628
+2,43,{50: 75},188725.52426278146,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.702538967132568
+2,44,"{50: 75, 54: 65}",188725.52426278146,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.716361999511719
+2,45,"{12: 11, 41: 9}",188875.27595289,193583.64067487107,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,7.729314804077148
+2,46,"{11: 17, 36: 38}",188936.023969933,193583.64067487107,True,,8.298283815383911
+3,47,"{6: 3, 8: 26}",180430.84670930365,188936.023969933,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,10.157727003097534
+3,48,{6: 3},180559.5899904598,188936.023969933,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,10.172953844070435
+3,49,{10: 27},183344.2026768228,188936.023969933,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,10.188952922821045
+3,50,{50: 81},183618.34947695528,188936.023969933,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,10.201891899108887
+3,51,{38: 3},183846.368503257,188936.023969933,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,10.217132806777954
+3,52,"{10: 77, 22: 72}",183897.3635153051,188936.023969933,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,10.231417894363403
+3,53,"{12: 11, 41: 9}",184037.73612795194,188936.023969933,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,10.24410605430603
+3,54,"{10: 32, 31: 72}",184045.69112751327,188936.023969933,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,10.257885932922363
+3,55,{50: 75},184077.90755784343,188936.023969933,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,10.270500898361206
+3,56,"{50: 75, 54: 65}",184077.90755784343,188936.023969933,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,10.283641815185547
+3,57,"{38: 5, 42: 70}",184175.0892743449,188936.023969933,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,10.2969069480896
+3,58,"{3: 18, 15: 23}",184539.3456778937,188936.023969933,True,,10.78320598602295
+4,59,"{6: 3, 8: 26}",176034.16841726433,184539.3456778937,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,12.653493881225586
+4,60,{6: 3},176162.91169842047,184539.3456778937,False,Allocation polishing stage occupied_locations was not optimal: Infeasible,12.66919994354248

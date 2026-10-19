@@ -1,0 +1,7 @@
+﻿setting,rule,diagnostic,count
+capacity_70,distance,planned_path_individual_capacity_infeasible,640
+capacity_70,linear,planned_path_individual_capacity_infeasible,640
+combined,distance,planned_path_individual_capacity_infeasible,924
+combined,distance,queue_or_service_delayed_past_horizon,5444
+combined,linear,planned_path_individual_capacity_infeasible,924
+combined,linear,queue_or_service_delayed_past_horizon,5453

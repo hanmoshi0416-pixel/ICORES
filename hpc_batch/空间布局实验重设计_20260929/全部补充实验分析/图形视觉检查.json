@@ -1,0 +1,23 @@
+{
+  "png_groups_reviewed": [
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12"
+  ],
+  "pdf_native_render_sample": [
+    "F08",
+    "F11"
+  ],
+  "all_six_pdf_svg_technical_checks": "passed",
+  "font": "Microsoft YaHei",
+  "fixes": [
+    "F11 shared y scale across routing panels",
+    "F11 added pointwise bootstrap intervals",
+    "F11 expanded common y range to retain full confidence intervals"
+  ],
+  "note": "All six PNG figures visually reviewed; two PDF renders sampled, all six PDFs checked for fonts/raster. Prior twelve groups retain earlier QA evidence.",
+  "final_F11_pdf_rechecked": true
+}

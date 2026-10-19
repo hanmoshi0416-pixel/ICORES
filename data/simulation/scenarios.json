@@ -1,0 +1,61 @@
+{
+  "scenarios": [
+    {
+      "id": "baseline",
+      "name": "典型工作日",
+      "description": "门诊、急诊、住院转运、员工、清洁物流和污物流共同运行的 24 小时基线场景。",
+      "multipliers": {}
+    },
+    {
+      "id": "outpatient_peak",
+      "name": "门诊高峰日",
+      "description": "门诊患者、访客及检查转运显著增加，用于评估公共走廊和公共电梯压力。",
+      "multipliers": {
+        "outpatient": 1.8,
+        "visitor": 1.5,
+        "inpatient_transfer": 1.15,
+        "staff": 1.1
+      }
+    },
+    {
+      "id": "emergency_surge",
+      "name": "急诊突发事件",
+      "description": "急诊到达量和血液、药品、设备需求上升，检验、影像、手术和 ICU 联动。",
+      "multipliers": {
+        "emergency_patient": 3.0,
+        "blood_product": 2.5,
+        "medicine": 1.8,
+        "equipment": 1.7,
+        "staff": 1.25
+      }
+    },
+    {
+      "id": "logistics_stress",
+      "name": "后勤集中配送",
+      "description": "补货、药品、餐饮、被服和废物收运集中，检验清洁与污物流冲突。",
+      "multipliers": {
+        "clean_supply": 2.2,
+        "medicine": 1.8,
+        "meal": 1.8,
+        "clean_linen": 2.0,
+        "dirty_linen": 2.0,
+        "infectious_waste": 2.2,
+        "general_waste": 2.0,
+        "equipment": 1.5
+      }
+    },
+    {
+      "id": "infection_control",
+      "name": "感染防控压力",
+      "description": "感染性废物、污染被服和临床转运增加，重点观察洁污交叉与污物电梯负载。",
+      "multipliers": {
+        "emergency_patient": 1.5,
+        "inpatient_transfer": 1.4,
+        "clean_supply": 1.4,
+        "clean_linen": 1.6,
+        "dirty_linen": 2.5,
+        "infectious_waste": 3.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "version": "layout_selection_v1",
+  "spatial_parent_job": 63076345,
+  "candidates": [
+    {
+      "id": "M0",
+      "source": "common_starts/start0.json",
+      "solution_sha256": "086d97867f1a08ee32efca3eef8f1ca91bbbb357f6482068d6da656391580098",
+      "objective": 13670,
+      "changed_centers": 0,
+      "allocation_sha256": "5978c7e5b0c82e3cb0f8ba39754fd15ef40aa89a3507f42940d1bbc777c4cc51"
+    },
+    {
+      "id": "L2",
+      "source": "common_starts/previous_L2.json",
+      "solution_sha256": "5d045c333bc972d761ec4376742bae27da0f163d743919dc3836ae48de16ecd8",
+      "objective": 13107,
+      "changed_centers": 16,
+      "allocation_sha256": "5fed7f93859c8d00c6d56ccb78e7fdf70481748a9285e9bd399591ae4532289d"
+    },
+    {
+      "id": "B1_start0",
+      "source": "results/formal_v2/B1_start0_s203_t600/solution.json",
+      "solution_sha256": "b10229f0ea20e14ad42f5da45b44ef7e3a0d9a58344cc40a7859d3450e1de6d4",
+      "objective": 12552,
+      "changed_centers": 36,
+      "allocation_sha256": "430c58bac458c5bbbceaa4acf5b7a72e53b19efe0f23fc99dbf0721fbc94e34d"
+    },
+    {
+      "id": "B1_other",
+      "source": "results/formal_v2/B1_start2_s202_t600/solution.json",
+      "solution_sha256": "0148068d318ea328ac451999db525c8fa09f42ef2ca0a80a4ec5eb4cf6ce9a56",
+      "objective": 12343,
+      "changed_centers": 35,
+      "allocation_sha256": "85ced5526af23dfffeb67b259ec47ee3810054f85f1abd657f4aeb693d72047f"
+    },
+    {
+      "id": "B2_start0",
+      "source": "results/formal_v2/B2_start0_s202_t600/solution.json",
+      "solution_sha256": "6b300afd888864d7a8530cf6619cf8f0310ee5d7acba15558ccfe39e1f398de7",
+      "objective": 13426,
+      "changed_centers": 16,
+      "allocation_sha256": "ecae03de87f1b57298a4db3a5edafc5588c4038eaacec4b7370265dd9b78a25b"
+    },
+    {
+      "id": "B2_other",
+      "source": "results/formal_v2/B2_start1_s202_t600/solution.json",
+      "solution_sha256": "7d6d565191041939cbd2ab906e39620f747236736a2de9c7f54cee7579769ce8",
+      "objective": 13496,
+      "changed_centers": 15,
+      "allocation_sha256": "ddbc8657bd9d40190451951a0d34b09fcda37e02d06ab07f6f5856e31d20d711"
+    },
+    {
+      "id": "B3_start0",
+      "source": "results/formal_v2/B3_start0_s201_t600/solution.json",
+      "solution_sha256": "345caab93ee22b9fb6850722c0a17128b73aeb7f56b8ff7f0a2b811ca6c18263",
+      "objective": 12587,
+      "changed_centers": 20,
+      "allocation_sha256": "07fbbad1d0e0d50cfbd2f29616700e4dbac88c90382194685e068596b9da85d7"
+    },
+    {
+      "id": "B3_other",
+      "source": "results/formal_v2/B3_start1_s203_t600/solution.json",
+      "solution_sha256": "80195ead4caac5695b1368ed7657490445b509ad54442241067f29f2a1c8da35",
+      "objective": 12507,
+      "changed_centers": 28,
+      "allocation_sha256": "ec261e2c27960e3bbf9f9c2865dff27254a47b2a7bc23e7a0de951d400f6827f"
+    },
+    {
+      "id": "P1_start0",
+      "source": "results/formal_v2/P1_start0_s202_t600/solution.json",
+      "solution_sha256": "e4f8e59fa70142f15cfe126dd625f3e59efa35933d64e534367a153da65c03f4",
+      "objective": 13482,
+      "changed_centers": 5,
+      "allocation_sha256": "a3a04b705a6b472f02fc9a82b375142484514a88291daf5d2d695f052fcdc3de"
+    },
+    {
+      "id": "P1_other",
+      "source": "results/formal_v2/P1_start3_s201_t600/solution.json",
+      "solution_sha256": "95095b068f04ddf2196ca857f0aef4c2a30047ee2017d192cdcb8be0f958ad20",
+      "objective": 13751,
+      "changed_centers": 15,
+      "allocation_sha256": "2654a222deac409a788eeba303ff4663984bf41fabc10a57295a5b19b447085f"
+    }
+  ],
+  "aliases": [],
+  "training_seeds": [
+    70001,
+    70002,
+    70003,
+    70004,
+    70005
+  ],
+  "validation_seeds": [
+    71001,
+    71002,
+    71003,
+    71004,
+    71005,
+    71006,
+    71007,
+    71008,
+    71009,
+    71010
+  ],
+  "test_seeds": [
+    72001,
+    72002,
+    72003,
+    72004,
+    72005,
+    72006,
+    72007,
+    72008,
+    72009,
+    72010,
+    72011,
+    72012,
+    72013,
+    72014,
+    72015,
+    72016,
+    72017,
+    72018,
+    72019,
+    72020
+  ],
+  "scenarios": [
+    "baseline",
+    "outpatient_peak",
+    "emergency_surge",
+    "logistics_stress",
+    "infection_control"
+  ],
+  "rules": [
+    "distance",
+    "linear"
+  ],
+  "dt": 0.25,
+  "alpha": 1,
+  "scenario_weights": "equal, fixed before validation",
+  "prior": "Per-layout distance routes; 25 training runs; sum(slot occupancy * .25)/(1440 * concurrent capacity), averaged across runs",
+  "selection_rule": "Select with linear validation only; S1 spatial minimum; S2 mean wait minimum among all-complete permission-valid layouts; S3 same plus mean emergency time <= M0 and mean all-generated delivery on-time >= M0. Minimize wait then moved centers then ID. M0 remains eligible. Point-estimate rule, not noninferiority proof.",
+  "test": "Freeze union of S1/S2/S3 and M0/L2, deduplicated. Evaluate both routing rules on 20 untouched seeds per scenario; do not reselect on test.",
+  "endpoints": [
+    "average_wait_min",
+    "emergency_average_total_min",
+    "delivery_on_time_all_generated_pct",
+    "average_travel_time_min"
+  ],
+  "statistics": "Paired seed blocks across five scenarios; 95% pointwise bootstrap 10000 draws; two-sided sign-flip 19999 draws; Holm correction across tested layout/rule/endpoint contrasts. Single synthetic hospital, not clinical population inference.",
+  "dependencies": {
+    "operations/run.py": "7cc92946a14d4aa6e400bec5772054fc95621841ac19880c2f87a37948610c08",
+    "operations/engine.py": "a1e5b723a248196f836e94f0831df488209418d576fc62d3c26982f4b99181d2",
+    "vendor/src/mf_hflp/sim/scenarios.py": "c0a54aeb9f7687286b8f81c828e6e527c77350f865105cd3aa06a495f05425dc",
+    "vendor/src/mf_hflp/sim/models.py": "67f01456b1c0ed0f988e6b614d1ed763c31d6ce315858ef48c8397a17da71220",
+    "vendor/src/mf_hflp/sim/simulation.py": "7ac2ad0b7faf86508212d8d0529c9f1c3e064db32074b18426306c8fa5f6c233",
+    "vendor/src/mf_hflp/sim/event_simulation.py": "58da77240e5f249de9b9bb9476448c94e7cd6ef7f4494176045cebdf3a8a66da",
+    "vendor/src/mf_hflp/sim/network.py": "6e7f53777c4452e7e39921d7d2eea287a242944f43f773b32552232083e48638",
+    "vendor/src/mf_hflp/sim/__init__.py": "be4ccdd4da4c6e92557facebba12afebcf571cd869e30ba09b68f12d9eefaaec",
+    "vendor/data/simulation/._scenarios.json": "e4b38a3b82d8da36b4d69e830957ff3cb86e809c28ccefa9fa5870ded3b35da7",
+    "vendor/data/simulation/alloc_2.json": "da76d920973821a653a8a5e9ae8640e6027e9d81814bb51bcdcfa0f4b4500a3e",
+    "vendor/data/simulation/layout.json": "322e5db7feaf7baf562692384046f9e50cc877d05f59b478fba39f248543231a",
+    "vendor/data/simulation/scenarios.json": "aa9cd7e22fe8b68ebb4dfd9dda1ae2b4d6b1b965281b168cf51844af55abcef6",
+    "vendor/data/simulation/._dataset_info.json": "e4b38a3b82d8da36b4d69e830957ff3cb86e809c28ccefa9fa5870ded3b35da7",
+    "vendor/data/simulation/._alloc_1.json": "e4b38a3b82d8da36b4d69e830957ff3cb86e809c28ccefa9fa5870ded3b35da7",
+    "vendor/data/simulation/dataset_info.json": "70e022ebdc0e990de9fe4cf5ab0d38c63d9dc53505ce0beaf31ca929d7ba80be",
+    "vendor/data/simulation/alloc_1.json": "2dac8d10cf96fb5486cf2ead370e04c1dbcd7067c6f8f09c14095fadaf2a575b",
+    "vendor/data/simulation/._distance.json": "e4b38a3b82d8da36b4d69e830957ff3cb86e809c28ccefa9fa5870ded3b35da7",
+    "vendor/data/simulation/._alloc_2.json": "e4b38a3b82d8da36b4d69e830957ff3cb86e809c28ccefa9fa5870ded3b35da7",
+    "vendor/data/simulation/distance.json": "455253860de042a2a131fdaa4def931a1731dec85b846330800c56b1755b7fc2",
+    "vendor/data/simulation/._layout.json": "e4b38a3b82d8da36b4d69e830957ff3cb86e809c28ccefa9fa5870ded3b35da7",
+    "vendor/src/mf_hflp/io.py": "2c955fdf5e4f7039f8804dfa47daedc2dbbf6af2ad03685f6c6d9dd3e4022f6c",
+    "vendor/src/mf_hflp/types.py": "31d011406ebde5fca562ae9efdb9a3cf5717c772bbb2611552d81960047b3e23",
+    "vendor/src/mf_hflp/paths.py": "1aa1df9de3e3ef209b9dd084feff9b87b6eecf1c376ac19d7b14bd3c12254a41"
+  }
+}

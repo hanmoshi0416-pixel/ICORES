@@ -1,0 +1,11 @@
+﻿name,before,after,center_changes,valid
+M0_historical_warm_start,119,119,0,True
+M2_historical_reference,118,118,0,True
+full_D,119,119,0,True
+full_C,119,119,0,True
+full_B,119,119,0,True
+full_A,119,119,0,True
+local_A,121,121,0,True
+local_D,119,119,0,True
+local_C,121,121,0,True
+local_B,119,119,0,True

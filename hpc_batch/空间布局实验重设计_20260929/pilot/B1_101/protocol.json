@@ -1,0 +1,19 @@
+{
+  "method": "B1",
+  "seed": 101,
+  "budget_s": 180.0,
+  "threads": 2,
+  "group_size": 6,
+  "start": "/Users/dylan/Downloads/未来医院汇报/论文可复现实验/data/imported/M0_historical_warm_start.json",
+  "start_sha256": "086d97867f1a08ee32efca3eef8f1ca91bbbb357f6482068d6da656391580098",
+  "code_sha256": "47020b8afe03669853d3edae2ea3bcd66e3398d43d3b46482afcc8a453cef02b",
+  "solver": "1.15.1",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "hostname": "dylandeMac-mini.local",
+  "purpose": "development_parallel_local",
+  "area_increase_pct": 8,
+  "timing": "after common input load and initial audit; includes per-method model build, solve and candidate audit",
+  "fixed_floor_assignment": true,
+  "subproblem_gap_is_not_global": true
+}

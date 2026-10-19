@@ -1,0 +1,1 @@
+{"rules": {"S1_spatial": "B1_other", "S2_wait": "B2_start0", "S3_service": "B1_other"}, "test_layouts": ["B1_other", "B2_start0", "L2", "M0"], "service_eligible": ["M0", "B1_other", "P1_other"]}

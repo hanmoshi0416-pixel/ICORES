@@ -1,0 +1,11 @@
+{
+  "failed_tasks": 14025,
+  "counts": {
+    "queue_or_service_delayed_past_horizon": 10897,
+    "planned_path_individual_capacity_infeasible": 3128
+  },
+  "all_failure_files_count_matched": true,
+  "task_generation_hashes_matched": true,
+  "note": "Reconstructs fixed planned routes without event replay. Oversized-edge flag proves planned path cannot carry that task, not the exact chronological edge of failure. No claim that all policy-permitted alternate paths are infeasible.",
+  "source_sha256": "9c7be3c0aabd8f02e37a0c37b8c26ab6967e13a50a420bc8363210401f145446"
+}

@@ -1,0 +1,9 @@
+﻿rule,metric,candidates,spearman_descriptive
+distance,average_wait_min,10,0.19999999999999998
+distance,emergency_average_total_min,10,-0.22424242424242422
+distance,delivery_on_time_all_generated_pct,10,-0.1515151515151515
+distance,average_travel_time_min,10,0.04242424242424241
+linear,average_wait_min,10,0.6606060606060605
+linear,emergency_average_total_min,10,-0.17575757575757575
+linear,delivery_on_time_all_generated_pct,10,-0.309090909090909
+linear,average_travel_time_min,10,0.04242424242424241

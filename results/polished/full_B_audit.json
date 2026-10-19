@@ -1,0 +1,26 @@
+{
+  "valid": true,
+  "violation_count": 0,
+  "violations": [],
+  "occupied_location_count": 119,
+  "shared_location_count": 33,
+  "maximum_location_fraction": 1.0000000000000004,
+  "lock_audit": {
+    "model_name": "full_B",
+    "status": "Time limit reached",
+    "assigned_functions": 57,
+    "critical_centers": {
+      "D1": 8,
+      "D2": 9,
+      "D16": 25
+    },
+    "critical_floors": {
+      "D1": 1,
+      "D2": 1,
+      "D16": 1
+    },
+    "lock_violation_count": 0,
+    "violations": [],
+    "valid": true
+  }
+}

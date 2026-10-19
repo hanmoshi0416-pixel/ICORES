@@ -1,0 +1,5802 @@
+[
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04249899998831097,
+    "accepted": false,
+    "objective_before": 13670,
+    "status": "Optimal",
+    "solve_s": 0.020243666003807448,
+    "bound": 13670.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13670
+    },
+    "incumbent_valid": true,
+    "objective_after": 13670,
+    "iteration": 0,
+    "elapsed_s": 0.10499187499226537,
+    "incumbent": 13670
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01801154100394342,
+    "accepted": true,
+    "objective_before": 13670,
+    "status": "Optimal",
+    "solve_s": 0.013352790992939845,
+    "bound": 13618.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13618
+    },
+    "incumbent_valid": true,
+    "objective_after": 13618,
+    "iteration": 1,
+    "elapsed_s": 0.1552148750051856,
+    "incumbent": 13618
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01834433400654234,
+    "accepted": false,
+    "objective_before": 13618,
+    "status": "Optimal",
+    "solve_s": 0.01311724999686703,
+    "bound": 13618.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13618
+    },
+    "incumbent_valid": true,
+    "objective_after": 13618,
+    "iteration": 2,
+    "elapsed_s": 0.20591395799419843,
+    "incumbent": 13618
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018154666991904378,
+    "accepted": false,
+    "objective_before": 13618,
+    "status": "Optimal",
+    "solve_s": 0.012505624996265396,
+    "bound": 13618.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13618
+    },
+    "incumbent_valid": true,
+    "objective_after": 13618,
+    "iteration": 3,
+    "elapsed_s": 0.25472891599929426,
+    "incumbent": 13618
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      31,
+      32
+    ],
+    "variables": 8782,
+    "constraints": 1590,
+    "build_s": 0.048058166008559056,
+    "accepted": false,
+    "objective_before": 13618,
+    "status": "Optimal",
+    "solve_s": 0.04967775000841357,
+    "bound": 13618.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13618
+    },
+    "incumbent_valid": true,
+    "objective_after": 13618,
+    "iteration": 4,
+    "elapsed_s": 0.39161249999597203,
+    "incumbent": 13618
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      53,
+      54
+    ],
+    "variables": 2450,
+    "constraints": 880,
+    "build_s": 0.015216874991892837,
+    "accepted": false,
+    "objective_before": 13618,
+    "status": "Optimal",
+    "solve_s": 0.010371209005825222,
+    "bound": 13618.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13618
+    },
+    "incumbent_valid": true,
+    "objective_after": 13618,
+    "iteration": 5,
+    "elapsed_s": 0.43393037500209175,
+    "incumbent": 13618
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.052425542002310976,
+    "accepted": true,
+    "objective_before": 13618,
+    "status": "Optimal",
+    "solve_s": 0.6363366669975221,
+    "bound": 13479.903422240899,
+    "subproblem_gap": 0.0032251207555129666,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 6,
+    "elapsed_s": 1.1668291660025716,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.017941792000783607,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.013116292000631802,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 7,
+    "elapsed_s": 1.2175150830007624,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      38,
+      42,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.022739209001883864,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.018248708001920022,
+    "bound": 13478.124999789437,
+    "subproblem_gap": 0.004811574753852645,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 8,
+    "elapsed_s": 1.2808753749995958,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.023199292001663707,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01655233399651479,
+    "bound": 13482.0,
+    "subproblem_gap": 0.0036813042334998686,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 9,
+    "elapsed_s": 1.3435218749946216,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      38,
+      42,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.022827250009868294,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.017890540999360383,
+    "bound": 13478.124999789437,
+    "subproblem_gap": 0.004811574753852645,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 10,
+    "elapsed_s": 1.4074147079954855,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.044878332992084324,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01972583300084807,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 11,
+    "elapsed_s": 1.5081066659913631,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      31,
+      32
+    ],
+    "variables": 8782,
+    "constraints": 1590,
+    "build_s": 0.045823958003893495,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.04046154100797139,
+    "bound": 13454.080823928452,
+    "subproblem_gap": 0.008201756226090129,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 12,
+    "elapsed_s": 1.6361761250009295,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018410249991575256,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01292512500367593,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 13,
+    "elapsed_s": 1.6863387499906821,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.022945791992242448,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.016454833006719127,
+    "bound": 13482.0,
+    "subproblem_gap": 0.0036813042334998686,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 14,
+    "elapsed_s": 1.7489310829987517,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04208225000184029,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019422750003286637,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 15,
+    "elapsed_s": 1.8472698330006097,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.022704417002387345,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01656758299213834,
+    "bound": 13482.0,
+    "subproblem_gap": 0.0036813042334998686,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 16,
+    "elapsed_s": 1.9096395410015248,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04164370799844619,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01952637500653509,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 17,
+    "elapsed_s": 2.0073517080018064,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11
+    ],
+    "variables": 7662,
+    "constraints": 1500,
+    "build_s": 0.04348487500101328,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.023140209013945423,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 18,
+    "elapsed_s": 2.1103854999964824,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11
+    ],
+    "variables": 7662,
+    "constraints": 1500,
+    "build_s": 0.040653541989740916,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.02292087500973139,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 19,
+    "elapsed_s": 2.2108493330015335,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04165604199806694,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01984674998675473,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 20,
+    "elapsed_s": 2.3095322500012117,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04173233300389256,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019390625006053597,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 21,
+    "elapsed_s": 2.407415374997072,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      32,
+      41
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.049496166000608355,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.037029333994723856,
+    "bound": 13462.263887036654,
+    "subproblem_gap": 0.0058105602761533565,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 22,
+    "elapsed_s": 2.536346915992908,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.02595491700049024,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01705320800829213,
+    "bound": 13482.0,
+    "subproblem_gap": 0.0036813042334998686,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 23,
+    "elapsed_s": 2.6038075830001617,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018251208995934576,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01255858399963472,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 24,
+    "elapsed_s": 2.6540636659919983,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      38,
+      42,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.022950166996452026,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.017728334001731128,
+    "bound": 13478.124999789437,
+    "subproblem_gap": 0.004811574753852645,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 25,
+    "elapsed_s": 2.7179736660036724,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04223374999128282,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019721249991562217,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 26,
+    "elapsed_s": 2.816432374995202,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05193904199404642,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07533324998803437,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 27,
+    "elapsed_s": 2.9875867079972522,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      32,
+      41
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.048913167003775015,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03556912500062026,
+    "bound": 13462.263887036654,
+    "subproblem_gap": 0.0058105602761533565,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 28,
+    "elapsed_s": 3.1138861249928595,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.02066449999983888,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012353416997939348,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 29,
+    "elapsed_s": 3.1656958329986082,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018328165999264456,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01249170899973251,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 30,
+    "elapsed_s": 3.215077790999203,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04101566699682735,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019185541998012923,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 31,
+    "elapsed_s": 3.311393208001391,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05083612499583978,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07444841699907556,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 32,
+    "elapsed_s": 3.480149540991988,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04074337499332614,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019252666999818757,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 33,
+    "elapsed_s": 3.5763835410034517,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04093516699504107,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019012832999578677,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 34,
+    "elapsed_s": 3.6748346249951283,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      38,
+      42,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.0223872499918798,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.017528832991956733,
+    "bound": 13478.124999789437,
+    "subproblem_gap": 0.004811574753852645,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 35,
+    "elapsed_s": 3.7374337910005124,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      18,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "variables": 9825,
+    "constraints": 1593,
+    "build_s": 0.04949870800192002,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.08943933398404624,
+    "bound": 13466.122813618857,
+    "subproblem_gap": 0.008988323219357105,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 36,
+    "elapsed_s": 3.918831582996063,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.041011832989170216,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019118875003186986,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 37,
+    "elapsed_s": 4.0146631249954225,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01820229100121651,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012365000002318993,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 38,
+    "elapsed_s": 4.063874999992549,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.022716457999194972,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01618270800099708,
+    "bound": 13482.0,
+    "subproblem_gap": 0.0036813042334998686,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 39,
+    "elapsed_s": 4.125469915990834,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05084125000576023,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07556845800718293,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 40,
+    "elapsed_s": 4.299038875004044,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05093654200027231,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.074618124999688,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 41,
+    "elapsed_s": 4.46848808300274,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      25,
+      32
+    ],
+    "variables": 8157,
+    "constraints": 1540,
+    "build_s": 0.041380875001777895,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03710849999333732,
+    "bound": 13473.174057770426,
+    "subproblem_gap": 0.004837029504041795,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 42,
+    "elapsed_s": 4.583627375002834,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      31,
+      32
+    ],
+    "variables": 8782,
+    "constraints": 1590,
+    "build_s": 0.04449037500307895,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.038878166989888996,
+    "bound": 13454.080823928452,
+    "subproblem_gap": 0.008201756226090129,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 43,
+    "elapsed_s": 4.706161333000637,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018058083005598746,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012362499997834675,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 44,
+    "elapsed_s": 4.755405541000073,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.041046083002584055,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019149457992170937,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 45,
+    "elapsed_s": 4.854141125004389,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.050158416997874156,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07455354099511169,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 46,
+    "elapsed_s": 5.022886165999807,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      25,
+      32
+    ],
+    "variables": 8157,
+    "constraints": 1540,
+    "build_s": 0.042162333003943786,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03676237499166746,
+    "bound": 13473.174057770426,
+    "subproblem_gap": 0.004837029504041795,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 47,
+    "elapsed_s": 5.138725875003729,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04118579199712258,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01903945799858775,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 48,
+    "elapsed_s": 5.234787124994909,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      53,
+      54
+    ],
+    "variables": 2450,
+    "constraints": 880,
+    "build_s": 0.015140083007281646,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.010079250001581386,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 49,
+    "elapsed_s": 5.2768279159936355,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.0406913749902742,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019164583005476743,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 50,
+    "elapsed_s": 5.3723890830005985,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.0434201669995673,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01899216600577347,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 51,
+    "elapsed_s": 5.47060808299284,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      32
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.04865141600021161,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.034682041994528845,
+    "bound": 13482.427524084218,
+    "subproblem_gap": 0.002797295118668811,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 52,
+    "elapsed_s": 5.596317207993707,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      32
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.04892479200498201,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03488787500828039,
+    "bound": 13482.427524084218,
+    "subproblem_gap": 0.002797295118668811,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 53,
+    "elapsed_s": 5.722072541000671,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.017748500002198853,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012312167003983632,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 54,
+    "elapsed_s": 5.771336833000532,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      25,
+      32
+    ],
+    "variables": 8157,
+    "constraints": 1540,
+    "build_s": 0.042145500003243797,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.036664166997070424,
+    "bound": 13473.174057770426,
+    "subproblem_gap": 0.004837029504041795,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 55,
+    "elapsed_s": 5.8875287080009,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      18,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "variables": 9825,
+    "constraints": 1593,
+    "build_s": 0.05203558401262853,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.08794583300186787,
+    "bound": 13466.122813618857,
+    "subproblem_gap": 0.008988323219357105,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 56,
+    "elapsed_s": 6.070272290991852,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04126675000588875,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019071291011641733,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 57,
+    "elapsed_s": 6.166189915995346,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      32,
+      41
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.048174249997828156,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03544479199626949,
+    "bound": 13462.263887036654,
+    "subproblem_gap": 0.0058105602761533565,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 58,
+    "elapsed_s": 6.292213708002237,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.041226082990760915,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01925441701314412,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 59,
+    "elapsed_s": 6.388744415991823,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      53,
+      54
+    ],
+    "variables": 2450,
+    "constraints": 880,
+    "build_s": 0.014775208997889422,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01019924999854993,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 60,
+    "elapsed_s": 6.430494000000181,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018015375011600554,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012292833998799324,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 61,
+    "elapsed_s": 6.47973949999141,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      31,
+      32
+    ],
+    "variables": 8782,
+    "constraints": 1590,
+    "build_s": 0.04803991600056179,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.039190750001580454,
+    "bound": 13454.080823928452,
+    "subproblem_gap": 0.008201756226090129,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 62,
+    "elapsed_s": 6.606448165999609,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04139004199532792,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019107500003883615,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 63,
+    "elapsed_s": 6.703230500002974,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.040968291999888606,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.018933667000965215,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 64,
+    "elapsed_s": 6.799614125004155,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04101375000027474,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019132999994326383,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 65,
+    "elapsed_s": 6.896622915999615,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.044361290987581015,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01906858300208114,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 66,
+    "elapsed_s": 6.996629790999577,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018330708000576124,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012501249992055818,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 67,
+    "elapsed_s": 7.046566040997277,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.050355291008600034,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07510862499475479,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 68,
+    "elapsed_s": 7.216085874999408,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018446208006935194,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01246849999006372,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 69,
+    "elapsed_s": 7.266165249995538,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      38,
+      42,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.022126041003502905,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.017447999998694286,
+    "bound": 13478.124999789437,
+    "subproblem_gap": 0.004811574753852645,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 70,
+    "elapsed_s": 7.32911087499815,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01826183299999684,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012392083008307964,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 71,
+    "elapsed_s": 7.379060291001224,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01814274999196641,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012186584004666656,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 72,
+    "elapsed_s": 7.428462625000975,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      32,
+      41
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.0485565839917399,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.035549709005863406,
+    "bound": 13462.263887036654,
+    "subproblem_gap": 0.0058105602761533565,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 73,
+    "elapsed_s": 7.555514833002235,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04378829199413303,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.018890749997808598,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 74,
+    "elapsed_s": 7.6540263749921,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01803029100119602,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012420665996614844,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 75,
+    "elapsed_s": 7.703917915991042,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04107045799901243,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019185708995792083,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 76,
+    "elapsed_s": 7.800730000002659,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018011666994425468,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01252175000263378,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 77,
+    "elapsed_s": 7.8503548330045305,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05165954100084491,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07543162500951439,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 78,
+    "elapsed_s": 8.021673291004845,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11
+    ],
+    "variables": 7662,
+    "constraints": 1500,
+    "build_s": 0.03953570799785666,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.02252533299906645,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 79,
+    "elapsed_s": 8.119924083002843,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.025078249993384816,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01646570800221525,
+    "bound": 13482.0,
+    "subproblem_gap": 0.0036813042334998686,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 80,
+    "elapsed_s": 8.185063041004469,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      32,
+      41
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.04878637500223704,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03572362499835435,
+    "bound": 13462.263887036654,
+    "subproblem_gap": 0.0058105602761533565,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 81,
+    "elapsed_s": 8.312920875003329,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04125554198981263,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019079125006101094,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 82,
+    "elapsed_s": 8.41023908299394,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      32
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.04870095899968874,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03518154199991841,
+    "bound": 13482.427524084218,
+    "subproblem_gap": 0.002797295118668811,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 83,
+    "elapsed_s": 8.536944666004274,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      53,
+      54
+    ],
+    "variables": 2450,
+    "constraints": 880,
+    "build_s": 0.01499116700142622,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.010214417008683085,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 84,
+    "elapsed_s": 8.579486540998914,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01789049999206327,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012277791000087745,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 85,
+    "elapsed_s": 8.629191832995275,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      5,
+      18,
+      28,
+      29,
+      31,
+      32
+    ],
+    "variables": 9825,
+    "constraints": 1593,
+    "build_s": 0.05331270900205709,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 1.9064104999997653,
+    "bound": 13495.999999393363,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 86,
+    "elapsed_s": 10.632644625002285,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      25,
+      32
+    ],
+    "variables": 8157,
+    "constraints": 1540,
+    "build_s": 0.04180979199009016,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03702687499753665,
+    "bound": 13473.174057770426,
+    "subproblem_gap": 0.004837029504041795,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 87,
+    "elapsed_s": 10.749412374992971,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      25,
+      32
+    ],
+    "variables": 8157,
+    "constraints": 1540,
+    "build_s": 0.04146245899028145,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.038915249999263324,
+    "bound": 13473.174057770426,
+    "subproblem_gap": 0.004837029504041795,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 88,
+    "elapsed_s": 10.867726915996172,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.022915499997907318,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.016389709009672515,
+    "bound": 13482.0,
+    "subproblem_gap": 0.0036813042334998686,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 89,
+    "elapsed_s": 10.93046766599582,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.040405833002296276,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01895962499838788,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 90,
+    "elapsed_s": 11.026071790998685,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.053833875004784204,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07487783300166484,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 91,
+    "elapsed_s": 11.19933345800382,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      25,
+      32
+    ],
+    "variables": 8157,
+    "constraints": 1540,
+    "build_s": 0.042592124998918734,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03675845800898969,
+    "bound": 13473.174057770426,
+    "subproblem_gap": 0.004837029504041795,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 92,
+    "elapsed_s": 11.316648374995566,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.022366082994267344,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.016300834002322517,
+    "bound": 13482.0,
+    "subproblem_gap": 0.0036813042334998686,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 93,
+    "elapsed_s": 11.378862707992084,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      32
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.048399291990790516,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03475304199673701,
+    "bound": 13482.427524084218,
+    "subproblem_gap": 0.002797295118668811,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 94,
+    "elapsed_s": 11.504944957996486,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.0518282089906279,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07534712499182206,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 95,
+    "elapsed_s": 11.676813999991282,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018029958999250084,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012227083003381267,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 96,
+    "elapsed_s": 11.726429832997383,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11
+    ],
+    "variables": 7662,
+    "constraints": 1500,
+    "build_s": 0.04210958399926312,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.02221412499784492,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 97,
+    "elapsed_s": 11.827356333000353,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.022700249988702126,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.016167667010449804,
+    "bound": 13482.0,
+    "subproblem_gap": 0.0036813042334998686,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 98,
+    "elapsed_s": 11.889594541004044,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.0413769169972511,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01909670900204219,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 99,
+    "elapsed_s": 11.987520957991364,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.017931291004060768,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012696207995759323,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 100,
+    "elapsed_s": 12.037692249999964,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.041720541994436644,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019258457992691547,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 101,
+    "elapsed_s": 12.135790040993015,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      32
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.04856562499480788,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.034834374993806705,
+    "bound": 13482.427524084218,
+    "subproblem_gap": 0.002797295118668811,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 102,
+    "elapsed_s": 12.262440666003386,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      25,
+      32
+    ],
+    "variables": 8157,
+    "constraints": 1540,
+    "build_s": 0.045010500005446374,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03703483300341759,
+    "bound": 13473.174057770426,
+    "subproblem_gap": 0.004837029504041795,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 103,
+    "elapsed_s": 12.382744332993752,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.022601125005166978,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01630200000363402,
+    "bound": 13482.0,
+    "subproblem_gap": 0.0036813042334998686,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 104,
+    "elapsed_s": 12.445196915999986,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05125654200674035,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07585195801220834,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 105,
+    "elapsed_s": 12.617310582994833,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04190158400160726,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019069000001763925,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 106,
+    "elapsed_s": 12.71551974999602,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018130165990442038,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01245633298822213,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 107,
+    "elapsed_s": 12.765521499997703,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.053257791994838044,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07534083299105987,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 108,
+    "elapsed_s": 12.939498958003242,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04165120799734723,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019165500008966774,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 109,
+    "elapsed_s": 13.037519749996136,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018340499998885207,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01222195899754297,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 110,
+    "elapsed_s": 13.087439291004557,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11
+    ],
+    "variables": 7662,
+    "constraints": 1500,
+    "build_s": 0.04107462499814574,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.022616834001382813,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 111,
+    "elapsed_s": 13.18772899999749,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018086665993905626,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012415332996170036,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 112,
+    "elapsed_s": 13.237794125001528,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01793720800196752,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012260040995897725,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 113,
+    "elapsed_s": 13.288052957999753,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      38,
+      42,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.022657584006083198,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01746316700882744,
+    "bound": 13478.124999789437,
+    "subproblem_gap": 0.004811574753852645,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 114,
+    "elapsed_s": 13.351859624992358,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018128583003999665,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012297125009354204,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 115,
+    "elapsed_s": 13.401904500002274,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11
+    ],
+    "variables": 7662,
+    "constraints": 1500,
+    "build_s": 0.04274108300160151,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.022175249992869794,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 116,
+    "elapsed_s": 13.50387254099769,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04144112500944175,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01919925000402145,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 117,
+    "elapsed_s": 13.601257332993555,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      32,
+      41
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.04894387499371078,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03562412501196377,
+    "bound": 13462.263887036654,
+    "subproblem_gap": 0.0058105602761533565,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 118,
+    "elapsed_s": 13.729776915992261,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      38,
+      42,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.02277725000749342,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.017235624996828847,
+    "bound": 13478.124999789437,
+    "subproblem_gap": 0.004811574753852645,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 119,
+    "elapsed_s": 13.793249041002127,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11
+    ],
+    "variables": 7662,
+    "constraints": 1500,
+    "build_s": 0.039890375002869405,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.02219537500059232,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 120,
+    "elapsed_s": 13.892118874995504,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04466291698918212,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01970604200323578,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 121,
+    "elapsed_s": 13.994566458000918,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018805500003509223,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012405583998770453,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 122,
+    "elapsed_s": 14.045752040998195,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018300875002751127,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012280916998861358,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 123,
+    "elapsed_s": 14.095999540993944,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.017836209008237347,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012323916002060287,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 124,
+    "elapsed_s": 14.146280332992319,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05078887499985285,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07577000001037959,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 125,
+    "elapsed_s": 14.318561416002922,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05122654099250212,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.0745871669932967,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 126,
+    "elapsed_s": 14.489032165991375,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05457212499459274,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07528233299672138,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 127,
+    "elapsed_s": 14.664256957999896,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05241616698913276,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.0754049590032082,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 128,
+    "elapsed_s": 14.837259624997387,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01924225001130253,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01238270799512975,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 129,
+    "elapsed_s": 14.888611999995192,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018206459004431963,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012381415988784283,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 130,
+    "elapsed_s": 14.938600541005144,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.017860958992969245,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01231858300161548,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 131,
+    "elapsed_s": 14.98826050000207,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018383083996013738,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012226834005559795,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 132,
+    "elapsed_s": 15.038446416001534,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      53,
+      54
+    ],
+    "variables": 2450,
+    "constraints": 880,
+    "build_s": 0.015036999990115874,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.010167791988351382,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 133,
+    "elapsed_s": 15.081314540992025,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      25,
+      32
+    ],
+    "variables": 8157,
+    "constraints": 1540,
+    "build_s": 0.04222687499714084,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.036903917003655806,
+    "bound": 13473.174057770426,
+    "subproblem_gap": 0.004837029504041795,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 134,
+    "elapsed_s": 15.199036416001036,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      25,
+      32
+    ],
+    "variables": 8157,
+    "constraints": 1540,
+    "build_s": 0.044765583996195346,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.0369494580081664,
+    "bound": 13473.174057770426,
+    "subproblem_gap": 0.004837029504041795,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 135,
+    "elapsed_s": 15.319406540991622,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018172625001170672,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012347709009191021,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 136,
+    "elapsed_s": 15.369716290995711,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.051659791002748534,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07508000000962056,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 137,
+    "elapsed_s": 15.541694208004628,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05093933299940545,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07504187501035631,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 138,
+    "elapsed_s": 15.712284041001112,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      53,
+      54
+    ],
+    "variables": 2450,
+    "constraints": 880,
+    "build_s": 0.015573833996313624,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.010115750003024004,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 139,
+    "elapsed_s": 15.755431707992102,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.041372790990862995,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01912524999352172,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 140,
+    "elapsed_s": 15.852901082995231,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.043755332997534424,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01901383300719317,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 141,
+    "elapsed_s": 15.952340125004412,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05116462500882335,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07472233301086817,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 142,
+    "elapsed_s": 16.123503750000964,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018581917000119574,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012296707995119505,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 143,
+    "elapsed_s": 16.174184374991455,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05156316600914579,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07532729201193433,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 144,
+    "elapsed_s": 16.347368665999966,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018009665989666246,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012445625005057082,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 145,
+    "elapsed_s": 16.397618999995757,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.017991832995903678,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012371707998681813,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 146,
+    "elapsed_s": 16.447980165990884,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018575125010102056,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012338624990661629,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 147,
+    "elapsed_s": 16.49857358299778,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11
+    ],
+    "variables": 7662,
+    "constraints": 1500,
+    "build_s": 0.04312412498984486,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.022785499997553416,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 148,
+    "elapsed_s": 16.60175600000366,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      31,
+      32
+    ],
+    "variables": 8782,
+    "constraints": 1590,
+    "build_s": 0.04577958400477655,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03885370799980592,
+    "bound": 13454.080823928452,
+    "subproblem_gap": 0.008201756226090129,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 149,
+    "elapsed_s": 16.72748624999076,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.017861915999674238,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012305749987717718,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 150,
+    "elapsed_s": 16.77774054100155,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.017944791994523257,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012290665996260941,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 151,
+    "elapsed_s": 16.827932707994478,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05303295800695196,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07859929199912585,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 152,
+    "elapsed_s": 17.006420082994737,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.041988874989328906,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01908808300504461,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 153,
+    "elapsed_s": 17.105446540997946,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.021000041990191676,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012268000005860813,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 154,
+    "elapsed_s": 17.158468124995125,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      31,
+      32
+    ],
+    "variables": 8782,
+    "constraints": 1590,
+    "build_s": 0.045184999995399266,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03903808300674427,
+    "bound": 13454.080823928452,
+    "subproblem_gap": 0.008201756226090129,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 155,
+    "elapsed_s": 17.284452040999895,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.0430495409964351,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019398499993258156,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 156,
+    "elapsed_s": 17.38441841599706,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.0524733749916777,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07555691599554848,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 157,
+    "elapsed_s": 17.558127832991886,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018549792002886534,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012350291988695972,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 158,
+    "elapsed_s": 17.609289040992735,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04509258401230909,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019207582998205908,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 159,
+    "elapsed_s": 17.711550833002548,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01824258398846723,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012330249999649823,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 160,
+    "elapsed_s": 17.761998332993244,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05123745799937751,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07520045799901709,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 161,
+    "elapsed_s": 17.934419582990813,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11
+    ],
+    "variables": 7662,
+    "constraints": 1500,
+    "build_s": 0.04033908298879396,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.022422499998356216,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 162,
+    "elapsed_s": 18.03409545800241,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      38,
+      42,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.023051458992995322,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.017356500000460073,
+    "bound": 13478.124999789437,
+    "subproblem_gap": 0.004811574753852645,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 163,
+    "elapsed_s": 18.098623375000898,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04126754100434482,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019388832995900884,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 164,
+    "elapsed_s": 18.19652495799528,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.043943374999798834,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019021250001969747,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 165,
+    "elapsed_s": 18.296797332994174,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04174229199998081,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019146709004417062,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 166,
+    "elapsed_s": 18.39536224999756,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01810845799627714,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012336875006440096,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 167,
+    "elapsed_s": 18.445919082994806,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      53,
+      54
+    ],
+    "variables": 2450,
+    "constraints": 880,
+    "build_s": 0.015186333999736235,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.010090166993904859,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 168,
+    "elapsed_s": 18.489383749998524,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04212149999511894,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01902341599634383,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 169,
+    "elapsed_s": 18.587777041000663,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11
+    ],
+    "variables": 7662,
+    "constraints": 1500,
+    "build_s": 0.03956412500701845,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.022461083994130604,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 170,
+    "elapsed_s": 18.687177540996345,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04148933300166391,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01903925000806339,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 171,
+    "elapsed_s": 18.78869020799175,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      53,
+      54
+    ],
+    "variables": 2450,
+    "constraints": 880,
+    "build_s": 0.014949749995139427,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.010203958008787595,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 172,
+    "elapsed_s": 18.83188491599867,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11
+    ],
+    "variables": 7662,
+    "constraints": 1500,
+    "build_s": 0.040364166008657776,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.022195708006620407,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 173,
+    "elapsed_s": 18.931281915996806,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04155325000465382,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01899987499928102,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 174,
+    "elapsed_s": 19.029177999997046,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018236625008285046,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012365707996650599,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 175,
+    "elapsed_s": 19.079910207990906,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01834837500064168,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012330707992077805,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 176,
+    "elapsed_s": 19.130673457999364,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05062520799401682,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.0751232920010807,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 177,
+    "elapsed_s": 19.30164970799524,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      11
+    ],
+    "variables": 7662,
+    "constraints": 1500,
+    "build_s": 0.04346970800543204,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.02245462501014117,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 178,
+    "elapsed_s": 19.405443750001723,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      32,
+      41
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.04859416600083932,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03539729099429678,
+    "bound": 13462.263887036654,
+    "subproblem_gap": 0.0058105602761533565,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 179,
+    "elapsed_s": 19.53309908299707,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.0406725840002764,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019013458004337735,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 180,
+    "elapsed_s": 19.630552000002353,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.02269483399868477,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.016207749999011867,
+    "bound": 13482.0,
+    "subproblem_gap": 0.0036813042334998686,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 181,
+    "elapsed_s": 19.693939707998652,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      25,
+      32
+    ],
+    "variables": 8157,
+    "constraints": 1540,
+    "build_s": 0.042519708003965206,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03875308300484903,
+    "bound": 13473.174057770426,
+    "subproblem_gap": 0.004837029504041795,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 182,
+    "elapsed_s": 19.814097624999704,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01875754199863877,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012344999995548278,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 183,
+    "elapsed_s": 19.865370250001433,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01826466700003948,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01230679199215956,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 184,
+    "elapsed_s": 19.91870024999662,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.017929541994817555,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012373084013233893,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 185,
+    "elapsed_s": 19.969111790996976,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      43,
+      52,
+      55
+    ],
+    "variables": 3937,
+    "constraints": 1133,
+    "build_s": 0.02286762499716133,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.01627570799610112,
+    "bound": 13482.0,
+    "subproblem_gap": 0.0036813042334998686,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 186,
+    "elapsed_s": 20.03245374999824,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.051356374999159016,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07526625000173226,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 187,
+    "elapsed_s": 20.204790540999966,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.01782691600965336,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012392333999741822,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 188,
+    "elapsed_s": 20.255031458000303,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      32,
+      41
+    ],
+    "variables": 9562,
+    "constraints": 1651,
+    "build_s": 0.0483631250099279,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03560745900904294,
+    "bound": 13462.263887036654,
+    "subproblem_gap": 0.0058105602761533565,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 189,
+    "elapsed_s": 20.38261429099657,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04102412500651553,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019071082992013544,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 190,
+    "elapsed_s": 20.48017566600174,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.0441062080062693,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.019568000003346242,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 191,
+    "elapsed_s": 20.581855124997674,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      35,
+      36,
+      38,
+      41,
+      42,
+      43
+    ],
+    "variables": 7962,
+    "constraints": 1503,
+    "build_s": 0.04116670900839381,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.018953790990053676,
+    "bound": 13495.99999999321,
+    "subproblem_gap": 1.4562057566881154e-12,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 192,
+    "elapsed_s": 20.67929941599141,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018406125003821217,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012349875003565103,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 193,
+    "elapsed_s": 20.730222208003397,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.017977832991164178,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012229875006596558,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 194,
+    "elapsed_s": 20.78061562500079,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      25,
+      32
+    ],
+    "variables": 8157,
+    "constraints": 1540,
+    "build_s": 0.04238970798905939,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03713466699991841,
+    "bound": 13473.174057770426,
+    "subproblem_gap": 0.004837029504041795,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 195,
+    "elapsed_s": 20.89960274999612,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      51,
+      53
+    ],
+    "variables": 3108,
+    "constraints": 970,
+    "build_s": 0.018423999994411133,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.012244416997418739,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 196,
+    "elapsed_s": 20.95031499999459,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      26,
+      48,
+      49,
+      50,
+      53,
+      54
+    ],
+    "variables": 2450,
+    "constraints": 880,
+    "build_s": 0.014956583007005975,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.010111374998814426,
+    "bound": 13496.0,
+    "subproblem_gap": 0.0,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 197,
+    "elapsed_s": 20.99368229099491,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      25,
+      32
+    ],
+    "variables": 8157,
+    "constraints": 1540,
+    "build_s": 0.04508262500166893,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.03684479200455826,
+    "bound": 13473.174057770426,
+    "subproblem_gap": 0.004837029504041795,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 198,
+    "elapsed_s": 21.114389291004045,
+    "incumbent": 13496
+  },
+  {
+    "group": [
+      1,
+      2,
+      4,
+      5,
+      28,
+      32
+    ],
+    "variables": 10082,
+    "constraints": 1692,
+    "build_s": 0.05276716600928921,
+    "accepted": false,
+    "objective_before": 13496,
+    "status": "Optimal",
+    "solve_s": 0.07490033400245011,
+    "bound": 13469.832876548555,
+    "subproblem_gap": 0.005242861841603917,
+    "audit": {
+      "valid": true,
+      "violations": [],
+      "objective": 13496
+    },
+    "incumbent_valid": true,
+    "objective_after": 13496,
+    "iteration": 199,
+    "elapsed_s": 21.288128000000142,
+    "incumbent": 13496
+  }
+]

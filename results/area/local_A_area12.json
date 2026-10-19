@@ -1,0 +1,1281 @@
+{
+  "model_name": "local_A",
+  "status": "FeasibleHeuristic",
+  "objective": 180075.2689032944,
+  "runtime_s": 9.463603973388672,
+  "mip_gap": null,
+  "centers": {
+    "1": 8,
+    "2": 9,
+    "3": 23,
+    "4": 43,
+    "5": 47,
+    "6": 26,
+    "7": 26,
+    "8": 3,
+    "9": 26,
+    "10": 38,
+    "11": 5,
+    "12": 15,
+    "13": 17,
+    "14": 13,
+    "15": 18,
+    "16": 25,
+    "17": 51,
+    "18": 31,
+    "19": 78,
+    "20": 73,
+    "21": 74,
+    "22": 77,
+    "23": 54,
+    "24": 20,
+    "25": 34,
+    "26": 80,
+    "27": 28,
+    "28": 29,
+    "29": 37,
+    "30": 29,
+    "31": 32,
+    "32": 44,
+    "33": 41,
+    "34": 54,
+    "35": 64,
+    "36": 13,
+    "37": 63,
+    "38": 70,
+    "39": 56,
+    "40": 69,
+    "41": 11,
+    "42": 72,
+    "43": 57,
+    "44": 87,
+    "45": 87,
+    "46": 86,
+    "47": 86,
+    "48": 81,
+    "49": 67,
+    "50": 65,
+    "51": 83,
+    "52": 53,
+    "53": 53,
+    "54": 75,
+    "55": 9,
+    "56": 46,
+    "57": 46
+  },
+  "placements": {
+    "1": [
+      7,
+      8,
+      20
+    ],
+    "2": [
+      9,
+      21
+    ],
+    "3": [
+      21,
+      23
+    ],
+    "4": [
+      40,
+      43
+    ],
+    "5": [
+      47,
+      49,
+      50
+    ],
+    "6": [
+      26
+    ],
+    "7": [
+      26
+    ],
+    "8": [
+      3,
+      6
+    ],
+    "9": [
+      26
+    ],
+    "10": [
+      33,
+      36,
+      38
+    ],
+    "11": [
+      2,
+      5
+    ],
+    "12": [
+      3,
+      15,
+      17
+    ],
+    "13": [
+      14,
+      17
+    ],
+    "14": [
+      13
+    ],
+    "15": [
+      16,
+      18
+    ],
+    "16": [
+      25
+    ],
+    "17": [
+      51
+    ],
+    "18": [
+      28,
+      30,
+      31
+    ],
+    "19": [
+      73,
+      78
+    ],
+    "20": [
+      73,
+      79
+    ],
+    "21": [
+      74,
+      76
+    ],
+    "22": [
+      74,
+      77
+    ],
+    "23": [
+      54,
+      57
+    ],
+    "24": [
+      20,
+      22
+    ],
+    "25": [
+      34
+    ],
+    "26": [
+      80,
+      82
+    ],
+    "27": [
+      27,
+      28
+    ],
+    "28": [
+      29,
+      35,
+      41
+    ],
+    "29": [
+      36,
+      37
+    ],
+    "30": [
+      29,
+      31,
+      32
+    ],
+    "31": [
+      27,
+      32
+    ],
+    "32": [
+      39,
+      42,
+      44
+    ],
+    "33": [
+      41,
+      43
+    ],
+    "34": [
+      54
+    ],
+    "35": [
+      62,
+      64
+    ],
+    "36": [
+      13,
+      19
+    ],
+    "37": [
+      63
+    ],
+    "38": [
+      70
+    ],
+    "39": [
+      56
+    ],
+    "40": [
+      68,
+      69
+    ],
+    "41": [
+      10,
+      11
+    ],
+    "42": [
+      71,
+      72,
+      83
+    ],
+    "43": [
+      55,
+      57
+    ],
+    "44": [
+      87
+    ],
+    "45": [
+      85,
+      87
+    ],
+    "46": [
+      86,
+      88
+    ],
+    "47": [
+      85,
+      86
+    ],
+    "48": [
+      72,
+      75,
+      81,
+      84
+    ],
+    "49": [
+      58,
+      61,
+      67,
+      69
+    ],
+    "50": [
+      59,
+      65,
+      66
+    ],
+    "51": [
+      80,
+      83
+    ],
+    "52": [
+      52,
+      53
+    ],
+    "53": [
+      53,
+      60
+    ],
+    "54": [
+      75,
+      77
+    ],
+    "55": [
+      9,
+      12
+    ],
+    "56": [
+      45,
+      46
+    ],
+    "57": [
+      46
+    ]
+  },
+  "fractions": {
+    "1:7": 0.9999999999999959,
+    "1:8": 1.0,
+    "1:20": 0.6116071428571478,
+    "2:9": 0.5578572839697968,
+    "2:21": 0.5528567892128855,
+    "3:21": 0.23857142857142852,
+    "3:23": 1.0,
+    "4:40": 0.9999999999999999,
+    "4:43": 0.7467532467532466,
+    "5:47": 1.0,
+    "5:49": 0.7370129870129868,
+    "5:50": 1.0,
+    "6:26": 0.38379530916844345,
+    "7:26": 0.27185501066098067,
+    "8:3": 0.36071428571428593,
+    "8:6": 0.756929637526652,
+    "9:26": 0.26918976545842205,
+    "10:33": 1.0,
+    "10:36": 0.25811688311688274,
+    "10:38": 1.0,
+    "11:2": 0.8589285714285713,
+    "11:5": 1.0,
+    "12:3": 0.639285714285714,
+    "12:15": 1.0,
+    "12:17": 0.8035714285714288,
+    "13:14": 0.9723214285714286,
+    "13:17": 0.19642857142857115,
+    "14:13": 0.4071428571428571,
+    "15:16": 0.7938311688311686,
+    "15:18": 1.0,
+    "16:25": 0.8928571428571429,
+    "17:51": 0.8928571428571429,
+    "18:28": 0.453928571428571,
+    "18:30": 1.0,
+    "18:31": 0.36623376623376674,
+    "19:73": 0.5028571428571428,
+    "19:78": 1.0,
+    "20:73": 0.4971428571428572,
+    "20:79": 0.4457142857142856,
+    "21:74": 0.6387500000000004,
+    "21:76": 0.9814935064935054,
+    "22:74": 0.3612499999999995,
+    "22:77": 0.3983766233766241,
+    "23:54": 0.4892857142857143,
+    "23:57": 0.48701298701298684,
+    "24:20": 0.3883928571428522,
+    "24:22": 0.8928571428571516,
+    "25:34": 0.8794642857142856,
+    "26:80": 0.47642857142857153,
+    "26:82": 0.7327922077922073,
+    "27:27": 0.26671428571428535,
+    "27:28": 0.546071428571429,
+    "28:29": 0.7528571428571427,
+    "28:35": 1.0,
+    "28:41": 0.7685714285714287,
+    "29:36": 0.5503246753246752,
+    "29:37": 1.0,
+    "30:29": 0.24714285714285725,
+    "30:31": 0.6337662337662333,
+    "30:32": 0.85,
+    "31:27": 0.559,
+    "31:32": 0.15,
+    "32:39": 1.0,
+    "32:42": 0.4448051948051946,
+    "32:44": 1.0,
+    "33:41": 0.23142857142857134,
+    "33:43": 0.2532467532467534,
+    "34:54": 0.5107142857142857,
+    "35:62": 0.8587662337662335,
+    "35:64": 1.0,
+    "36:13": 0.592857142857143,
+    "36:19": 0.782142857142857,
+    "37:63": 0.8441558441558441,
+    "38:70": 0.6574675324675324,
+    "39:56": 0.7792207792893008,
+    "40:68": 0.9480519480519476,
+    "40:69": 0.6509740259740262,
+    "41:10": 0.15000000000008248,
+    "41:11": 0.9295454545453948,
+    "42:71": 1.0,
+    "42:72": 0.31634199134199126,
+    "42:83": 0.15,
+    "43:55": 0.5097402596222965,
+    "43:57": 0.5129870129870131,
+    "44:87": 0.6714285714285714,
+    "45:85": 0.3428571428571428,
+    "45:87": 0.3285714285714286,
+    "46:86": 0.6678571428571428,
+    "46:88": 0.9571428571428572,
+    "47:85": 0.15,
+    "47:86": 0.33214285714285713,
+    "48:72": 0.6836580086580089,
+    "48:75": 0.8111428571428567,
+    "48:81": 1.0,
+    "48:84": 1.0,
+    "49:58": 1.0,
+    "49:61": 1.0,
+    "49:67": 1.0,
+    "49:69": 0.34902597402597374,
+    "50:59": 0.7678571428571427,
+    "50:65": 1.0,
+    "50:66": 1.0,
+    "51:80": 0.5235714285714285,
+    "51:83": 0.85,
+    "52:52": 0.9406887755293291,
+    "52:53": 0.47321428568751056,
+    "53:53": 0.5267857143124894,
+    "53:60": 1.0,
+    "54:75": 0.18885714285714317,
+    "54:77": 0.6016233766233758,
+    "55:9": 0.44214271603020316,
+    "55:12": 0.9999995169736288,
+    "56:45": 0.7357142857142857,
+    "56:46": 0.267857142857143,
+    "57:46": 0.732142857142857
+  },
+  "assignment": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 2,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 2,
+    "18": 2,
+    "19": 4,
+    "20": 4,
+    "21": 4,
+    "22": 4,
+    "23": 3,
+    "24": 1,
+    "25": 2,
+    "26": 4,
+    "27": 2,
+    "28": 2,
+    "29": 2,
+    "30": 2,
+    "31": 2,
+    "32": 2,
+    "33": 2,
+    "34": 3,
+    "35": 3,
+    "36": 1,
+    "37": 3,
+    "38": 3,
+    "39": 3,
+    "40": 3,
+    "41": 1,
+    "42": 4,
+    "43": 3,
+    "44": 5,
+    "45": 5,
+    "46": 5,
+    "47": 5,
+    "48": 4,
+    "49": 3,
+    "50": 3,
+    "51": 4,
+    "52": 3,
+    "53": 3,
+    "54": 4,
+    "55": 1,
+    "56": 2,
+    "57": 2
+  },
+  "objective_components": {},
+  "edge_loads": {},
+  "theta": {},
+  "metadata": {
+    "method": "new deterministic best-improvement center moves/swaps with fixed-center MILP allocation oracle",
+    "original_code": false,
+    "full_OD": true,
+    "q": 100,
+    "rho": 0,
+    "window_min": 1440,
+    "max_checks": 60,
+    "max_rounds": 6,
+    "oracle_time_limit": 10,
+    "initial_source": "data/imported/M0_historical_warm_start.json",
+    "backend": "HiGHS oracle",
+    "events": [
+      {
+        "round": 0,
+        "check": 1,
+        "move": {
+          "11": 5,
+          "42": 38
+        },
+        "candidate_objective": 188571.1155168177,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 1.8525140285491943
+      },
+      {
+        "round": 0,
+        "check": 2,
+        "move": {
+          "50": 75
+        },
+        "candidate_objective": 189315.1606824543,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 1.8654849529266357
+      },
+      {
+        "round": 0,
+        "check": 3,
+        "move": {
+          "50": 75,
+          "54": 65
+        },
+        "candidate_objective": 189315.1606824543,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 1.8788049221038818
+      },
+      {
+        "round": 0,
+        "check": 4,
+        "move": {
+          "50": 60
+        },
+        "candidate_objective": 189325.12553699096,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 1.8924400806427002
+      },
+      {
+        "round": 0,
+        "check": 5,
+        "move": {
+          "11": 3
+        },
+        "candidate_objective": 189379.74167769818,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 1.9075870513916016
+      },
+      {
+        "round": 0,
+        "check": 6,
+        "move": {
+          "6": 3
+        },
+        "candidate_objective": 189445.22281754512,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 1.9225809574127197
+      },
+      {
+        "round": 0,
+        "check": 7,
+        "move": {
+          "10": 27
+        },
+        "candidate_objective": 189633.02671659435,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 1.9377458095550537
+      },
+      {
+        "round": 0,
+        "check": 8,
+        "move": {
+          "50": 61
+        },
+        "candidate_objective": 189956.31729155965,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Fixed center L61 gives D50 no direct window location",
+        "elapsed": 1.9407029151916504
+      },
+      {
+        "round": 0,
+        "check": 9,
+        "move": {
+          "23": 65,
+          "50": 54
+        },
+        "candidate_objective": 189956.81090622427,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 1.9536728858947754
+      },
+      {
+        "round": 0,
+        "check": 10,
+        "move": {
+          "6": 3,
+          "8": 26
+        },
+        "candidate_objective": 190033.87095638897,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 1.9663970470428467
+      },
+      {
+        "round": 0,
+        "check": 11,
+        "move": {
+          "10": 77,
+          "22": 72
+        },
+        "candidate_objective": 190178.7576749804,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 1.980889081954956
+      },
+      {
+        "round": 0,
+        "check": 12,
+        "move": {
+          "11": 63,
+          "37": 38
+        },
+        "candidate_objective": 190500.59722998246,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 1.9962129592895508
+      },
+      {
+        "round": 0,
+        "check": 13,
+        "move": {
+          "11": 56,
+          "39": 38
+        },
+        "candidate_objective": 190675.6518090402,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.0091729164123535
+      },
+      {
+        "round": 0,
+        "check": 14,
+        "move": {
+          "50": 88
+        },
+        "candidate_objective": 190772.1792316365,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.022268056869507
+      },
+      {
+        "round": 0,
+        "check": 15,
+        "move": {
+          "10": 32,
+          "31": 72
+        },
+        "candidate_objective": 190987.04483128822,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.0365779399871826
+      },
+      {
+        "round": 0,
+        "check": 16,
+        "move": {
+          "8": 38,
+          "11": 3
+        },
+        "candidate_objective": 190992.8397930612,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.0615200996398926
+      },
+      {
+        "round": 0,
+        "check": 17,
+        "move": {
+          "11": 32,
+          "31": 38
+        },
+        "candidate_objective": 191139.9048826369,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.0770230293273926
+      },
+      {
+        "round": 0,
+        "check": 18,
+        "move": {
+          "11": 15
+        },
+        "candidate_objective": 191236.4575445782,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.090419054031372
+      },
+      {
+        "round": 0,
+        "check": 19,
+        "move": {
+          "10": 74
+        },
+        "candidate_objective": 191266.55559579268,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.105187177658081
+      },
+      {
+        "round": 0,
+        "check": 20,
+        "move": {
+          "11": 8
+        },
+        "candidate_objective": 191319.86048263844,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.1316840648651123
+      },
+      {
+        "round": 0,
+        "check": 21,
+        "move": {
+          "11": 9,
+          "55": 38
+        },
+        "candidate_objective": 191388.08441380603,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.156846046447754
+      },
+      {
+        "round": 0,
+        "check": 22,
+        "move": {
+          "11": 27
+        },
+        "candidate_objective": 191388.44918529305,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.172879219055176
+      },
+      {
+        "round": 0,
+        "check": 23,
+        "move": {
+          "11": 2
+        },
+        "candidate_objective": 191432.06887963184,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.194010019302368
+      },
+      {
+        "round": 0,
+        "check": 24,
+        "move": {
+          "10": 75
+        },
+        "candidate_objective": 191510.3910271894,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.2069292068481445
+      },
+      {
+        "round": 0,
+        "check": 25,
+        "move": {
+          "10": 75,
+          "54": 72
+        },
+        "candidate_objective": 191510.3910271894,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage allocated_area was not optimal: Infeasible",
+        "elapsed": 2.4215071201324463
+      },
+      {
+        "round": 0,
+        "check": 26,
+        "move": {
+          "10": 40
+        },
+        "candidate_objective": 191527.13162581628,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.435382127761841
+      },
+      {
+        "round": 0,
+        "check": 27,
+        "move": {
+          "10": 28
+        },
+        "candidate_objective": 191705.77828815443,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.448249101638794
+      },
+      {
+        "round": 0,
+        "check": 28,
+        "move": {
+          "10": 28,
+          "27": 72
+        },
+        "candidate_objective": 191705.77828815443,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.4629292488098145
+      },
+      {
+        "round": 0,
+        "check": 29,
+        "move": {
+          "13": 5,
+          "42": 13
+        },
+        "candidate_objective": 191717.0378904138,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.4787180423736572
+      },
+      {
+        "round": 0,
+        "check": 30,
+        "move": {
+          "10": 41
+        },
+        "candidate_objective": 191723.47326674324,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.491835117340088
+      },
+      {
+        "round": 0,
+        "check": 31,
+        "move": {
+          "10": 30
+        },
+        "candidate_objective": 191833.08187419045,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.506140947341919
+      },
+      {
+        "round": 0,
+        "check": 32,
+        "move": {
+          "50": 81
+        },
+        "candidate_objective": 191854.3812778336,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.5194759368896484
+      },
+      {
+        "round": 0,
+        "check": 33,
+        "move": {
+          "11": 61
+        },
+        "candidate_objective": 191907.4237278337,
+        "previous_objective": 197821.65679701834,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 2.5336382389068604
+      },
+      {
+        "round": 0,
+        "check": 34,
+        "move": {
+          "10": 5,
+          "42": 72
+        },
+        "candidate_objective": 191995.05359314437,
+        "previous_objective": 197821.65679701834,
+        "accepted": true,
+        "elapsed": 2.949902057647705
+      },
+      {
+        "round": 1,
+        "check": 35,
+        "move": {
+          "11": 3
+        },
+        "candidate_objective": 182921.23471267073,
+        "previous_objective": 191995.05359314437,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 4.79052209854126
+      },
+      {
+        "round": 1,
+        "check": 36,
+        "move": {
+          "50": 60
+        },
+        "candidate_objective": 183498.522333117,
+        "previous_objective": 191995.05359314437,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 4.804608106613159
+      },
+      {
+        "round": 1,
+        "check": 37,
+        "move": {
+          "6": 3
+        },
+        "candidate_objective": 183618.61961367115,
+        "previous_objective": 191995.05359314437,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 4.8201680183410645
+      },
+      {
+        "round": 1,
+        "check": 38,
+        "move": {
+          "50": 61
+        },
+        "candidate_objective": 184129.71408768572,
+        "previous_objective": 191995.05359314437,
+        "accepted": false,
+        "reason": "Fixed center L61 gives D50 no direct window location",
+        "elapsed": 4.823256015777588
+      },
+      {
+        "round": 1,
+        "check": 39,
+        "move": {
+          "23": 65,
+          "50": 54
+        },
+        "candidate_objective": 184130.20770235034,
+        "previous_objective": 191995.05359314437,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 4.83682107925415
+      },
+      {
+        "round": 1,
+        "check": 40,
+        "move": {
+          "6": 3,
+          "8": 26
+        },
+        "candidate_objective": 184207.267752515,
+        "previous_objective": 191995.05359314437,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 4.849797010421753
+      },
+      {
+        "round": 1,
+        "check": 41,
+        "move": {
+          "50": 75
+        },
+        "candidate_objective": 184300.87246773593,
+        "previous_objective": 191995.05359314437,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 4.8626110553741455
+      },
+      {
+        "round": 1,
+        "check": 42,
+        "move": {
+          "50": 75,
+          "54": 65
+        },
+        "candidate_objective": 184300.87246773593,
+        "previous_objective": 191995.05359314437,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 4.876369953155518
+      },
+      {
+        "round": 1,
+        "check": 43,
+        "move": {
+          "8": 38,
+          "11": 3
+        },
+        "candidate_objective": 184534.33282803374,
+        "previous_objective": 191995.05359314437,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 4.898810148239136
+      },
+      {
+        "round": 1,
+        "check": 44,
+        "move": {
+          "10": 38,
+          "11": 5
+        },
+        "candidate_objective": 184622.9095833298,
+        "previous_objective": 191995.05359314437,
+        "accepted": true,
+        "elapsed": 5.199056148529053
+      },
+      {
+        "round": 2,
+        "check": 45,
+        "move": {
+          "50": 60
+        },
+        "candidate_objective": 176126.37832330243,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.019829034805298
+      },
+      {
+        "round": 2,
+        "check": 46,
+        "move": {
+          "6": 3
+        },
+        "candidate_objective": 176246.4756038566,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.035537242889404
+      },
+      {
+        "round": 2,
+        "check": 47,
+        "move": {
+          "50": 61
+        },
+        "candidate_objective": 176757.57007787112,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Fixed center L61 gives D50 no direct window location",
+        "elapsed": 7.038564205169678
+      },
+      {
+        "round": 2,
+        "check": 48,
+        "move": {
+          "23": 65,
+          "50": 54
+        },
+        "candidate_objective": 176758.06369253577,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.0519280433654785
+      },
+      {
+        "round": 2,
+        "check": 49,
+        "move": {
+          "6": 3,
+          "8": 26
+        },
+        "candidate_objective": 176835.12374270047,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.0650529861450195
+      },
+      {
+        "round": 2,
+        "check": 50,
+        "move": {
+          "50": 75
+        },
+        "candidate_objective": 176928.72845792136,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.077948093414307
+      },
+      {
+        "round": 2,
+        "check": 51,
+        "move": {
+          "50": 75,
+          "54": 65
+        },
+        "candidate_objective": 176928.72845792136,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.091803073883057
+      },
+      {
+        "round": 2,
+        "check": 52,
+        "move": {
+          "50": 88
+        },
+        "candidate_objective": 177600.23201794797,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.105161905288696
+      },
+      {
+        "round": 2,
+        "check": 53,
+        "move": {
+          "50": 85
+        },
+        "candidate_objective": 179204.58540487883,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.1185688972473145
+      },
+      {
+        "round": 2,
+        "check": 54,
+        "move": {
+          "38": 3
+        },
+        "candidate_objective": 179379.1081010435,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.133826971054077
+      },
+      {
+        "round": 2,
+        "check": 55,
+        "move": {
+          "34": 65,
+          "50": 54
+        },
+        "candidate_objective": 179568.44262147267,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.148061990737915
+      },
+      {
+        "round": 2,
+        "check": 56,
+        "move": {
+          "38": 9,
+          "55": 70
+        },
+        "candidate_objective": 179687.7922010435,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.163309097290039
+      },
+      {
+        "round": 2,
+        "check": 57,
+        "move": {
+          "32": 27
+        },
+        "candidate_objective": 179740.95382221858,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.1789538860321045
+      },
+      {
+        "round": 2,
+        "check": 58,
+        "move": {
+          "50": 81
+        },
+        "candidate_objective": 180030.74505136767,
+        "previous_objective": 184622.9095833298,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 7.191943883895874
+      },
+      {
+        "round": 2,
+        "check": 59,
+        "move": {
+          "13": 17,
+          "36": 13
+        },
+        "candidate_objective": 180075.2689032944,
+        "previous_objective": 184622.9095833298,
+        "accepted": true,
+        "elapsed": 7.621667146682739
+      },
+      {
+        "round": 3,
+        "check": 60,
+        "move": {
+          "50": 60
+        },
+        "candidate_objective": 171578.73764326703,
+        "previous_objective": 180075.2689032944,
+        "accepted": false,
+        "reason": "Allocation polishing stage occupied_locations was not optimal: Infeasible",
+        "elapsed": 9.463194131851196
+      }
+    ],
+    "centers_changed": 5,
+    "no_global_bound": true,
+    "allocation_polishing": {
+      "valid": true,
+      "method": "fixed-center lexicographic native MILP",
+      "centers_changed": 0,
+      "primary_objective_changed": false,
+      "primary_status_preserved": "FeasibleHeuristic",
+      "occupied_locations_before": 121,
+      "occupied_locations_after": 115,
+      "stages": {
+        "occupied_locations": 115.0,
+        "occupancy_distance": 459.0,
+        "allocated_area": 16279.0,
+        "area_distance": 69789.03999995741
+      },
+      "neighbor_mode": "paper_manual",
+      "adjacency_sha256": "b92f152d61125c52f00bec810a09130391aa15e5b02491420ef8b891e6e876e4",
+      "runtime_s": 0.6545733340026345,
+      "area_tolerance_m2": 0.001,
+      "audit": {
+        "valid": true,
+        "violation_count": 0,
+        "violations": [],
+        "occupied_location_count": 115,
+        "shared_location_count": 30,
+        "maximum_location_fraction": 1.0,
+        "lock_audit": {
+          "model_name": "local_A",
+          "status": "FeasibleHeuristic",
+          "assigned_functions": 57,
+          "critical_centers": {
+            "D1": 8,
+            "D2": 9,
+            "D16": 25
+          },
+          "critical_floors": {
+            "D1": 1,
+            "D2": 1,
+            "D16": 1
+          },
+          "lock_violation_count": 0,
+          "violations": [],
+          "valid": true
+        }
+      }
+    }
+  }
+}

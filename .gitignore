@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.private/
+.mplconfig/
+.DS_Store
+*.swp
+
+# decompressed solver logs (shipped as .gz)
+hpc_batch/**/results/**/solver.log
+
+# local re-run output
+results/E0*/
+results/E1*/

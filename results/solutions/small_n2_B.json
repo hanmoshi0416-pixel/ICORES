@@ -1,0 +1,303 @@
+{
+  "model_name": "small_n2_B",
+  "status": "Optimal",
+  "objective": 11057.254195961767,
+  "runtime_s": 0.0009250640869140625,
+  "mip_gap": 0.0,
+  "centers": {
+    "1": 29,
+    "2": 40
+  },
+  "placements": {
+    "1": [
+      29
+    ],
+    "2": [
+      40
+    ]
+  },
+  "fractions": {
+    "1:29": 1.0,
+    "2:40": 1.0
+  },
+  "assignment": {
+    "1": 1,
+    "2": 1
+  },
+  "objective_components": {
+    "efficiency": 11057.254195961767,
+    "exposure": 0.0,
+    "congestion_index": 0.0017865991095583754,
+    "CDX": 534.0
+  },
+  "edge_loads": {
+    "e0160": {
+      "P": 15.0,
+      "S": 82.0,
+      "M": 68.0,
+      "W": 89.0
+    },
+    "e0162": {
+      "P": 15.0,
+      "S": 82.0,
+      "M": 68.0,
+      "W": 89.0
+    },
+    "e0197": {
+      "P": 15.0,
+      "S": 82.0,
+      "M": 68.0,
+      "W": 89.0
+    },
+    "e0198": {
+      "P": 15.0,
+      "S": 82.0,
+      "M": 68.0,
+      "W": 89.0
+    },
+    "e0230": {
+      "P": 15.0,
+      "S": 82.0,
+      "M": 68.0,
+      "W": 89.0
+    },
+    "e0251": {
+      "P": 15.0,
+      "S": 82.0,
+      "M": 68.0,
+      "W": 89.0
+    }
+  },
+  "theta": {
+    "e0160": 0.0,
+    "e0162": 0.0,
+    "e0197": 0.0,
+    "e0198": 0.0,
+    "e0230": 0.0,
+    "e0251": 0.0
+  },
+  "metadata": {
+    "backend_details": {
+      "variables": 40,
+      "constraints": 83,
+      "restrictions": {
+        "hard_zoning_forbidden_y": 0,
+        "separation_constraints": 0
+      },
+      "best_bound": 11057.254195961767,
+      "node_count": 1.0,
+      "solution_count": 2,
+      "requested_mip_gap": 0.01,
+      "mip_focus": null,
+      "method": null,
+      "node_method": null,
+      "soft_mem_limit_gb": null
+    },
+    "gurobi_edge_load_variables": 0,
+    "gurobi_theta_variables": 0,
+    "gurobi_congestion_variables": 0,
+    "backend": "gurobi",
+    "functions": [
+      1,
+      2
+    ],
+    "neighborhood": {
+      "mode": "paper_manual",
+      "hops": 1,
+      "source": "data/base/hammerfest_layout.json: floors.*.location_neighbors",
+      "edge_count": 154,
+      "adjacency_sha256": "b92f152d61125c52f00bec810a09130391aa15e5b02491420ef8b891e6e876e4",
+      "area_increase_pct": 8.0,
+      "addition_policy": {
+        "automatic_additions": false,
+        "manual_visual_confirmation_required": true,
+        "definition": "same-floor locations visually immediately adjacent to the selected center location",
+        "maximum_added_locations_per_center": 2,
+        "distance_matrix_role": "audit only; never sufficient by itself"
+      }
+    },
+    "locations": [
+      1,
+      20,
+      29,
+      40
+    ],
+    "positive_OD_pairs": 1,
+    "flow_specific_distances": true,
+    "exposure_enabled": false,
+    "rho": 0,
+    "beta": 0.0,
+    "flow_weights": {
+      "P": 1.0,
+      "S": 1.0,
+      "M": 1.0,
+      "W": 1.0
+    },
+    "clean_load_weights": {
+      "P": 1.0,
+      "S": 1.0,
+      "M": 1.0
+    },
+    "dirty_load_weight": 1.0,
+    "exposure_window_min": 1440,
+    "hard_zoning": false,
+    "protected_edge_categories": [
+      "elevator"
+    ],
+    "flow_totals": {
+      "P": 15.0,
+      "S": 82.0,
+      "M": 68.0,
+      "W": 89.0
+    },
+    "flow_matrix_metadata": {
+      "kind": "synthetic technical benchmark",
+      "seed": 102,
+      "unit": "load-unit trips/day"
+    },
+    "top_q_filter": null,
+    "baseline_centers": {},
+    "evaluation": {
+      "model_name": "small_n2_B",
+      "status": "Optimal",
+      "solution_objective": 11057.254195961767,
+      "solution_runtime_s": 0.0009250640869140625,
+      "solution_mip_gap": 0.0,
+      "solution_metadata": {
+        "flow_weights": {
+          "P": 1.0,
+          "S": 1.0,
+          "M": 1.0,
+          "W": 1.0
+        }
+      },
+      "centers": {
+        "1": 29,
+        "2": 40
+      },
+      "assignment": {
+        "1": 1,
+        "2": 1
+      },
+      "functions_evaluated": 2,
+      "PT": {
+        "P": 652.9874525174271,
+        "S": 3569.664740428602,
+        "M": 2960.20978474567,
+        "W": 3874.3922182700676
+      },
+      "OD_pairs": {
+        "P": 1,
+        "S": 1,
+        "M": 1,
+        "W": 1
+      },
+      "weighted_efficiency": 11057.254195961767,
+      "CDX": 534.0,
+      "exposure_hinge": 0.0,
+      "congestion_index": 0.0017865991095583754,
+      "edge_loads": {
+        "e0160": {
+          "P": 15.0,
+          "S": 82.0,
+          "M": 68.0,
+          "W": 89.0,
+          "clean": 165.0,
+          "dirty": 89.0,
+          "threshold": 25920.0,
+          "theta": 0.0,
+          "hazard": 1.0
+        },
+        "e0162": {
+          "P": 15.0,
+          "S": 82.0,
+          "M": 68.0,
+          "W": 89.0,
+          "clean": 165.0,
+          "dirty": 89.0,
+          "threshold": 11520.0,
+          "theta": 0.0,
+          "hazard": 0.65
+        },
+        "e0197": {
+          "P": 15.0,
+          "S": 82.0,
+          "M": 68.0,
+          "W": 89.0,
+          "clean": 165.0,
+          "dirty": 89.0,
+          "threshold": 25920.0,
+          "theta": 0.0,
+          "hazard": 1.0
+        },
+        "e0198": {
+          "P": 15.0,
+          "S": 82.0,
+          "M": 68.0,
+          "W": 89.0,
+          "clean": 165.0,
+          "dirty": 89.0,
+          "threshold": 11520.0,
+          "theta": 0.0,
+          "hazard": 0.65
+        },
+        "e0230": {
+          "P": 15.0,
+          "S": 82.0,
+          "M": 68.0,
+          "W": 89.0,
+          "clean": 165.0,
+          "dirty": 89.0,
+          "threshold": 14400.0,
+          "theta": 0.0,
+          "hazard": 1.1
+        },
+        "e0251": {
+          "P": 15.0,
+          "S": 82.0,
+          "M": 68.0,
+          "W": 89.0,
+          "clean": 165.0,
+          "dirty": 89.0,
+          "threshold": 14400.0,
+          "theta": 0.0,
+          "hazard": 1.1
+        }
+      },
+      "theta": {
+        "e0160": 0.0,
+        "e0162": 0.0,
+        "e0197": 0.0,
+        "e0198": 0.0,
+        "e0230": 0.0,
+        "e0251": 0.0
+      },
+      "relocation": {
+        "common_functions": 0,
+        "moved_functions": 0,
+        "average_relocation_distance": 0.0,
+        "Delta_floor": 0
+      },
+      "weights": {
+        "flow": {
+          "P": 1.0,
+          "S": 1.0,
+          "M": 1.0,
+          "W": 1.0
+        },
+        "clean_load": {
+          "P": 1.0,
+          "S": 1.0,
+          "M": 1.0
+        },
+        "dirty_load": 1.0,
+        "exposure_window_min": 1440.0
+      }
+    },
+    "total_wall_seconds": 0.002707958221435547,
+    "experiment_protocol": "2026-09-25-v1",
+    "strengthen": true,
+    "requested_budget": 30,
+    "seed": 7
+  }
+}

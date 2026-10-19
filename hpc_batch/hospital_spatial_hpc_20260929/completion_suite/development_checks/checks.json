@@ -1,0 +1,15 @@
+{
+  "feasible_floor_audited": true,
+  "necessary_infeasibility_detected": true,
+  "zero_move_cap_preserved": true,
+  "new_upper_lower_audited": true,
+  "same_floor_group": [
+    4,
+    5,
+    28,
+    29,
+    31,
+    32
+  ],
+  "source_sha256": "a2b55e4b435e6f1f5217c5834584711152db011acae92094d622500b11e00c41"
+}

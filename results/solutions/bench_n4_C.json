@@ -1,0 +1,528 @@
+{
+  "model_name": "bench_n4_C",
+  "status": "Optimal",
+  "objective": 83528.33390094739,
+  "runtime_s": 0.11716294288635254,
+  "mip_gap": 0.0,
+  "centers": {
+    "1": 29,
+    "2": 35,
+    "3": 40,
+    "4": 1
+  },
+  "placements": {
+    "1": [
+      29
+    ],
+    "2": [
+      35
+    ],
+    "3": [
+      40
+    ],
+    "4": [
+      1
+    ]
+  },
+  "fractions": {
+    "1:29": 0.9999999999999346,
+    "2:35": 0.9999999999994408,
+    "3:40": 0.9999999999997707,
+    "4:1": 1.0
+  },
+  "assignment": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1
+  },
+  "objective_components": {
+    "efficiency": 83528.33390096898,
+    "exposure": 0.0,
+    "congestion_index": 0.043462566914286425,
+    "CDX": 3990.0
+  },
+  "edge_loads": {
+    "e0027": {
+      "P": 123.0,
+      "S": 101.0,
+      "M": 90.0,
+      "W": 224.0
+    },
+    "e0028": {
+      "P": 123.0,
+      "S": 101.0,
+      "M": 90.0,
+      "W": 224.0
+    },
+    "e0036": {
+      "P": 123.0,
+      "S": 101.0,
+      "M": 90.0,
+      "W": 224.0
+    },
+    "e0047": {
+      "P": 123.0,
+      "S": 101.0,
+      "M": 90.0,
+      "W": 224.0
+    },
+    "e0068": {
+      "P": 123.0,
+      "S": 101.0,
+      "M": 90.0,
+      "W": 224.0
+    },
+    "e0086": {
+      "P": 123.0,
+      "S": 101.0,
+      "M": 90.0,
+      "W": 224.0
+    },
+    "e0134": {
+      "P": 123.0,
+      "S": 101.0,
+      "M": 90.0,
+      "W": 224.0
+    },
+    "e0157": {
+      "P": 123.0,
+      "S": 101.0,
+      "M": 90.0,
+      "W": 224.0
+    },
+    "e0160": {
+      "P": 252.0,
+      "S": 189.0,
+      "M": 84.0,
+      "W": 283.0
+    },
+    "e0162": {
+      "P": 169.0,
+      "S": 128.0,
+      "M": 108.0,
+      "W": 207.0
+    },
+    "e0164": {
+      "P": 123.0,
+      "S": 101.0,
+      "M": 90.0,
+      "W": 224.0
+    },
+    "e0174": {
+      "P": 123.0,
+      "S": 101.0,
+      "M": 90.0,
+      "W": 224.0
+    },
+    "e0197": {
+      "P": 252.0,
+      "S": 189.0,
+      "M": 84.0,
+      "W": 283.0
+    },
+    "e0198": {
+      "P": 252.0,
+      "S": 189.0,
+      "M": 84.0,
+      "W": 283.0
+    },
+    "e0230": {
+      "P": 252.0,
+      "S": 189.0,
+      "M": 84.0,
+      "W": 283.0
+    },
+    "e0231": {
+      "P": 135.0,
+      "S": 146.0,
+      "M": 104.0,
+      "W": 204.0
+    },
+    "e0251": {
+      "P": 169.0,
+      "S": 128.0,
+      "M": 108.0,
+      "W": 207.0
+    }
+  },
+  "theta": {
+    "e0027": 0.0,
+    "e0028": 0.0,
+    "e0036": 0.0,
+    "e0047": 0.0,
+    "e0068": 0.0,
+    "e0086": 0.0,
+    "e0134": 0.0,
+    "e0157": 0.0,
+    "e0160": 0.0,
+    "e0162": 0.0,
+    "e0164": 0.0,
+    "e0174": 0.0,
+    "e0197": 0.0,
+    "e0198": 0.0,
+    "e0230": 0.0,
+    "e0231": 0.0,
+    "e0251": 0.0
+  },
+  "metadata": {
+    "backend_details": {
+      "variables": 474,
+      "constraints": 630,
+      "restrictions": {
+        "hard_zoning_forbidden_y": 0,
+        "separation_constraints": 0
+      },
+      "best_bound": 83528.33390094737,
+      "node_count": 7,
+      "validated_incumbent": true,
+      "log_path": "/Users/dylan/Downloads/未来医院汇报/论文可复现实验/logs/bench_n4_C.log"
+    },
+    "pulp_edge_load_variables": 124,
+    "pulp_theta_variables": 31,
+    "pulp_congestion_variables": 31,
+    "backend": "highs",
+    "functions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "neighborhood": {
+      "mode": "paper_manual",
+      "hops": 1,
+      "source": "data/base/hammerfest_layout.json: floors.*.location_neighbors",
+      "edge_count": 154,
+      "adjacency_sha256": "b92f152d61125c52f00bec810a09130391aa15e5b02491420ef8b891e6e876e4",
+      "area_increase_pct": 8.0,
+      "addition_policy": {
+        "automatic_additions": false,
+        "manual_visual_confirmation_required": true,
+        "definition": "same-floor locations visually immediately adjacent to the selected center location",
+        "maximum_added_locations_per_center": 2,
+        "distance_matrix_role": "audit only; never sufficient by itself"
+      }
+    },
+    "locations": [
+      1,
+      8,
+      20,
+      29,
+      35,
+      40
+    ],
+    "positive_OD_pairs": 6,
+    "flow_specific_distances": true,
+    "exposure_enabled": true,
+    "rho": 10,
+    "beta": 0.0,
+    "flow_weights": {
+      "P": 1.0,
+      "S": 1.0,
+      "M": 1.0,
+      "W": 1.0
+    },
+    "clean_load_weights": {
+      "P": 1.0,
+      "S": 1.0,
+      "M": 1.0
+    },
+    "dirty_load_weight": 1.0,
+    "exposure_window_min": 1440,
+    "hard_zoning": false,
+    "protected_edge_categories": [
+      "elevator"
+    ],
+    "flow_totals": {
+      "P": 325.0,
+      "S": 306.0,
+      "M": 194.0,
+      "W": 399.0
+    },
+    "flow_matrix_metadata": {
+      "kind": "synthetic technical benchmark",
+      "seed": 204,
+      "unit": "load-unit trips/day"
+    },
+    "top_q_filter": null,
+    "baseline_centers": {},
+    "evaluation": {
+      "model_name": "bench_n4_C",
+      "status": "Optimal",
+      "solution_objective": 83528.33390094739,
+      "solution_runtime_s": 0.11716294288635254,
+      "solution_mip_gap": 0.0,
+      "solution_metadata": {
+        "flow_weights": {
+          "P": 1.0,
+          "S": 1.0,
+          "M": 1.0,
+          "W": 1.0
+        }
+      },
+      "centers": {
+        "1": 29,
+        "2": 35,
+        "3": 40,
+        "4": 1
+      },
+      "assignment": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      },
+      "functions_evaluated": 4,
+      "PT": {
+        "P": 21211.354823106518,
+        "S": 17632.057543678595,
+        "M": 13098.72908498038,
+        "W": 31586.192449203496
+      },
+      "OD_pairs": {
+        "P": 6,
+        "S": 6,
+        "M": 6,
+        "W": 6
+      },
+      "weighted_efficiency": 83528.33390096898,
+      "CDX": 3990.0,
+      "exposure_hinge": 0.0,
+      "congestion_index": 0.043462566914286425,
+      "edge_loads": {
+        "e0027": {
+          "P": 123.0,
+          "S": 101.0,
+          "M": 90.0,
+          "W": 224.0,
+          "clean": 314.0,
+          "dirty": 224.0,
+          "threshold": 20160.0,
+          "theta": 0.0,
+          "hazard": 1.2
+        },
+        "e0028": {
+          "P": 123.0,
+          "S": 101.0,
+          "M": 90.0,
+          "W": 224.0,
+          "clean": 314.0,
+          "dirty": 224.0,
+          "threshold": 7200.0,
+          "theta": 0.0,
+          "hazard": 1.35
+        },
+        "e0036": {
+          "P": 123.0,
+          "S": 101.0,
+          "M": 90.0,
+          "W": 224.0,
+          "clean": 314.0,
+          "dirty": 224.0,
+          "threshold": 25920.0,
+          "theta": 0.0,
+          "hazard": 1.0
+        },
+        "e0047": {
+          "P": 123.0,
+          "S": 101.0,
+          "M": 90.0,
+          "W": 224.0,
+          "clean": 314.0,
+          "dirty": 224.0,
+          "threshold": 11520.0,
+          "theta": 0.0,
+          "hazard": 0.65
+        },
+        "e0068": {
+          "P": 123.0,
+          "S": 101.0,
+          "M": 90.0,
+          "W": 224.0,
+          "clean": 314.0,
+          "dirty": 224.0,
+          "threshold": 5760.0,
+          "theta": 0.0,
+          "hazard": 1.6
+        },
+        "e0086": {
+          "P": 123.0,
+          "S": 101.0,
+          "M": 90.0,
+          "W": 224.0,
+          "clean": 314.0,
+          "dirty": 224.0,
+          "threshold": 14400.0,
+          "theta": 0.0,
+          "hazard": 1.1
+        },
+        "e0134": {
+          "P": 123.0,
+          "S": 101.0,
+          "M": 90.0,
+          "W": 224.0,
+          "clean": 314.0,
+          "dirty": 224.0,
+          "threshold": 14400.0,
+          "theta": 0.0,
+          "hazard": 1.1
+        },
+        "e0157": {
+          "P": 123.0,
+          "S": 101.0,
+          "M": 90.0,
+          "W": 224.0,
+          "clean": 314.0,
+          "dirty": 224.0,
+          "threshold": 25920.0,
+          "theta": 0.0,
+          "hazard": 1.0
+        },
+        "e0160": {
+          "P": 252.0,
+          "S": 189.0,
+          "M": 84.0,
+          "W": 283.0,
+          "clean": 525.0,
+          "dirty": 283.0,
+          "threshold": 25920.0,
+          "theta": 0.0,
+          "hazard": 1.0
+        },
+        "e0162": {
+          "P": 169.0,
+          "S": 128.0,
+          "M": 108.0,
+          "W": 207.0,
+          "clean": 405.0,
+          "dirty": 207.0,
+          "threshold": 11520.0,
+          "theta": 0.0,
+          "hazard": 0.65
+        },
+        "e0164": {
+          "P": 123.0,
+          "S": 101.0,
+          "M": 90.0,
+          "W": 224.0,
+          "clean": 314.0,
+          "dirty": 224.0,
+          "threshold": 20160.0,
+          "theta": 0.0,
+          "hazard": 1.2
+        },
+        "e0174": {
+          "P": 123.0,
+          "S": 101.0,
+          "M": 90.0,
+          "W": 224.0,
+          "clean": 314.0,
+          "dirty": 224.0,
+          "threshold": 7200.0,
+          "theta": 0.0,
+          "hazard": 1.35
+        },
+        "e0197": {
+          "P": 252.0,
+          "S": 189.0,
+          "M": 84.0,
+          "W": 283.0,
+          "clean": 525.0,
+          "dirty": 283.0,
+          "threshold": 25920.0,
+          "theta": 0.0,
+          "hazard": 1.0
+        },
+        "e0198": {
+          "P": 252.0,
+          "S": 189.0,
+          "M": 84.0,
+          "W": 283.0,
+          "clean": 525.0,
+          "dirty": 283.0,
+          "threshold": 11520.0,
+          "theta": 0.0,
+          "hazard": 0.65
+        },
+        "e0230": {
+          "P": 252.0,
+          "S": 189.0,
+          "M": 84.0,
+          "W": 283.0,
+          "clean": 525.0,
+          "dirty": 283.0,
+          "threshold": 14400.0,
+          "theta": 0.0,
+          "hazard": 1.1
+        },
+        "e0231": {
+          "P": 135.0,
+          "S": 146.0,
+          "M": 104.0,
+          "W": 204.0,
+          "clean": 385.0,
+          "dirty": 204.0,
+          "threshold": 14400.0,
+          "theta": 0.0,
+          "hazard": 1.1
+        },
+        "e0251": {
+          "P": 169.0,
+          "S": 128.0,
+          "M": 108.0,
+          "W": 207.0,
+          "clean": 405.0,
+          "dirty": 207.0,
+          "threshold": 14400.0,
+          "theta": 0.0,
+          "hazard": 1.1
+        }
+      },
+      "theta": {
+        "e0027": 0.0,
+        "e0028": 0.0,
+        "e0036": 0.0,
+        "e0047": 0.0,
+        "e0068": 0.0,
+        "e0086": 0.0,
+        "e0134": 0.0,
+        "e0157": 0.0,
+        "e0160": 0.0,
+        "e0162": 0.0,
+        "e0164": 0.0,
+        "e0174": 0.0,
+        "e0197": 0.0,
+        "e0198": 0.0,
+        "e0230": 0.0,
+        "e0231": 0.0,
+        "e0251": 0.0
+      },
+      "relocation": {
+        "common_functions": 0,
+        "moved_functions": 0,
+        "average_relocation_distance": 0.0,
+        "Delta_floor": 0
+      },
+      "weights": {
+        "flow": {
+          "P": 1.0,
+          "S": 1.0,
+          "M": 1.0,
+          "W": 1.0
+        },
+        "clean_load": {
+          "P": 1.0,
+          "S": 1.0,
+          "M": 1.0
+        },
+        "dirty_load": 1.0,
+        "exposure_window_min": 1440.0
+      }
+    },
+    "total_wall_seconds": 0.1329190731048584,
+    "experiment_protocol": "2026-09-25-v1",
+    "strengthen": true,
+    "requested_budget": 20,
+    "seed": 7
+  }
+}
