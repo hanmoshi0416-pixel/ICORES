@@ -1,0 +1,11 @@
+metric,definition_summary,direction
+full static efficiency,full demand × unified policy distance,lower is better
+over-threshold load,load above a threshold within a given window,lower is better for the proxy measure
+CDX,sum of the smaller loads of two static edge classes,co-occupancy potential proxy
+walking time,sum of the durations of all movement segments,lower is better
+waiting time,delay caused by capacity reservation,lower is better
+total elapsed time,from request start to completion,lower is better
+delivery on-time rate,"the main table uses all generated delivery tasks with a deadline as the denominator, including unfinished tasks",higher is better
+emergency total elapsed time,total duration of the emergency tasks,lower is better
+edge-minute co-occupancy,two classes present on the same edge in the same minute,lower is better; not an infection rate
+failure or unreachable rate,number of unfinished tasks over the total number of tasks,lower is better

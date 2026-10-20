@@ -13,14 +13,14 @@ def main():
     for floor in range(1,6):
         demand=sum(inst.area_function[f] for f in inst.functions if inst.floor_of[s.centers[f]]==floor)
         capacity=sum(inst.area_location[i] for i in inst.locations if inst.floor_of[i]==floor)
-        rows.append(dict(楼层=floor,需求面积=demand,原可用面积=capacity,
-                         总量必要放宽百分比=max(0.,(demand/capacity-1)*100)))
-    with (a.output/'楼层总面积必要条件.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        rows.append(dict(floor=floor,required_area=demand,original_available_area=capacity,
+                         necessary_total_relaxation_pct=max(0.,(demand/capacity-1)*100)))
+    with (a.output/'floor_total_area_necessary_condition.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,list(rows[0]));w.writeheader();w.writerows(rows)
     summary=dict(total_demand=sum(inst.area_function.values()),total_original_capacity=sum(inst.area_location.values()),
-                 necessary_increase_pct_for_historical_floor_assignment=max(r['总量必要放宽百分比'] for r in rows),
+                 necessary_increase_pct_for_historical_floor_assignment=max(r['necessary_total_relaxation_pct'] for r in rows),
                  proven_infeasible_fixed_floor_grid_points=[0,4],
                  limitation='Only aggregate area capacity. Passing does not imply geometric feasibility. Does not prove 8 percent minimal.')
-    (a.output/'面积必要条件说明.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
+    (a.output/'area_necessary_condition_note.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
     print(json.dumps(summary,ensure_ascii=False))
 if __name__=='__main__':main()

@@ -1,23 +1,23 @@
 ﻿id,title,file,source,note,status
-F01,研究范围与验证层次,figures/F01.pdf,results/frozen/config.json,研究对象为重建原型；空间安全及真实运营可用性须另行审核。,已生成
-F02,研究问题与证据链,figures/F02.pdf,tables/small_correctness.csv; mechanism_ablation.csv; simulation_paired.csv,惩罚为零、性能退化及限时未收敛均作为研究结果保留。,已生成
-F03,重建楼层与交通网络,figures/F03.pdf,data/simulation/layout.json; distance.json,平面单位为重建坐标；虚线为推断连接，未经现场核验。,已生成
-F04,中心、占用份额与交通边分别建模,figures/F04.pdf,tests/test_research_protocol.py,定义示意，不是求解得到的医院布局；显式中心不由最大份额反推；现有部分交通连接仍借用位置邻接，须实地核验。,已生成
-F05,图表结果的来源追踪,figures/F05.pdf,manifests/frozen_inputs_and_code.json,参见 manifests/；共享包排除许可证、私钥、虚拟环境。,已生成
-F06,同一OD的流类路径比较,figures/F06.pdf,tables/F06_paths.csv,楼层在纵轴人工错开；距离是原始边长之和，线型标示推断连接。,已生成
-F07,小实例退化与非退化及枚举验证,figures/F07.pdf,tables/small_correctness.csv,A/C为公共网络，B/D为类网络；本图比较不同目标的最优值，不能据此直接算方法改善率。,已生成
-F08,超阈负载不能替代洁污共占,figures/F08.pdf,src/mf_hflp/evaluator.py,算术定义反例；不是医院实验观测，也不表示感染概率。,已生成
-F09,实际运行与验收流程,figures/F09.pdf,scripts/research.py,任何无可行解的配置保留失败记录，不进入效果评价。,已生成
-F10,需求筛选的完整评分与计算代价,figures/F10.pdf,tables/technical_sensitivity.csv; od_coverage.csv,6功能/9位置技术实例；完整评分统一重算。初次批次存在并行负载，时间仅供描述。,已生成
-F11,固定中心分配整理的配对结果,figures/F11.pdf,tables/polishing.csv,占用关系数不是物理房间数；中心、主目标和仿真映射的不变量另见审计。,已生成
-F12,网络与惩罚四配置的统一评分,figures/F12.pdf,tables/mechanism_ablation.csv,限时解保留Gap；单次求解无统计区间；日尺度惩罚不活跃时不能宣称惩罚有效。,已生成
-F13,惩罚权重的活跃范围与代价,figures/F13.pdf,tables/technical_sensitivity.csv,容量×0.02是刻意构造的技术压力条件，不是已校准医院容量。,已生成
-F14,同模型串行强化对照与原生轨迹,figures/F14.pdf,tables/efficiency_serial_repeats.csv; F14_native_trace.csv,左图第一轮原生回调；右图相同搜索种子3次计时重复，不是3个独立随机算法样本。,已生成
-F15,完整案例显式中心布局,figures/F15.pdf,results/layouts/*.json,展示中心位置，不代替房间面积分割或施工方案；historical_M0为旧解重新评价。,已生成
-F16,提前预约后续通道的时序反例,figures/F16.pdf,tables/F16_micro_trace.csv,两任务手工微例，实际运行产生时间段；资源容量1，先到先服务，不可抢占。,已生成
-F17,五情景配对效应：local_D − as_built,figures/F17.pdf,tables/simulation_paired.csv,每情景20个独立测试种子；种子成对bootstrap 10000次，95%逐项区间，非多重比较校正。,已生成
-F17_vs_A,五情景配对效应：local_D − local_A,figures/F17_vs_A.pdf,tables/simulation_paired.csv,每情景20个独立测试种子；种子成对bootstrap 10000次，95%逐项区间，非多重比较校正。,已生成
-F18,常态情景同种子运行分布,figures/F18.pdf,tables/simulation_runs.csv,连线连接相同任务列表；不把单个任务当成独立重复。,已生成
-F19,关键通道时段负载,figures/F19.pdf,tables/F19_heatmap.csv; results/runs/*trace.json.gz,同一组高负载通道；展示占用负载，不把它等同于洁污共占或感染风险。,已生成
-F20,静态负载代理与运行表现,figures/F20.pdf,tables/full_static_evaluation.csv; simulation_means.csv,若横坐标均为0，相关系数不可识别；不拟合回归线，不宣称代理具有预测效力。,已生成
-F21,需求、容量与停梯扰动的配对效应,figures/F21.pdf,tables/simulation_paired.csv,扰动条件各10种子，基准20种子；E1通行边停用后重新寻路。跨医院泛化未验证。,已生成
+F01,Scope of the study and levels of validation,figures/F01.pdf,results/frozen/config.json,The object of study is a reconstructed prototype; spatial safety and real operational usability require separate review.,generated
+F02,Research questions and evidence chain,figures/F02.pdf,tables/small_correctness.csv; mechanism_ablation.csv; simulation_paired.csv,"Zero penalty, performance degradation and non-convergence within the time limit are all retained as research results.",generated
+F03,Reconstructed floors and circulation network,figures/F03.pdf,data/simulation/layout.json; distance.json,Plan units are reconstructed coordinates; dashed lines are inferred connections and have not been verified on site.,generated
+F04,"Centres, occupancy shares and circulation edges are modelled separately",figures/F04.pdf,tests/test_research_protocol.py,"Definitional illustration, not a solved hospital layout; explicit centres are not back-inferred from the largest share; some existing circulation connections still borrow spatial adjacency and must be verified on site.",generated
+F05,Provenance tracking of figure results,figures/F05.pdf,manifests/frozen_inputs_and_code.json,"See manifests/; the shared package excludes licences, private keys and virtual environments.",generated
+F06,Path comparison of flow classes for the same OD,figures/F06.pdf,tables/F06_paths.csv,"Floors are manually offset on the vertical axis; the distance is the sum of the raw edge lengths, and the line style marks inferred connections.",generated
+F07,Degenerate and non-degenerate small instances with enumeration checks,figures/F07.pdf,tables/small_correctness.csv,"A/C use the public network, B/D use an analogous network; this figure compares optimal values of different objectives and must not be used directly to compute a method improvement rate.",generated
+F08,Over-threshold load cannot replace clean-dirty co-occupancy,figures/F08.pdf,src/mf_hflp/evaluator.py,"Counterexample to an arithmetic definition; not an observation from a hospital experiment, and not an infection probability.",generated
+F09,Execution and acceptance workflow,figures/F09.pdf,scripts/research.py,Any configuration without a feasible solution keeps its failure record and is not included in the effect evaluation.,generated
+F10,Complete score and computational cost of demand screening,figures/F10.pdf,tables/technical_sensitivity.csv; od_coverage.csv,"Technical instance with 6 functions / 9 locations; the complete score is recomputed uniformly. The first batch suffered parallel load, so the times are descriptive only.",generated
+F11,Paired results of polishing the fixed-centre assignments,figures/F11.pdf,tables/polishing.csv,"The number of occupancy relations is not a physical room count; the invariants of the centres, the main objective and the simulation mapping are documented in the audit.",generated
+F12,Unified score of the four network and penalty configurations,figures/F12.pdf,tables/mechanism_ablation.csv,Time-limited solutions retain the gap; a single solve has no statistical interval; when the day-scale penalty is inactive it must not be claimed to be effective.,generated
+F13,Active range and cost of the penalty weight,figures/F13.pdf,tables/technical_sensitivity.csv,"Capacity ×0.02 is a deliberately constructed technical stress condition, not a calibrated hospital capacity.",generated
+F14,Serial strengthening control on the same model and native traces,figures/F14.pdf,tables/efficiency_serial_repeats.csv; F14_native_trace.csv,"Left: first-round native callbacks; right: 3 timing repetitions with the same search seed, not 3 independent samples of a randomised algorithm.",generated
+F15,Explicit-centre layouts of the complete case,figures/F15.pdf,results/layouts/*.json,Shows centre positions only and does not replace room area subdivision or a construction plan; historical_M0 is the old solution re-evaluated.,generated
+F16,Timing counterexample for early booking of a downstream corridor,figures/F16.pdf,tables/F16_micro_trace.csv,"A hand-built micro example with two tasks, where the actual run produces the time intervals; resource capacity is 1, first-come-first-served and non-preemptive.",generated
+F17,Paired effects across the five scenarios: local_D − as_built,figures/F17.pdf,tables/simulation_paired.csv,"20 independent test seeds per scenario; 10000 paired bootstrap resamples over seeds, pointwise 95% intervals, without multiple-comparison correction.",generated
+F17_vs_A,Paired effects across the five scenarios: local_D − local_A,figures/F17_vs_A.pdf,tables/simulation_paired.csv,"20 independent test seeds per scenario; 10000 paired bootstrap resamples over seeds, pointwise 95% intervals, without multiple-comparison correction.",generated
+F18,Run distributions by seed in the baseline scenario,figures/F18.pdf,tables/simulation_runs.csv,Lines connect identical task lists; a single task is not treated as an independent repeat.,generated
+F19,Time-of-day load of the critical corridors,figures/F19.pdf,tables/F19_heatmap.csv; results/runs/*trace.json.gz,The same set of high-load corridors; the displayed occupancy load is not equated with clean-dirty co-occupancy or infection risk.,generated
+F20,Static load proxy against operational performance,figures/F20.pdf,tables/full_static_evaluation.csv; simulation_means.csv,If all values on the x-axis are 0 the correlation coefficient is not identifiable; no regression line is fitted and no predictive power of the proxy is claimed.,generated
+F21,"Paired effects of demand, capacity and elevator-outage perturbations",figures/F21.pdf,tables/simulation_paired.csv,10 seeds per perturbation condition and 20 baseline seeds; paths are recomputed after the E1 traversable edge is disabled. Cross-hospital generalisation is unverified.,generated

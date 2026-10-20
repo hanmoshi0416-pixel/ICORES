@@ -2,10 +2,10 @@ from __future__ import annotations
 
 FLOW_CLASSES = ("P", "S", "M", "W")
 FLOW_CLASS_NAMES = {
-    "P": "患者与访客流",
-    "S": "医护人员流",
-    "M": "清洁物资流",
-    "W": "污物与感染性废物流",
+    "P": "Patient and visitor flow",
+    "S": "Clinical and non-clinical staff flow",
+    "M": "Clean supply flow",
+    "W": "Waste and infectious waste flow",
 }
 FLOW_POLICY = {
     "P": "public",

@@ -1,135 +1,135 @@
 from pathlib import Path
 import json,csv,collections,statistics,hashlib
-ROOT=Path(__file__).resolve().parents[1];WORK=ROOT.parent;OUT=WORK/'空间布局实验重设计_20260929/全部补充实验分析'
+ROOT=Path(__file__).resolve().parents[1];WORK=ROOT.parent;OUT=WORK/'spatial_experiment_redesign_20260929/all_supplementary_experiments'
 def rd(n):return list(csv.DictReader((OUT/n).open(encoding='utf-8-sig')))
 def table(rs,cols):
  return '\n'.join(['|'+'|'.join(cols)+'|','|'+'|'.join(['---']*len(cols))+'|']+['|'+'|'.join(str(r.get(c,'')) for c in cols)+'|' for r in rs])
-failure_diagnosis=json.loads((OUT/'E10_失败诊断复核.json').read_text());
-r=json.loads((OUT/'补充实验完整性核验.json').read_text());h=json.loads((ROOT/'history_audit/summary.json').read_text())
-areas=rd('E07_面积可行性.csv');scale=rd('E09_规模与参考界限.csv');moves=rd('E11_调整数量约束.csv');stress=rd('E10_压力汇总.csv');fresh=rd('E08_从零生成.csv');failure=rd('E08_逐候选失败原因.csv');abl=rd('E03_同层消融配对.csv')
+failure_diagnosis=json.loads((OUT/'E10_failure_diagnostic_review.json').read_text());
+r=json.loads((OUT/'supplementary_completeness_check.json').read_text());h=json.loads((ROOT/'history_audit/summary.json').read_text())
+areas=rd('E07_area_feasibility.csv');scale=rd('E09_scale_and_reference_bounds.csv');moves=rd('E11_centre_change_limits.csv');stress=rd('E10_stress_summary.csv');fresh=rd('E08_from_scratch_generation.csv');failure=rd('E08_per_candidate_failure_reasons.csv');abl=rd('E03_same_floor_ablation_paired.csv')
 status=[]
 for e,name,size,notes in [
- ('E01','历史方案全库审计',str(h['layout_records'])+'条文件记录','重复文件、完整空间状态和实际运行中心输入分别去重；不可比文件单列'),
- ('E02','相同预算方法比较','96次','沿用上一轮完整正式结果'),
- ('E03','同层选组消融','12次','与上一轮同起点同种子的P1/B3配对'),
- ('E04','四起点敏感性','复用96次','沿用上一轮分层分析'),
- ('E05','空间—运行排序','10候选 / 1000验证','候选库与训练规则冻结'),
- ('E06','新任务独立测试','800次','已冻结选择后执行，保留不利结果'),
- ('E07','面积及中心自由度','42次','可行、证明不可行、未知分开记录'),
- ('E08','从零分配及诊断反馈','30次','实验完成不等于生成方法成功'),
- ('E09','规模与参考解','150次 / 30实例','另有10个6科室实例穷举核对'),
- ('E10','新压力机制','400次','含同种子无扰动对照与组合压力'),
- ('E11','中心调整数量限制','18次','原可选项也已执行；不作为真实施工费用')]:status.append(dict(编号=e,项目=name,规模=size,状态='已执行并复核',说明=notes))
-with (OUT/'E01-E11最终验收.csv').open('w',encoding='utf-8-sig',newline='') as f:
+ ('E01','Full-library audit of historical layouts',str(h['layout_records'])+' file records','Duplicate files, complete spatial states and actual operational centre inputs are deduplicated separately; non-comparable files are listed separately'),
+ ('E02','Method comparison at equal budget','96 runs','Reuses the complete formal results of the previous round'),
+ ('E03','Same-floor grouping ablation','12 runs','Paired against P1/B3 of the previous round with the same start point and seed'),
+ ('E04','Four-start-point sensitivity','Reuse 96 runs','Reuses the previous stratified analysis'),
+ ('E05','Spatial-operational ranking','10 candidates / 1000 validation','Candidate library and training rules are frozen'),
+ ('E06','Independent test on new tasks','800 runs','Executed after the selection was frozen, retaining unfavourable results'),
+ ('E07','Area and centre freedom','42 runs','Feasible, proven infeasible and unknown are recorded separately'),
+ ('E08','From-scratch assignment with diagnostic feedback','30 runs','Completing the experiment does not mean the generation method succeeded'),
+ ('E09','Scale and reference solutions','150 runs / 30 instances','Plus 10 six-department instances cross-checked by exhaustive enumeration'),
+ ('E10','New stress mechanisms','400 runs','Includes same-seed unperturbed controls and combined stress'),
+ ('E11','Limit on the number of centre changes','18 runs','The original unlimited option was also executed; not treated as real construction cost')]:status.append(dict(id=e,item=name,scale=size,status='Executed and reviewed',description=notes))
+with (OUT/'E01-E11_final_acceptance.csv').open('w',encoding='utf-8-sig',newline='') as f:
  w=csv.DictWriter(f,status[0]);w.writeheader();w.writerows(status)
 area_summary=[]
 for pct in [0,4,6,7,8,10,12]:
- row={'面积放宽':str(pct)+'%'}
- for m,cn in [('fixed','固定中心'),('free','释放中心')]:
+ row={'area_relaxation':str(pct)+'%'}
+ for m,cn in [('fixed','fixed_centre'),('free','released_centre')]:
   ss=collections.Counter(x['state'] for x in areas if int(x['area'])==pct and x['scope']==m)
-  row[cn]='；'.join({'feasible':'可行','proven_infeasible':'证明不可行','unknown_time_limit':'限时未知'}[k]+f' {v}/3' for k,v in ss.items())
+  row[cn]='; '.join({'feasible':'feasible','proven_infeasible':'proven infeasible','unknown_time_limit':'unknown at time limit'}[k]+f' {v}/3' for k,v in ss.items())
  area_summary.append(row)
 abrows=[]
 for base in ['P1','B3']:
  ss=[float(x['difference']) for x in abl if x['baseline']==base]
- abrows.append({'对照':base,'同层组较优':sum(x<0 for x in ss),'相同':sum(x==0 for x in ss),'同层组较差':sum(x>0 for x in ss),'平均目标差':round(statistics.mean(ss),3)})
+ abrows.append({'control':base,'same_floor_better':sum(x<0 for x in ss),'equal':sum(x==0 for x in ss),'same_floor_worse':sum(x>0 for x in ss),'mean_objective_diff':round(statistics.mean(ss),3)})
 fr=[]
-for m,cn in [('single','单次分配'),('multiple','多候选'),('diagnostic','诊断反馈')]:
+for m,cn in [('single','single assignment'),('multiple','multiple candidates'),('diagnostic','diagnostic feedback')]:
  ss=[x for x in fresh if x['method']==m];valid=[x for x in ss if x['valid']=='True']
- fr.append({'方法':cn,'完整可行':f'{len(valid)}/10','平均候选数':round(statistics.mean(int(x['candidates']) for x in ss),2),'已证明的楼层排除约束':sum(int(x['cuts']) for x in ss),'不同成功楼层分配':len({x['assignment_hash'] for x in valid})})
+ fr.append({'method':cn,'complete_feasible':f'{len(valid)}/10','mean_candidates':round(statistics.mean(int(x['candidates']) for x in ss),2),'proved_floor_exclusion_cuts':sum(int(x['cuts']) for x in ss),'distinct_successful_assignments':len({x['assignment_hash'] for x in valid})})
 sc=[]
 for n in [6,10,14]:
- ex=[x for x in scale if int(x['size'])==n and x['method']=='exact'];row={'科室数':n,'完整参考已证优':str(sum(x['reference_proved']=='True' for x in ex))+'/10'}
+ ex=[x for x in scale if int(x['size'])==n and x['method']=='exact'];row={'n_departments':n,'reference_proved_optimal':str(sum(x['reference_proved']=='True' for x in ex))+'/10'}
  for m in ['B1','B2','B3','P1']:
-  vals=[float(x['difference_pct']) for x in scale if int(x['size'])==n and x['method']==m];row[m+'平均差%']=round(statistics.mean(vals),3)
+  vals=[float(x['difference_pct']) for x in scale if int(x['size'])==n and x['method']==m];row[m+' mean diff %']=round(statistics.mean(vals),3)
  sc.append(row)
 mv=[]
 for cap in ['0','4','8','12','16','unlimited']:
  ss=[x for x in moves if x['cap']==cap]
- mv.append({'调整上限':'不限制' if cap=='unlimited' else cap,'平均空间目标':round(statistics.mean(float(x['objective']) for x in ss),3),'最低观测目标':min(float(x['objective']) for x in ss),'实际调整数':','.join(x['changed_centers'] for x in sorted(ss,key=lambda x:x['seed']))})
+ mv.append({'change_limit':'unlimited' if cap=='unlimited' else cap,'mean_spatial_objective':round(statistics.mean(float(x['objective']) for x in ss),3),'lowest_observed_objective':min(float(x['objective']) for x in ss),'actual_changes':','.join(x['changed_centers'] for x in sorted(ss,key=lambda x:x['seed']))})
 st=[]
 for rule in ['distance','linear']:
  for condition in ['control','demand_150','capacity_70','speed_80','combined']:
   base=next(x for x in stress if x['rule']==rule and x['setting']==condition and x['layout']=='M0')
   chosen=next(x for x in stress if x['rule']==rule and x['setting']==condition and x['layout']=='B1_other')
-  st.append({'路径':rule,'压力':condition,'新方案等待min':round(float(chosen['average_wait_min']),3),'较M0等待差min':round(float(chosen['average_wait_min'])-float(base['average_wait_min']),3),
-   '新方案配送准时%':round(float(chosen['delivery_on_time_all_generated_pct']),3),'较M0准时差pp':round(float(chosen['delivery_on_time_all_generated_pct'])-float(base['delivery_on_time_all_generated_pct']),3),'新方案失败任务数':chosen['failed_tasks']})
-text=f'''# E01—E11 全部实验执行与分析
+  st.append({'path':rule,'condition':condition,'new_wait_min':round(float(chosen['average_wait_min']),3),'wait_diff_vs_M0_min':round(float(chosen['average_wait_min'])-float(base['average_wait_min']),3),
+   'new_on_time_pct':round(float(chosen['delivery_on_time_all_generated_pct']),3),'on_time_diff_vs_M0_pp':round(float(chosen['delivery_on_time_all_generated_pct'])-float(base['delivery_on_time_all_generated_pct']),3),'new_failed_tasks':chosen['failed_tasks']})
+text=f'''# E01-E11 Full Execution and Analysis of All Experiments
 
-2026年9月29日。本报告补齐此前《空间布局实验重设计与已有数据分析》的E01—E11清单。上一轮96次空间比较、250次训练、1000次验证和800次独立测试全部保留。本轮新增272个超算作业，其中20个作业各含20次压力仿真；因此不能把272说成272次仿真，也不能把400次压力仿真再算成400个调度作业。
+29 September 2026. This report completes the E01-E11 checklist left open by the earlier "Redesign of Spatial Layout Experiments and Analysis of Existing Data". The previous round's 96 spatial comparisons, 250 training runs, 1000 validation runs and 800 independent tests are all retained. This round adds 272 HPC jobs, of which 20 jobs each contain 20 stress simulations; therefore 272 must not be described as 272 simulations, and the 400 stress simulations must not be counted again as 400 scheduling jobs.
 
-## 1. 逐项验收
+## 1. Item-by-item acceptance
 
-{table(status,['编号','项目','规模','状态','说明'])}
+{table(status,['id','item','scale','status','description'])}
 
-“已执行并复核”表示预定设置、原始结果和约束/指标检查齐全，不表示假设全部成立，也不表示限时求解证明了全局最优。必要条件直接排除的设置保留证明记录；没有为了数量重复运行已知矛盾的MILP。
+"Executed and reviewed" means that the planned settings, the raw results and the constraint/metric checks are complete. It does not mean that all assumptions hold, nor that the time-limited solves proved global optimality. Settings excluded directly by a necessary condition keep their proof records; no MILP known to be contradictory was re-run merely to increase the count.
 
-## 2. 历史方案不是独立样本库
+## 2. Historical layouts are not an independent sample library
 
-共登记{h['layout_records']}条布局相关文件记录，对应{h['unique_raw_files']}份不同原始文件；在共同的paper_manual邻接、业务锁定和8%面积情景下，{h['statuses']['valid']}条记录通过完整空间审计。去重后为{h['unique_valid_complete_states']}种完整空间状态、{h['unique_valid_operational_inputs']}种中心停靠输入。相同中心的不同面积分配在当前中心停靠仿真中不应重复算作独立布局证据。
+A total of {h['layout_records']} layout-related file records were registered, corresponding to {h['unique_raw_files']} distinct raw files. Under the common paper_manual adjacency, business locking and 8% area scenario, {h['statuses']['valid']} records passed the complete spatial audit. After deduplication there are {h['unique_valid_complete_states']} complete spatial states and {h['unique_valid_operational_inputs']} centre-docking inputs. Different area allocations over the same centres should not be counted again as independent layout evidence in the current centre-docking simulation.
 
-另有31条只含运行中心映射、88条小实例/不完整/不同规模记录，以及11条缺乏可读取完整空间状态的记录。7条不满足共同模型：其中3条来自12%面积情景，另外4条来自不同邻接设定；这表明它们不能直接混入8%主比较，不足以断言原实验本身无效。全部原文件快照、来源及SHA256均保存于 `hospital_spatial_hpc_20260929/history_audit/`。
+There are a further 31 records that contain only operational centre mappings, 88 small-instance/incomplete/different-scale records, and 11 records that lack a readable complete spatial state. Seven records do not satisfy the common model: three of them come from the 12% area scenario and the other four from different adjacency settings. This shows that they cannot be mixed directly into the 8% main comparison, and it is not sufficient to assert that the original experiments are invalid in themselves. Snapshots of all original files, their provenance and their SHA256 are stored in `hospital_spatial_hpc_20260929/history_audit/`.
 
-## 3. E03：同层组不是自动更好或更差
+## 3. E03: a same-floor group is not automatically better or worse
 
-差值定义为同层组目标减对照目标，负值才是改善。
+The difference is defined as the same-floor-group objective minus the control objective; only negative values are improvements.
 
-{table(abrows,['对照','同层组较优','相同','同层组较差','平均目标差'])}
+{table(abrows,['control','same_floor_better','equal','same_floor_worse','mean_objective_diff'])}
 
-每组6个可移动科室，4个共同起点、3个种子、600秒。第5层只有4个可移动科室，因此固定组大小使其不属于同层组候选范围；不能把这一消融解释为只改变了“跨层协同”一个因素。原P1对B3的负面证据继续有效，不应因某一消融结果较好就重写成普遍优势。
+Each group has 6 movable departments, 4 common start points, 3 seeds and 600 s. floor_5 has only 4 movable departments, so the fixed group size places it outside the range of same-floor-group candidates. This ablation must not be interpreted as having changed the single factor "cross-floor synergy". The original negative evidence for P1 against B3 remains valid and must not be rewritten into a general advantage merely because one ablation result happens to look better.
 
-## 4. E07：重新解释面积余量
+## 4. E07: reinterpreting the area margin
 
-{table(area_summary,['面积放宽','固定中心','释放中心'])}
+{table(area_summary,['area_relaxation','fixed_centre','released_centre'])}
 
-这是固定历史楼层归属下的完整面积、邻接、中心与业务约束可行性检查。释放中心档的目标没有被最小化，不能把其可行解的距离目标与主实验最优观测值作算法优劣比较。0%和4%已违反至少一层的总面积必要条件；其三种种子记录不是三份独立统计证据。最低可行测试档也不等于连续面积参数上的精确最小值。
+This is a complete area, adjacency, centre and business feasibility check under the fixed historical floor assignment. The objective of the released-centre condition is not minimised, so the distance objective of its feasible solutions must not be compared against the best observed value of the main experiment as a comparison of algorithmic quality. 0% and 4% already violate the total-area necessary condition of at least one floor; their three seed records are not three independent pieces of statistical evidence. The lowest feasible tested level is also not the exact minimum over a continuous area parameter.
 
-## 5. E08：从零生成是否成立
+## 5. E08: does from-scratch generation hold?
 
-{table(fr,['方法','完整可行','平均候选数','已证明的楼层排除约束','不同成功楼层分配'])}
+{table(fr,['method','complete_feasible','mean_candidates','proved_floor_exclusion_cuts','distinct_successful_assignments'])}
 
-本实验没有导入历史楼层分配。两种多候选方法均最多5个候选；诊断组仅在独立层内可行性MILP证明不可行后，排除对应楼层科室组合。超时不产生不可行排除约束。本轮合计检验{len(failure)}个候选，失败状态汇总为{'；'.join('第'+key[0]+'层，'+('证明不可行' if key[1]=='floor_Infeasible' else key[1])+'：'+str(n)+'个' for key,n in collections.Counter((x['failure_floor'],x['status']) for x in failure).items())}。完整失败记录见 `E08_逐候选失败原因.csv`，每一候选的上层分配、下层状态和日志也保留。
+This experiment imports no historical floor assignment. Both multiple-candidate methods use at most 5 candidates; the diagnostic group excludes a floor-department combination only after an independent within-floor feasibility MILP has proven it infeasible. A time-out produces no infeasibility exclusion constraint. This round examined {len(failure)} candidates in total, and the failure states are summarised as {'; '.join('Floor '+key[0]+', '+('proven infeasible' if key[1]=='floor_Infeasible' else key[1])+': '+str(n) for key,n in collections.Counter((x['failure_floor'],x['status']) for x in failure).items())}. The complete failure records are in `E08_per_candidate_failure_reasons.csv`, which also retains the upper-level assignment, the lower-level state and the log of every candidate.
 
-若以上可行率不足以支撑从零生成，论文必须保留“既有楼层归属下的空间优化”边界，不能将上层有解当成整院布局有解。该实验回答的是当前实现和预算下的实际能力；既不证明问题全局不可行，也不保证延长预算就能成功。
+If the feasible rates above are insufficient to support from-scratch generation, the paper must retain the boundary "spatial optimisation under an existing floor assignment" and must not treat a solution at the upper level as a solution for the hospital-wide layout. This experiment answers what the current implementation achieves under the current budget; it neither proves that the problem is globally infeasible nor guarantees that a longer budget would succeed.
 
-## 6. E09：小规模参考解和界限
+## 6. E09: small-scale reference solutions and bounds
 
-以下差异相对完整固定楼层MILP在120秒内获得的参考可行解；四个方法各60秒。负值意味着某方法优于限时参考解，参考尚未证优时这是允许的。
+The differences below are relative to the reference feasible solution obtained by the complete fixed-floor MILP within 120 s; each of the four methods gets 60 s. A negative value means that a method beats the time-limited reference solution, which is allowed as long as the reference is not yet proved optimal.
 
-{table(sc,['科室数','完整参考已证优','B1平均差%','B2平均差%','B3平均差%','P1平均差%'])}
+{table(sc,['n_departments','reference_proved_optimal','B1_mean_diff_pct','B2_mean_diff_pct','B3_mean_diff_pct','P1_mean_diff_pct'])}
 
-30例中共有{r['E09_proved']}例参考被证明最优；其余必须报告有效界限与参考可行解，不能标成最优差距。另对全部10个6科室实例枚举合法中心配置，独立核对MILP参考结果，见 `E09_六科室穷举独立核对.csv`。这些是构造的完整小医院模型，保留固定楼层、中心锁定、面积和邻接要求，但不包含真实医院的全部复杂性，不是额外30家真实医院。
+Of the 30 instances, {r['E09_proved']} references are proved optimal; for the rest the valid bound and the reference feasible solution must be reported and must not be labelled as an optimality gap. In addition, all 10 six-department instances enumerate the legal centre configurations to independently cross-check the MILP reference results, see `E09_six_department_exhaustive_crosscheck.csv`. These are constructed complete small-hospital models that retain the fixed floors, centre locking, area and adjacency requirements but do not include the full complexity of a real hospital; they are not 30 additional real hospitals.
 
-## 7. E10：固定方案在新压力下的表现
+## 7. E10: how the fixed layouts perform under new stress
 
-保留上一轮选择的4个布局，不重选，不重训先验。以下摘录上一轮服务规则选中的B1_other与M0，其他布局全部结果也在表中。
+The four layouts selected in the previous round are retained, without re-selection and without retraining the priors. The table below extracts B1_other and M0, which were selected by the service rule of the previous round; results for all other layouts are included in the table as well.
 
-{table(st,['路径','压力','新方案等待min','较M0等待差min','新方案配送准时%','较M0准时差pp','新方案失败任务数'])}
+{table(st,['path','condition','new_wait_min','wait_diff_vs_M0_min','new_on_time_pct','on_time_diff_vs_M0_pp','new_failed_tasks'])}
 
-control为无扰动；demand_150为需求1.5倍；capacity_70为并发容量0.7倍；speed_80为速度0.8倍；combined同时施加三项。每条件10个新种子，任务哈希在所有布局和路径规则间配对一致。共400次仿真中失败任务总数为{r['stress_failed_tasks']}；已完成事件的容量与权限检查全部通过。失败任务不能从准时率分母中删除。
+control is unperturbed; demand_150 is 1.5 times the demand; capacity_70 is 0.7 times the concurrent capacity; speed_80 is 0.8 times the speed; combined applies all three at once. Each condition uses 10 new seeds, and the task hashes are paired consistently across all layouts and path rules. Across the 400 simulations the total number of failed tasks is {r['stress_failed_tasks']}; the capacity and permission checks of all completed events pass. Failed tasks must not be removed from the denominator of the on-time rate.
 
-进一步重建预定路径后，{failure_diagnosis['counts'].get('planned_path_individual_capacity_infeasible',0)}个失败任务的路径包含容量小于单任务载荷的边；这种路径即使无人排队也不能运送该任务。另有{failure_diagnosis['counts'].get('queue_or_service_delayed_past_horizon',0)}个任务的路径容量可单独容纳且无排队时能在截止前结束，实际却因排队或服务延后超过仿真截止。完整分类见 `E10_失败原因分类.csv`。前一类证明所选路径不可执行，不证明所有备选路径都不可执行；当前路由只过滤权限而没有按单任务载荷过滤边容量，这一局限必须保留，不能把全部失败归咎于拥堵。
+After the planned paths were reconstructed, {failure_diagnosis['counts'].get('planned_path_individual_capacity_infeasible',0)} of the failed tasks have paths containing edges whose capacity is below the payload of a single task; such a path cannot carry the task even when nobody queues. A further {failure_diagnosis['counts'].get('queue_or_service_delayed_past_horizon',0)} tasks have paths that can accommodate them individually and would finish before the deadline without queueing, yet in practice ran past the simulation horizon because of queueing or service delay. The complete classification is in `E10_failure_reason_classes.csv`. The first class proves that the selected path is not executable; it does not prove that all alternative paths are not executable. The current routing filters permissions only and does not filter edge capacity by single-task payload, and this limitation must be retained: the failures must not all be attributed to congestion.
 
-配对区间按10个种子重抽10000次，属于逐项描述性95%区间，没有同时置信保证；本轮不依显著性重新选择布局。等待/急诊时间条件于完成任务，必须结合失败数和全生成任务准时率解释。P95是各次仿真的分位数再作平均，不能说成合并全部任务的总体P95。
+The paired intervals resample 10000 times over the 10 seeds; they are pointwise descriptive 95% intervals with no simultaneous confidence guarantee, and this round does not re-select layouts on the basis of significance. Waiting and emergency times are conditional on completed tasks and must be interpreted together with the failure counts and the on-time rate over all generated tasks. P95 is the per-simulation quantile averaged afterwards; it must not be described as the overall P95 pooled over all tasks.
 
-## 8. E11：调整数量与空间收益
+## 8. E11: number of changes versus spatial benefit
 
-{table(mv,['调整上限','平均空间目标','最低观测目标','实际调整数'])}
+{table(mv,['change_limit','mean_spatial_objective','lowest_observed_objective','actual_changes'])}
 
-三次结果来自固定B3程序及201—203种子，时间均为600秒；上限约束按全院中心相对历史起点的变化数计算。限时搜索的曲线不必单调，不能删除“允许改动更多却没找到更好解”的点。零调整也允许面积份额重新分配，但中心距离目标不应变化。中心数不等于改造费用。
+The three results come from the fixed B3 program and seeds 201-203, each with a time limit of 600 s; the cap counts the hospital-wide centre changes relative to the historical start point. The curve of a time-limited search need not be monotone, and the point at which "more changes were allowed but no better solution was found" must not be deleted. Zero changes still allow the area shares to be reallocated, but the centre-distance objective should not change. The number of centres is not the renovation cost.
 
-## 9. 图表、代码及复现入口
+## 9. Figures, code and reproduction entry points
 
-新增F07—F12共6组图，均提供SVG、PDF、PNG；加上上一轮12组，共18组。中文为微软雅黑，SVG使用字形路径，PDF嵌入字体。CSV保留每个实例/种子和全部不利结果。
+Six new figure groups F07-F12 were added, each supplied as SVG, PDF and PNG; together with the 12 groups of the previous round there are 18 groups. The text is set in Microsoft YaHei, the SVG uses glyph outlines and the PDF embeds the font. The CSVs retain every instance/seed and all unfavourable results.
 
-- 运行与参数说明：`hospital_spatial_hpc_20260929/completion_suite/README.md`
-- 冻结协议与哈希：同目录 `protocol.json`
-- 原始补充结果：`hospital_spatial_hpc_20260929/completion_results/`
-- 原始计算日志：`hospital_spatial_hpc_20260929/logs/completion_63083793_*.out/.err`
-- 完整复核与源文件哈希：本目录 `补充实验完整性核验.json`
+- Run and parameter documentation: `hospital_spatial_hpc_20260929/completion_suite/README.md`
+- Frozen protocol and hashes: `protocol.json` in the same directory
+- Raw supplementary results: `hospital_spatial_hpc_20260929/completion_results/`
+- Raw computation logs: `hospital_spatial_hpc_20260929/logs/completion_63083793_*.out/.err`
+- Full recheck and source-file hashes: `supplementary_completeness_check.json` in this directory
 
-本轮补齐的是已列实验，不是把论文所有论断自动判为成立。论文需据正负证据修改贡献、适用范围和结论；当前交付没有覆盖原论文正文。
+What this round completes is the listed set of experiments; it does not automatically certify every claim of the paper as valid. The paper must revise its contributions, scope and conclusions on the basis of the positive and negative evidence; the current delivery does not cover the main text of the original paper.
 '''
-(OUT/'全部实验结果与论文使用说明.md').write_text(text)
-(WORK/'空间布局实验重设计_20260929/实验规划_全部执行后.csv').write_text((OUT/'E01-E11最终验收.csv').read_text(encoding='utf-8-sig'),encoding='utf-8-sig')
+(OUT/'all_experiment_results_and_paper_usage.md').write_text(text)
+(WORK/'spatial_experiment_redesign_20260929/experiment_plan_after_all_runs.csv').write_text((OUT/'E01-E11_final_acceptance.csv').read_text(encoding='utf-8-sig'),encoding='utf-8-sig')
 print('Saved final experiment report and E01-E11 ledger')

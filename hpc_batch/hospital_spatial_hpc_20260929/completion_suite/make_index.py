@@ -1,49 +1,49 @@
 from pathlib import Path
 import json,csv
-ROOT=Path(__file__).resolve().parents[1];WORK=ROOT.parent;AN=WORK/'空间布局实验重设计_20260929/全部补充实验分析'
-r=json.loads((AN/'补充实验完整性核验.json').read_text());a=json.loads((AN/'作业与资源核验.json').read_text());assert r['complete'] and a['all_completed']
+ROOT=Path(__file__).resolve().parents[1];WORK=ROOT.parent;AN=WORK/'spatial_experiment_redesign_20260929/all_supplementary_experiments'
+r=json.loads((AN/'supplementary_completeness_check.json').read_text());a=json.loads((AN/'job_and_resource_check.json').read_text());assert r['complete'] and a['all_completed']
 h=json.loads((ROOT/'history_audit/summary.json').read_text());x=r['E08']
-t=f'''# 医院空间布局：E01—E11全部实验交付
+t=f'''# Hospital Spatial Layout: Full E01-E11 Experiment Delivery
 
-2026年9月29日。此前列出的E01—E11均已按预定设置执行并复核，原可选E11也已补做。**实验完成不等于所有假设成立**，尤其是从零生成尚未成功，不能因此宣称论文方法已经全部成熟。
+2026-09-29. Every E01-E11 item listed previously has been executed and reviewed under the preset settings, and the previously optional E11 has also been completed. **Experiment completion does not mean that every hypothesis holds**, especially since from-scratch generation has not yet succeeded, so the paper method cannot be claimed to be fully mature.
 
-## 先看这些文件
+## Read These Files First
 
-1. [全部实验结果与论文使用说明](空间布局实验重设计_20260929/全部补充实验分析/全部实验结果与论文使用说明.md)：逐项结果、负面发现、论文可采用的表述与边界。
-2. [E01—E11最终验收表](空间布局实验重设计_20260929/全部补充实验分析/E01-E11最终验收.csv)：对应最初清单，不再只列待办。
-3. [补充实验操作与复现指南](hospital_spatial_hpc_20260929/completion_suite/README.md)：环境、输入、运行命令、输出含义和验收方式。
-4. [上一轮空间主比较](空间布局实验重设计_20260929/正式实验分析/正式实验结果与论文表述.md)与[上一轮独立运行测试](空间布局实验重设计_20260929/运行筛选分析/运行筛选与留出测试说明.md)：已有证据保持不变。
+1. [All experiment results and paper usage notes](spatial_experiment_redesign_20260929/all_supplementary_experiments/all_experiment_results_and_paper_usage.md): per-item results, negative findings, the wording the paper may adopt, and the boundaries.
+2. [E01-E11 final acceptance table](spatial_experiment_redesign_20260929/all_supplementary_experiments/E01-E11_final_acceptance.csv): corresponds to the original list and no longer lists only pending items.
+3. [Supplementary experiment operation and reproduction guide](hospital_spatial_hpc_20260929/completion_suite/README.md): environment, inputs, run commands, meaning of the outputs, and the acceptance procedure.
+4. [Previous round of main spatial comparison](spatial_experiment_redesign_20260929/formal_experiments/formal_results_and_paper_wording.md) and [previous independent run test](spatial_experiment_redesign_20260929/run_screening_analysis/run_screening_and_holdout_test_notes.md): the existing evidence stays unchanged.
 
-## 完成规模
+## Scale of Completion
 
-- 上一轮96次空间对比、250次负载训练、1000次验证、800次独立测试。
-- 本轮12次同层消融、42次面积可行性、30次从零生成、150次小实例求解、18次调整数量约束，共252条空间实验记录。
-- 本轮另有400次新压力仿真，分20个作业。
-- 历史{h['layout_records']}条布局相关文件记录统一审计，保存{h['unique_raw_files']}份不同文件快照。
-- 新增主数组63083793的272个作业全部COMPLETED、退出码0:0；实际分配核时约{a['allocated_cpu_hours']:.3f}，不是收费金额。作业和原始日志均保存。
+- Previous round: 96 spatial comparisons, 250 workload training runs, 1000 validation runs, 800 independent test runs.
+- This round: 12 same-floor ablations, 42 area feasibility runs, 30 from-scratch generations, 150 small-instance solves, 18 adjusted count constraints, giving 252 spatial experiment records in total.
+- This round also adds 400 new stress simulations, split over 20 jobs.
+- A unified audit of {h['layout_records']} historical layout-related file records, keeping {h['unique_raw_files']} snapshots of distinct files.
+- All 272 newly added jobs on the main array 63083793 are COMPLETED with exit code 0:0; the actually allocated CPU time is about {a['allocated_cpu_hours']:.3f}, which is not a billing amount. Both the jobs and the raw logs are kept.
 
-累计有效运行仿真2450次（训练250、验证1000、独立测试800、新压力400）。早期急诊汇总错误的作废批次仍单独保留，不计入以上数量。空间记录包括必要条件直接证明不可行的设置，不能把每条记录都宣传为求解器生成了一份完整布局。
+Cumulatively 2450 valid run simulations (250 training, 1000 validation, 800 independent test, 400 new stress). The voided batch affected by the earlier incorrect emergency summary is still kept separately and is not counted in the figures above. The spatial records include settings that a necessary condition directly proved infeasible, so not every record can be advertised as the solver having produced a complete layout.
 
-## 关键结论与限制
+## Key Conclusions and Limitations
 
-1. 上轮经筛选并独立检验的布局目标为12343，相对历史13670改善9.707%；不等于全局最优。新压力实验没有事后重新选择该布局。
-2. 固定旧中心时，6%、7%面积放宽不可行；释放中心后，两档均获得完整可行解。已测试档位中6%可行，但未证明6%为连续参数上的最小值。
-3. 从零生成三组各10次，目前完整可行数分别为{x['single']['feasible']}/10、{x['multiple']['feasible']}/10、{x['diagnostic']['feasible']}/10。全部110个候选的失败位置为第4层；不能将上层分配有解写成完整布局有解。
-4. 30个小实例中，{r['E09_proved']}个完整固定楼层参考已证最优，其余保留限时参考和界限；10个最小实例另做穷举校验。
-5. 压力仿真的535280个任务实例中有14025个未完成；其中3128个的预定路径包含无法承载该单任务的边。已保存全部失败并区分原因，不能宣布所有压力下都稳健。共同通道占用代理不是感染风险，调整中心数不是施工费用。
+1. The layout objective screened and independently tested in the previous round is 12343, an improvement of 9.707% over the historical 13670; this is not a global optimum. The new stress experiments did not re-select this layout after the fact.
+2. With the old centres fixed, the 6% and 7% area relaxations are infeasible; once the centres are released, both levels obtain a complete feasible solution. Among the tested levels 6% is feasible, but 6% has not been proved to be the minimum over the continuous parameter.
+3. The three from-scratch generation groups each ran 10 times, and the current complete-feasible counts are {x['single']['feasible']}/10, {x['multiple']['feasible']}/10, and {x['diagnostic']['feasible']}/10 respectively. All 110 candidates fail at floor_4; a feasible upper-floor assignment must not be written up as a feasible complete layout.
+4. Of the 30 small instances, {r['E09_proved']} complete fixed-floor references are proved optimal and the rest retain time-limited references and bounds; the 10 smallest instances additionally received an exhaustive cross-check.
+5. Of the 535280 task instances in the stress simulation, 14025 did not complete; among them 3128 have a scheduled route that contains an edge unable to carry that single task. All failures are saved and classified by cause, so robustness under all stress conditions cannot be declared. The shared-corridor occupancy proxy is not infection risk, and adjusting the number of centres is not construction cost.
 
-## 代码、原始数据、图表
+## Code, Raw Data, and Figures
 
-主代码与原始证据在 `hospital_spatial_hpc_20260929/`。新增原始空间与仿真记录在 `completion_results/`，历史快照在 `history_audit/`，冻结协议与程序在 `completion_suite/`。各解均可从原始JSON重算目标和约束；每种设置都有运行日志或明确的必要条件证明。
+The main code and the raw evidence are in `hospital_spatial_hpc_20260929/`. The newly added raw spatial and simulation records are in `completion_results/`, the historical snapshots in `history_audit/`, and the frozen protocol and programs in `completion_suite/`. The objective and the constraints of every solution can be recomputed from the raw JSON; every setting has either a run log or an explicit necessary-condition proof.
 
-研究图累计18组，每组SVG、矢量PDF、PNG：上一轮12组，本轮F07—F12六组。中文使用微软雅黑，SVG转字形路径、PDF嵌入字体。统计图对应完整CSV，五层建筑图沿用原建筑绘图代码。
+There are 18 research figure sets in total, each with SVG, vector PDF, and PNG: 12 from the previous round and six new ones, F07-F12. The font is Microsoft YaHei, with SVG converted to glyph paths and the font embedded in the PDF. The statistical figures correspond to complete CSVs, and the five-floor building drawings reuse the original building drawing code.
 
-新完整包为 `医院空间布局_E01-E11全部实验_20260929.zip`；旧45MB交付包仅对应上一阶段，不是当前最终实验包。最初计划和阶段性报告保留作为历史记录，以本说明及最终验收表为当前状态。
+The new complete package is `hospital_spatial_layout_E01-E11_full_experiment_20260929.zip`; the old 45MB delivery package corresponds only to the previous stage and is not the current final experiment package. The original plan and the stage reports are kept as historical records; this note and the final acceptance table are the current state.
 
-本轮交付全部已列实验及数据分析，未直接覆盖原论文正文，也不把未成功的方法写成既成成果。应据这些证据更新论文的创新点、适用范围和结论。
+This delivery covers all listed experiments and the data analysis. It does not directly overwrite the main text of the original paper, and it does not present unsuccessful methods as accomplished results. The contributions, the scope of applicability, and the conclusions of the paper should be updated on the basis of this evidence.
 '''
-(WORK/'全部实验交付说明_20260929.md').write_text(t)
+(WORK/'all_experiments_delivery_notes_20260929.md').write_text(t)
 p=ROOT/'README.md';text=p.read_text()
-notice='> **最新完整补跑：E01—E11已执行。请先看同包顶层《全部实验交付说明_20260929.md》和 `completion_suite/README.md`。下文主要保留上一批空间与运行评价的操作记录。**\n\n'
+notice='> **Latest complete re-run: E01-E11 have been executed. Please read `all_experiments_delivery_notes_20260929.md` at the top level of the same package and `completion_suite/README.md` first. The text below mainly keeps the operational record of the previous batch of spatial and operational evaluations.**\n\n'
 if notice not in text:p.write_text(notice+text)
 print('Saved latest delivery index')

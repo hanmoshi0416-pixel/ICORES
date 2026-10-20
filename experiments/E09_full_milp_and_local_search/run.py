@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""E09 - Complete-model MILP, local search and fixed-centre polishing (完整MILP、局部搜索与固定中心整理)
+"""E09 - Complete-model MILP, local search and fixed-centre polishing
 
 Paper:  Section 4; Suppl. Table A.1 (row: search configurations, full/local); Section 5.2
-Thesis: 表4-1 逐层求解; 表4-3 统一预算搜索配置; 表5-2 中心调整; 表7-6 负载系数敏感性 (部分)
+Evidence: tables/solver_results.csv, tables/polishing.csv, tables/local_A_trace.csv .. tables/local_D_trace.csv, tables/technical_sensitivity.csv
 Engine: scripts/research.py full|polish, scripts/local_search.py
 """
 import sys

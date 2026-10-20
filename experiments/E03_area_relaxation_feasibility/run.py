@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""E03 - Area-relaxation feasibility sweep (面积放宽可行性扫描)
+"""E03 - Area-relaxation feasibility sweep
 
 Paper:  Suppl. Table A.6 (tab:app-feas); Section 4.4 (sec:feas)
-Thesis: 表5-4 固定楼层归属下的面积可行性 (0/4/6/7/8/10/12%, 每档3次重复, 共42次)
+Evidence: E07_area_feasibility.csv, hpc_batch/spatial_experiment_redesign_20260929/hpc_run/floor_total_area_necessary_condition.csv
 Engine: scripts/area_sensitivity.py (reproducible batch) and completion_suite/protocol.json job group E07 (cluster batch)
 """
 import sys

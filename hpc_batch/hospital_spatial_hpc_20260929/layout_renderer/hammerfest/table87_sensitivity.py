@@ -444,29 +444,29 @@ def _write_markdown_summary(
     completed = sum(row["experiment_state"] == "completed" for row in rows)
     feasible = sum(bool(row["stage2_feasible_complete"]) for row in rows)
     lines = [
-        "# Case 1-6 面积可行性与目标敏感性 - 自动汇总",
+        "# Case 1-6 Area Feasibility and Objective Sensitivity - Automated Summary",
         "",
-        f"更新时间：{timestamp()}",
+        f"Updated: {timestamp()}",
         "",
-        f"实验进度：{completed}/{len(rows)} 个单元已结束；其中 {feasible} 个得到完整 Stage 2 布局。",
+        f"Experiment progress: {completed}/{len(rows)} cells have finished; {feasible} of them produced a complete Stage 2 layout.",
         "",
-        "## 固定实验协议",
+        "## Fixed Experimental Protocol",
         "",
-        "- Stage 1：`source=solve`、`formulation=floor`（不是直接套用论文 Appendix B）。",
-        "- Stage 2：仅沿用论文 Table 8.7 的 Approach 3 求解顺序，即 `F1→F2→F3→F4→F5→重跑F1→重跑F2`。",
-        "- 面积组：5%、6%、7%、8.6%。6%和7%是将论文表述解释为增加1-2个百分点后设置的敏感性点；**8.6% 是工程校准，不是论文参数**。",
-        "- 论文基准：Table 8.7，PDF 物理第112页／论文第94页。",
-        "- 因为本实验重新求解 Stage 1，目标值和楼层分配不必与论文相同；下表差值是实验结果减论文值。",
-        "- Stage 2 的距离、邻接、几何和求解器均为重建；只有求解顺序沿用论文，因此目标差异不能归因于面积参数这一项。",
+        "- Stage 1: `source=solve`, `formulation=floor` (not a direct reuse of the paper Appendix B).",
+        "- Stage 2: only the solve order of Approach 3 in the paper Table 8.7 is reused, namely `F1->F2->F3->F4->F5->rerun F1->rerun F2`.",
+        "- Area groups: 5%, 6%, 7%, 8.6%. 6% and 7% are sensitivity points obtained by reading the paper wording as an increase of 1-2 percentage points; **8.6% is an engineering calibration, not a paper parameter**.",
+        "- Paper reference: Table 8.7, physical PDF page 112 / thesis page 94.",
+        "- Because this experiment re-solves Stage 1, the objective values and floor assignments need not match the paper; the differences below are the experiment result minus the paper value.",
+        "- The Stage 2 distances, adjacency, geometry, and solver stack are all reconstructed; only the solve order is taken from the paper, so the objective differences cannot be attributed to the area parameter alone.",
         "",
-        "## 逐实验对照",
+        "## Per-Experiment Comparison",
         "",
-        "| Case | 面积 | 角色 | S1可行 | S1目标/论文/差值 | S1异层数 | S2布局可行 | S2目标/论文/差值 | Approach 3步骤 | 状态 |",
+        "| Case | Area | Role | S1 feasible | S1 objective/paper/difference | S1 moved departments | S2 layout feasible | S2 objective/paper/difference | Approach 3 steps | status |",
         "|---:|---:|---|:---:|---:|---:|:---:|---:|---|---|",
     ]
     for row in rows:
-        role = "工程校准" if row["engineering_calibration"] else (
-            "论文基础" if math.isclose(row["area_increase_pct"], 5.0) else "敏感性"
+        role = "engineering calibration" if row["engineering_calibration"] else (
+            "paper base" if math.isclose(row["area_increase_pct"], 5.0) else "sensitivity"
         )
         s1_triplet = "/".join(
             [
@@ -484,26 +484,26 @@ def _write_markdown_summary(
         )
         lines.append(
             f"| {row['case_instance']} | {row['area_increase_pct']:.1f}% | {role} | "
-            f"{'是' if row['stage1_feasible'] else '否'} | {s1_triplet} | "
+            f"{'yes' if row['stage1_feasible'] else 'no'} | {s1_triplet} | "
             f"{_display(row['stage1_assignment_different_floor_count'])} | "
-            f"{'是' if row['stage2_feasible_complete'] else '否'} | {s2_triplet} | "
+            f"{'yes' if row['stage2_feasible_complete'] else 'no'} | {s2_triplet} | "
             f"{row['approach3_sequence_state']} | {row['result_class']} |"
         )
 
-    lines.extend(["", "## 按面积汇总", ""])
+    lines.extend(["", "## Summary by Area", ""])
     for area in protocol["areas_pct"]:
         subset = [row for row in rows if math.isclose(row["area_increase_pct"], area)]
         done = sum(row["experiment_state"] == "completed" for row in subset)
         s1_ok = sum(bool(row["stage1_feasible"]) for row in subset)
         s2_layout_ok = sum(bool(row["stage2_feasible_complete"]) for row in subset)
         s2_protocol_ok = sum(bool(row["experiment_complete"]) for row in subset)
-        label = "（工程校准）" if math.isclose(area, 8.6) else ""
+        label = " (engineering calibration)" if math.isclose(area, 8.6) else ""
         lines.append(
-            f"- {area:.1f}%{label}：完成 {done}/6，Stage 1 可行 {s1_ok}/6，"
-            f"Stage 2布局可行 {s2_layout_ok}/6，7步协议完整 {s2_protocol_ok}/6。"
+            f"- {area:.1f}%{label}: completed {done}/6, Stage 1 feasible {s1_ok}/6, "
+            f"Stage 2 layout feasible {s2_layout_ok}/6, complete 7-step protocol {s2_protocol_ok}/6."
         )
 
-    lines.extend(["", "## 完成后自动生成的差异结论", ""])
+    lines.extend(["", "## Difference Conclusions Generated Automatically on Completion", ""])
     for case_instance in range(1, 7):
         subset = [row for row in rows if row["case_instance"] == case_instance]
         feasible_rows = [
@@ -514,29 +514,29 @@ def _write_markdown_summary(
         if feasible_rows:
             best = min(feasible_rows, key=lambda row: row["stage2_objective"])
             lines.append(
-                f"- Case {case_instance}：当前最低完整 Stage 2 目标为 "
-                f"{_display(best['stage2_objective'])}（{best['area_increase_pct']:.1f}%），"
-                f"相对论文差 {_display(best['stage2_delta_vs_paper'])}；"
-                f"该组 Stage 1 有 {_display(best['stage1_assignment_different_floor_count'])} 个科室与 Appendix B 异层。"
+                f"- Case {case_instance}: the lowest complete Stage 2 objective so far is "
+                f"{_display(best['stage2_objective'])} ({best['area_increase_pct']:.1f}%), "
+                f"a difference of {_display(best['stage2_delta_vs_paper'])} against the paper; "
+                f"in this group Stage 1 has {_display(best['stage1_assignment_different_floor_count'])} departments on a different floor than in Appendix B."
             )
         elif subset and all(row["experiment_state"] == "completed" for row in subset):
             lines.append(
-                f"- Case {case_instance}：{len(subset)}个面积组均已结束，但没有得到完整的7步 Approach 3结果。"
+                f"- Case {case_instance}: all {len(subset)} area groups have finished, but no complete 7-step Approach 3 result was obtained."
             )
         else:
-            lines.append(f"- Case {case_instance}：尚未完成全部面积组，暂不下数值结论。")
+            lines.append(f"- Case {case_instance}: not all area groups have finished yet, so no numerical conclusion is drawn for now.")
 
     lines.extend(
         [
             "",
-            "## 解释边界",
+            "## Interpretation Boundaries",
             "",
-            "- `NA` 表示尚未运行、Stage 1 未通过，或 Stage 2 没有完整可行解；不能把它解释为目标值为0。",
-            "- 6%和7%是把论文所述调整1-2%解释为在5%基础上增加1-2个百分点后设置的敏感性点；论文没有公开六个Case各自的精确调整值。",
-            "- `valid_prefix_incomplete` 表示 Approach 3 顺序正确，但在中途因无完整 incumbent 而停止。",
-            "- `exact_calls_with_failed_step` 表示7次调用都发生了，但至少一次没有得到可用incumbent，不能算完整复现。",
-            "- Case 2/4/6 的“No locks”仅关闭论文 Table 8.3 的附加楼层与规格约束；基础入口/中庭锚点仍按数据模型保留。",
-            "- 该文件在每个实验结束后都会重写，因此作业中断时也能看到已完成部分。",
+            "- `NA` means not yet run, Stage 1 not passed, or Stage 2 without a complete feasible solution; it cannot be read as an objective value of 0.",
+            "- 6% and 7% are sensitivity points obtained by reading the stated 1-2% adjustment as a 1-2 percentage point increase on top of 5%; the paper does not publish the exact adjustment value for each of the six cases.",
+            "- `valid_prefix_incomplete` means the Approach 3 order was correct, but the run stopped midway because no complete incumbent was available.",
+            "- `exact_calls_with_failed_step` means all 7 calls took place, but at least one produced no usable incumbent, so it does not count as a complete reproduction.",
+            '- The "No locks" setting of Case 2/4/6 only disables the additional floor and specification constraints of the paper Table 8.3; the base entrance and atrium anchors are still retained as required by the data model.',
+            "- This file is rewritten after every experiment finishes, so the completed part stays visible even if a job is interrupted.",
             "",
         ]
     )

@@ -1,34 +1,85 @@
-# E01—E11 补充实验执行说明
+# E01-E11 supplementary experiment execution notes
 
-本轮补齐原空间实验规划的缺项，上一批 E02/E04/E05/E06 和相应原始结果不覆盖。正式补充协议为 `protocol.json`，执行前冻结输入、代码哈希及全部272个作业；主数组作业为63083793。
+This batch fills the gaps in the original spatial experiment plan; the
+previous batch of E02/E04/E05/E06 and the corresponding raw results are not
+overwritten.  The formal supplementary protocol is `protocol.json`; the
+inputs, the code hashes and all 272 jobs were frozen before execution, and
+the main array job is 63083793.
 
-## 作业矩阵
+## Job matrix
 
-|编号|本轮内容|规模|
+|ID|Content of this batch|Scale|
 |---|---|---:|
-|E01|历史全部可识别空间解和仿真中心映射登记、共同模型审计、去重|本机只读扫描，无求解|
-|E03|6科室同层选组，对照上轮P1和B3|4起点×3种子×600秒=12次|
-|E07|0/4/6/7/8/10/12%面积；固定与释放中心，固定楼层|7×2×3=42次，每次上限600秒|
-|E08|从零楼层分配；单次、多候选、诊断反馈|3方法×10种子=30次，每次上限600秒|
-|E09|6/10/14科室合成实例，每档10例|30实例×5求解器配置=150次|
-|E10|四个冻结布局；单项与组合压力及对照|4×5条件×10种子×2路径规则=400次仿真，分20个作业|
-|E11|最多调整0/4/8/12/16/不限个中心|6×3种子×600秒=18次|
+|E01|Registration of all identifiable historical spatial solutions and of the simulation centre mappings, common-model audit, deduplication|read-only local scan, no solve|
+|E03|Same-floor group of 6 departments, compared with the previous round's P1 and B3|4 starts x 3 seeds x 600 s = 12 runs|
+|E07|0/4/6/7/8/10/12 % area; centres fixed and released, floors fixed|7 x 2 x 3 = 42 runs, 600 s cap per run|
+|E08|From-scratch floor assignment; single, multiple candidates, diagnosis feedback|3 methods x 10 seeds = 30 runs, 600 s cap per run|
+|E09|Synthetic instances of 6/10/14 departments, 10 cases per level|30 instances x 5 solver configurations = 150 runs|
+|E10|Four frozen layouts; single and combined stress conditions and a control|4 x 5 conditions x 10 seeds x 2 path rules = 400 simulations, in 20 jobs|
+|E11|At most 0/4/8/12/16/unlimited centres moved|6 x 3 seeds x 600 s = 18 runs|
 
-E03同层组必须保持6个可移动科室。第5层只有4个未锁定中心的科室，因此不能被抽为同层组；其余四层分别有16、14、12、9个。这个比较包含选组可选范围变化，不能声称只隔离了跨层协调一个因素。
+The E03 same-floor group must keep 6 movable departments.  floor_5 has only 4
+departments whose centres are not locked, so it cannot be drawn as a
+same-floor group; the other four floors have 16, 14, 12 and 9 respectively.
+This comparison includes a change in the selectable range of the groups, so
+it cannot be claimed that only the cross-floor coordination factor was
+isolated.
 
-E09完整固定楼层MILP参考时限120秒，B1/B2/B3/P1均60秒。它检验相同可行域内的求解质量，不能声称自由楼层的全局最优或真实医院泛化。三个规模由构造器预先定义；全部实例均保留，没有剔除难例。
+The E09 complete fixed-floor MILP reference has a time limit of 120 s, and
+B1/B2/B3/P1 all have 60 s.  It tests solution quality within the same
+feasible region; it cannot be claimed to establish the global optimum of the
+free-floor case or generalisation to real hospitals.  The three sizes are
+pre-defined by the constructor; all instances are retained and no hard case
+was removed.
 
-E07是纯可行性求解，没有最小化空间距离。其输出目标仅用于描述可行布局，不能据此比较不同面积下“最优目标”。0/4%等必要条件已证明不可行的设置可提前退出；重复求解不是多家医院，也不应对确定的面积矛盾计算统计显著性。
+E07 is a pure feasibility solve with no minimisation of spatial distance.
+Its output objective only describes feasible layouts; the "best objective"
+must not be compared across different area levels on that basis.  Settings
+such as 0 % and 4 % whose infeasibility has already been proved by a
+necessary condition may exit early; repeated solves are not different
+hospitals, and no statistical significance should be computed for a
+determinate area contradiction.
 
-E08上层的共同目标是加权楼层距离加很小的固定种子扰动，不读取历史楼层或中心。上层每候选最多45秒；多候选下层最多75秒，单次下层使用剩余预算，完整总时限600秒。多候选两组最多5个候选，都排除已经试过的完整分配以产生不同候选。诊断组仅对被独立层内模型证明不可行的科室组合加楼层排除约束，不把超时当不可行。三组的可行率是预定搜索预算下的实际结果，不保证从零生成必然成功。
+The common objective of the E08 upper level is the weighted floor distance
+plus a very small fixed seed perturbation, and it does not read the
+historical floors or centres.  The upper level allows at most 45 s per
+candidate; the multiple-candidate lower level allows at most 75 s, the
+single-candidate lower level uses the remaining budget, and the complete
+total time limit is 600 s.  The two multiple-candidate groups allow at most 5
+candidates each, and both exclude the complete assignments that have already
+been tried, so that different candidates are produced.  The diagnostic group
+adds a floor-exclusion constraint only for the department combinations that
+the independent within-floor model has proved infeasible; a timeout is not
+treated as infeasibility.  The feasibility rates of the three groups are the
+actual results under the prescribed search budget; they do not guarantee
+that from-scratch generation necessarily succeeds.
 
-E10新压力以baseline任务生成器为基础：需求1.5倍、全部边并发容量0.7倍、全部流行进速度0.8倍、三者组合，另有同种子无扰动对照。容量参数名字虽为`capacity_per_min`，在原仿真里按并发占用量使用，不应解释为吞吐率。事件推进步长0.25分钟，任务在0—1440分钟内到达，仿真截止1800分钟。使用73001—73010；不重训旧负载先验，不重新选择布局。完成条件下的等待/急诊时间必须与失败率及全生成任务准时率同时报告，避免幸存者偏差。
+The new E10 stress is based on the baseline task generator: demand x1.5,
+concurrent capacity of all edges x0.7, travel speed of all flows x0.8, and
+the combination of the three, plus an undisturbed same-seed control.
+Although the capacity parameter is named `capacity_per_min`, the original
+simulation uses it as a concurrent occupancy amount and it must not be
+interpreted as a throughput rate.  The event-advance step is 0.25 minutes,
+the tasks arrive within 0-1440 minutes, and the simulation stops at 1800
+minutes.  Seeds 73001-73010 are used; the old load priors are not retrained
+and the layout is not re-selected.  Waiting and emergency time under the
+completion condition must be reported together with the failure rate and the
+on-time rate over all generated tasks, to avoid survivor bias.
 
-E11按相对于历史起点的全院中心变更数约束，包含本次邻域以外的已变更科室。改动中心数是调整规模代理，不是施工面积、投资或医院改造成本。限时搜索的观测结果不必随上限单调改善。
+E11 constrains the number of centre changes in the whole hospital relative
+to the historical start, including the departments already changed outside
+this neighbourhood.  The number of changed centres is a proxy for the scale
+of the adjustment, not a construction area, an investment or a hospital
+conversion cost.  The observed results of a time-limited search need not
+improve monotonically with the limit.
 
-## 集群复跑
+## Cluster re-run
 
-保留旧目录，在另一个解压目录运行，删除或移出复制目录内的 `completion_results/`（只处理新副本，原始记录不动）。使用该账号已配置的Linux虚拟环境。不要运行 `prepare.py` 覆盖既有冻结协议。
+Keep the old directory, run in another unpacked directory, and delete or
+move `completion_results/` out of the copied directory (only the new copy is
+processed, the original records stay untouched).  Use the Linux virtual
+environment already configured for this account.  Do not run `prepare.py` and
+overwrite the existing frozen protocol.
 
 ```bash
 module load miniconda3/24.3.0
@@ -36,39 +87,92 @@ export PYTHON_BIN=/lustre/home/acct-bohan.feng/bohan.feng/hospital_spatial_runs/
 sbatch --account=acct-bohan.feng --array=0-271%32 completion_suite/job.slurm
 ```
 
-每个作业2核8GB；最多32并发；单作业调度墙钟上限20分钟，仅用于容纳输入核验和输出等开销，算法实际预算由协议限制。不要在登录节点执行求解。代码逐项核对冻结哈希，存在输出时拒绝覆盖。新平台限时搜索可能得到不同目标，不能要求逐位复现某一限时解；已保存解可以直接重算约束和目标。
+Each job uses 2 cores and 8 GB; at most 32 jobs run concurrently; the
+scheduler wall-clock limit of a single job is 20 minutes, which only covers
+overhead such as input verification and output, while the actual algorithm
+budget is limited by the protocol.  Do not run the solve on the login node.
+The code is checked against the frozen hashes item by item, and existing
+output is refused rather than overwritten.  A time-limited search on a new
+platform may return a different objective, so bit-exact reproduction of a
+particular time-limited solution must not be demanded; the saved solutions
+can be used directly to recompute the constraints and the objective.
 
-## 本机分析
+## Local analysis
 
-在完整交付包顶层，使用前一版指南建立 `.venv-analysis`，或使用本机已有 `论文可复现实验/.venv/bin/python`。不运行任何新求解：
+At the top level of the complete delivery package, create `.venv-analysis`
+using the previous guide, or use the existing `<repo>/.venv/bin/python` on
+this machine.  No new solve is run:
 
 ```bash
-.venv-analysis/bin/python hospital_spatial_hpc_20260929/completion_suite/analyze.py --output 空间布局实验重设计_20260929/全部补充实验分析 --figures
+.venv-analysis/bin/python hospital_spatial_hpc_20260929/completion_suite/analyze.py --output spatial_experiment_redesign_20260929/all_supplementary_experiments --figures
 ```
 
-`--figures`需要本机Office微软雅黑；无字体时去掉该选项，仅复核表格。CSV使用UTF-8带BOM，适合Excel。SVG字形转路径，PDF嵌入字体，PNG用于预览。压力区间按10个种子配对重抽，属于逐项描述性95%区间，没有同时覆盖保证；不得据此挑选少数显著结果形成总体优越声明。
+`--figures` requires the locally installed Microsoft Office Microsoft YaHei;
+without that font, drop the option and check the tables only.  The CSVs use
+UTF-8 with a BOM and are suitable for Excel.  SVG converts the glyphs to
+paths, PDF embeds the fonts, PNG is for preview.  The stress intervals are
+resampled with the 10 seeds paired and are per-item descriptive 95 %
+intervals without simultaneous coverage; a few significant results must not
+be picked out of them to form an overall claim of superiority.
 
-历史全库审计 `audit_history.py` 读取原项目目录的历史文件，输出 `history_audit/`。完整包保存原始候选快照和来源映射；在只含交付包的新目录扫描不会得到相同历史文件清单，应使用保存的快照与审计表核验。审计失败是指不满足本次共同的paper_manual/8%约束，不能直接说原来采用不同设定的实验错误。
+The whole-history audit `audit_history.py` reads the historical files of the
+original project directory and outputs `history_audit/`.  The complete
+package keeps the original candidate snapshots and the source mapping; a
+scan in a new directory that contains only the delivery package does not
+produce the same list of historical files, so the saved snapshots and the
+audit table should be used for the verification.  An audit failure means
+that the common paper_manual/8 % constraint of this batch is not satisfied;
+it cannot be taken directly to mean that the earlier experiments, which used
+a different setting, were wrong.
 
 
-## 验收标准
+## Acceptance criteria
 
-1. 272个预定作业均有完成记录，退出码、日志与完整结果可对应；每个算法预算均有实际墙钟记录。
-2. 所有声称可行的保存解重新审计，重算完整目标；E11另核对全局调整数限制，E03核对每组恰为同层6科室。
-3. E08诊断约束逐项追溯到独立层内“证明不可行”，不接受用超时结果代替证明。
-4. E09对30实例均保留参考界限；10个最小实例另用穷举核对。参考未证优就不用“最优差距”标签。
-5. E10检查400条预定组合无缺失/重复、布局间任务哈希一致、选择文件哈希不变、外部端口固定、生成数=完成数+失败数。
-6. 图表逐项核对数据、说明单位和样本数，验证SVG/PDF中无嵌入位图。
+1. All 272 planned jobs have a completion record, the exit code, the log and
+   the complete result correspond; every algorithm budget has an actual
+   wall-clock record.
+2. All saved solutions claimed to be feasible are re-audited and the
+   complete objective is recomputed; E11 additionally checks the global
+   change-count limit, and E03 checks that each group is exactly 6
+   departments on one floor.
+3. Every E08 diagnostic constraint is traced item by item to the independent
+   within-floor "proof of infeasibility"; a timeout result is not accepted
+   in place of a proof.
+4. E09 keeps a reference bound for all 30 instances; the 10 smallest
+   instances are additionally cross-checked by exhaustive enumeration.  Where
+   the reference is not proved optimal, the label "optimality gap" is not
+   used.
+5. E10 checks that the 400 planned combinations have no missing or duplicate
+   entry, that the task hashes are identical across layouts, that the
+   selection file hash is unchanged, that the external ports are fixed, and
+   that generated = completed + failed.
+6. Each figure is checked item by item against the data, states its unit and
+   sample size, and the SVG/PDF are verified to contain no embedded bitmap.
 
-预算结束但未找到解可作为完整、有效的“限时未知”实验记录；代码异常、缺失输出或未跑设置不能这样处理，须修复或明确列出。
+A run whose budget ended without a solution can be kept as a complete and
+valid "time-limited, unknown" experiment record; a code exception, a missing
+output or a setting that was not run cannot be treated this way and must be
+fixed or explicitly listed.
 
 
-## 压力失败的进一步诊断
+## Further diagnosis of the stress failures
 
-`diagnose_failures.py` 只重建冻结路径，不重跑事件仿真。它核对全部失败文件数量和任务哈希，并区分：预定路径含单任务载荷超过边容量、无排队也会超过仿真截止、以及排队/服务延后超过截止。当前实测14025个失败任务中，3128个属于第一类、10897个属于第三类。第一类只证明所选路径不能承载该任务，不证明不存在其他可行路径；当前路由没有按单任务载荷过滤边容量，应作为方法局限讨论。
+`diagnose_failures.py` only rebuilds the frozen paths and does not re-run the
+event simulation.  It checks the number of all failure files and the task
+hashes, and distinguishes: the prescribed path contains an edge whose
+capacity is exceeded by the single-task load; the simulation deadline is
+exceeded even without queuing; and the deadline is exceeded because of
+queuing or deferred service.  Among the 14025 failed tasks measured in this
+batch, 3128 belong to the first class and 10897 to the third class.  The
+first class only proves that the selected path cannot carry that task; it
+does not prove that no other feasible path exists.  The current routing does
+not filter the edge capacity by the single-task load, which should be
+discussed as a limitation of the method.
 
 ```bash
 .venv-analysis/bin/python hospital_spatial_hpc_20260929/completion_suite/diagnose_failures.py
 ```
 
-它读取本轮固定结果，输出失败明细及分类表。该事后机制分析不改变预定压力实验，也不删除任何失败记录。
+It reads the fixed results of this batch and outputs the failure details and
+the classification table.  This post-hoc mechanism analysis does not change
+the prescribed stress experiment and does not delete any failure record.

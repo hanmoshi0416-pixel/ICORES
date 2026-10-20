@@ -12,5 +12,5 @@ for p in sorted(a.directory.glob('F*.svg')):
     rows.append(dict(figure=p.stem,svg_raster_images=len(images),pdf_raster_images=len(r.pages[0].images),pdf_pages=len(r.pages),fonts=font_report,
                      svg_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),pdf_sha256=hashlib.sha256(pdf.read_bytes()).hexdigest()))
 assert len(rows)==6
-(a.directory/'矢量与字体核验.json').write_text(json.dumps(dict(figures=rows,all_vector=True,font='Microsoft YaHei',note='Technical checks; visible layout inspected separately.'),ensure_ascii=False,indent=2))
+(a.directory/'vector_and_font_check.json').write_text(json.dumps(dict(figures=rows,all_vector=True,font='Microsoft YaHei',note='Technical checks; visible layout inspected separately.'),ensure_ascii=False,indent=2))
 print('Verified all six SVG/PDF groups: no raster images, fonts embedded.')

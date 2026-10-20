@@ -1,7 +1,7 @@
 """Read-only E10 failure diagnosis: reconstruct fixed paths, no event simulation."""
 from pathlib import Path
 import sys,json,csv,collections
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT.parent/'空间布局实验重设计_20260929/全部补充实验分析'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT.parent/'spatial_experiment_redesign_20260929/all_supplementary_experiments'
 sys.path.insert(0,str(ROOT/'operations'))
 import run as op
 from engine import Engine
@@ -32,9 +32,9 @@ for job in p['jobs']:
     rows.append(dict(layout=job['layout'],setting=job['setting_id'],rule=rule,seed=seed,id=flow.id,type=flow.flow_type,logged_reason=z['reason'],diagnostic=kind,
                      planned_oversized_edges=len(too_small),no_queue_finish_min=free,example_oversized_edge=json.dumps(too_small[:1])))
 assert len(rows)==14025
-with (OUT/'E10_失败任务诊断明细.csv').open('w',encoding='utf-8-sig',newline='') as f:w=csv.DictWriter(f,rows[0]);w.writeheader();w.writerows(rows)
+with (OUT/'E10_failed_task_diagnostics.csv').open('w',encoding='utf-8-sig',newline='') as f:w=csv.DictWriter(f,rows[0]);w.writeheader();w.writerows(rows)
 c=collections.Counter((r['setting'],r['rule'],r['diagnostic']) for r in rows);summary=[dict(setting=sc,rule=rule,diagnostic=d,count=n) for (sc,rule,d),n in sorted(c.items())]
-with (OUT/'E10_失败原因分类.csv').open('w',encoding='utf-8-sig',newline='') as f:w=csv.DictWriter(f,summary[0]);w.writeheader();w.writerows(summary)
-op.save(OUT/'E10_失败诊断复核.json',dict(failed_tasks=len(rows),counts=dict(collections.Counter(r['diagnostic'] for r in rows)),all_failure_files_count_matched=True,task_generation_hashes_matched=True,
+with (OUT/'E10_failure_reason_classes.csv').open('w',encoding='utf-8-sig',newline='') as f:w=csv.DictWriter(f,summary[0]);w.writeheader();w.writerows(summary)
+op.save(OUT/'E10_failure_diagnostic_review.json',dict(failed_tasks=len(rows),counts=dict(collections.Counter(r['diagnostic'] for r in rows)),all_failure_files_count_matched=True,task_generation_hashes_matched=True,
  note='Reconstructs fixed planned routes without event replay. Oversized-edge flag proves planned path cannot carry that task, not the exact chronological edge of failure. No claim that all policy-permitted alternate paths are infeasible.',source_sha256=op.sha(__file__)))
 print(json.dumps(collections.Counter(r['diagnostic'] for r in rows)))

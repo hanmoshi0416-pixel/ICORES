@@ -1,0 +1,171 @@
+{
+  "scope": "saved-result reanalysis only; no optimization or simulation started",
+  "sources_sha256": {
+    "论文可复现实验/data/imported/M0_historical_warm_start.json": "086d97867f1a08ee32efca3eef8f1ca91bbbb357f6482068d6da656391580098",
+    "博士标准审阅与重构/实验/空间顺序/5-4-3-2-1/solution.json": "3673c043202a7a5740ad6f1a4f68d434bc41256383ca55f5159f24513da14df7",
+    "博士标准审阅与重构/实验/空间顺序/5-4-3-2-1/stages.json": "03ed63ad99fa75fce03636be79ead493f26373caf8cb0b2292db2c3fa753759a",
+    "博士标准审阅与重构/实验/空间顺序/1-2-3-4-5/solution.json": "95368717d068c6b82fed30ab442c3dafc4e6ab67ed42c7f9a9c2b7e5542491f9",
+    "博士标准审阅与重构/实验/空间顺序/1-2-3-4-5/stages.json": "28eeb9b5dd4d2ee566308f358762cc0699339aa97832a1ec5925eb86d5692dba",
+    "博士标准审阅与重构/实验/空间顺序/3-1-5-2-4/solution.json": "ab222a8802913d6f3e3ccf4635b2d6d971e3b6b0bd07c6aaa824bd81c274a7ec",
+    "博士标准审阅与重构/实验/空间顺序/3-1-5-2-4/stages.json": "66ecc0809b67399d674c9775fd2d62f2716217ebbf9800601a14c0b2b429491f",
+    "论文重构与三维展示/实验/空间可行方案/solution.json": "5d045c333bc972d761ec4376742bae27da0f163d743919dc3836ae48de16ecd8",
+    "论文重构与三维展示/实验/空间可行方案/stages.json": "ee0183636c9f254a1b3d4bbce85f12a8d710ad738e677f3373205e6e9c298ac8",
+    "硕士论文按修改建议修订_20260928/图表/空间目标_全部科室对.csv": "fff284f903725ede75d6bba2e2458e0da128f8441bdc97a037113ac9f8a38ea2",
+    "博士标准审阅与重构/实验/all_runs.csv": "555f192aee2ae075d0b4b3f3aae09b192aedc9faae664be57b6f42db06d2efef",
+    "硕士论文按修改建议修订_20260928/图表/面积敏感性.csv": "039eaaff4b9218a68f610ccd9c9549a00033860a8704e0bdc5007f2743849e8e"
+  },
+  "spatial_comparisons": [
+    {
+      "layout": "L1 historical start point",
+      "per_floor_time_limit_s": null,
+      "full_spatial_objective": 13670,
+      "improvement_over_L1_pct": 0.0,
+      "changed_centres": 0,
+      "changed_floor_assignments": 0,
+      "subproblem_wallclock_total_s": null,
+      "centre_map_hash": "60d4e782166b41b8cde59b379e74385bf191881428b4975361aabe86ee29e2f8",
+      "space_allocation_hash": "f47a716fee4bab497678dcac12ef1fdef1ee13871e2d153a9c1bcfc2f3848acb",
+      "source_file": "论文可复现实验/data/imported/M0_historical_warm_start.json"
+    },
+    {
+      "layout": "5-4-3-2-1 (10 s per floor)",
+      "per_floor_time_limit_s": 10,
+      "full_spatial_objective": 13514,
+      "improvement_over_L1_pct": 1.141185076810534,
+      "changed_centres": 16,
+      "changed_floor_assignments": 0,
+      "subproblem_wallclock_total_s": 32.8651807308197,
+      "centre_map_hash": "03c9101438ddaf85b0dbf5c3a8e87f99edc7224129bb572e9ab09ea1e3a4b12a",
+      "space_allocation_hash": "621c0f87469f30185eb96af488371d4696439399b647aeb900672c8adfb17b54",
+      "source_file": "博士标准审阅与重构/实验/空间顺序/5-4-3-2-1/solution.json"
+    },
+    {
+      "layout": "1-2-3-4-5 (10 s per floor)",
+      "per_floor_time_limit_s": 10,
+      "full_spatial_objective": 13526,
+      "improvement_over_L1_pct": 1.0534016093635699,
+      "changed_centres": 7,
+      "changed_floor_assignments": 0,
+      "subproblem_wallclock_total_s": 32.57748794555664,
+      "centre_map_hash": "5ecee5cc05a253abcef22f756c6b8680c3269ac0c1c38a21903e042206733884",
+      "space_allocation_hash": "85d08606e5d150d1806fca1ed4423881c7f32efb4a9591d00644e5e76d9e4174",
+      "source_file": "博士标准审阅与重构/实验/空间顺序/1-2-3-4-5/solution.json"
+    },
+    {
+      "layout": "3-1-5-2-4 (10 s per floor)",
+      "per_floor_time_limit_s": 10,
+      "full_spatial_objective": 13526,
+      "improvement_over_L1_pct": 1.0534016093635699,
+      "changed_centres": 7,
+      "changed_floor_assignments": 0,
+      "subproblem_wallclock_total_s": 32.61932110786438,
+      "centre_map_hash": "5ecee5cc05a253abcef22f756c6b8680c3269ac0c1c38a21903e042206733884",
+      "space_allocation_hash": "85d08606e5d150d1806fca1ed4423881c7f32efb4a9591d00644e5e76d9e4174",
+      "source_file": "博士标准审阅与重构/实验/空间顺序/3-1-5-2-4/solution.json"
+    },
+    {
+      "layout": "L2 main scheme (30 s per floor)",
+      "per_floor_time_limit_s": 30,
+      "full_spatial_objective": 13107,
+      "improvement_over_L1_pct": 4.118507681053401,
+      "changed_centres": 16,
+      "changed_floor_assignments": 0,
+      "subproblem_wallclock_total_s": 92.38876795768738,
+      "centre_map_hash": "b3dc07cce1c41f3dc8a560ee3fabf26749408e446cfec2d314913c023444288a",
+      "space_allocation_hash": "b4c870064fc33045dd6ad5fc2f464dfb677f0d4c49742f6ef047d17d31d15679",
+      "source_file": "论文重构与三维展示/实验/空间可行方案/solution.json"
+    }
+  ],
+  "pair_decomposition": {
+    "department_pairs": 1596,
+    "improved_pairs": 28,
+    "worsened_pairs": 19,
+    "unchanged_pairs": 1549,
+    "improved_contribution": -1139.0,
+    "worsened_contribution": 576.0,
+    "net_change": -563.0
+  },
+  "bridge_rows": 200,
+  "matched_pairs": 100,
+  "task_hash_match": true,
+  "area_settings": [
+    {
+      "layout": "M0",
+      "pct": 0,
+      "valid": false
+    },
+    {
+      "layout": "M0",
+      "pct": 4,
+      "valid": false
+    },
+    {
+      "layout": "M0",
+      "pct": 5,
+      "valid": false
+    },
+    {
+      "layout": "M0",
+      "pct": 6,
+      "valid": false
+    },
+    {
+      "layout": "M0",
+      "pct": 7,
+      "valid": false
+    },
+    {
+      "layout": "M0",
+      "pct": 8,
+      "valid": true
+    },
+    {
+      "layout": "M0",
+      "pct": 12,
+      "valid": true
+    },
+    {
+      "layout": "refined",
+      "pct": 0,
+      "valid": false
+    },
+    {
+      "layout": "refined",
+      "pct": 4,
+      "valid": false
+    },
+    {
+      "layout": "refined",
+      "pct": 5,
+      "valid": false
+    },
+    {
+      "layout": "refined",
+      "pct": 6,
+      "valid": false
+    },
+    {
+      "layout": "refined",
+      "pct": 7,
+      "valid": false
+    },
+    {
+      "layout": "refined",
+      "pct": 8,
+      "valid": true
+    },
+    {
+      "layout": "refined",
+      "pct": 12,
+      "valid": true
+    }
+  ],
+  "limitations": [
+    "same building and historical floor assignment",
+    "single run per existing order setting",
+    "different time limits prevent method comparison between 10-second and 30-second solutions",
+    "historical solver runtime is excluded from refinement timing; not from-scratch runtime",
+    "means across five fixed scenarios are descriptive; not clinical or population estimates",
+    "feasibility uses saved audits; not rerun in this script"
+  ]
+}

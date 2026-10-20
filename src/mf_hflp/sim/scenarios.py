@@ -49,7 +49,7 @@ class ScenarioGenerator:
 
     def generate(self, scenario_id: str, seed: int, demand_scale: float) -> list[Flow]:
         if scenario_id not in self.scenarios:
-            raise ValueError(f"未知场景: {scenario_id}")
+            raise ValueError(f"unknown scenario: {scenario_id}")
         scenario = self.scenarios[scenario_id]
         rng = random.Random(seed)
         flows: list[Flow] = []

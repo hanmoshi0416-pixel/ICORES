@@ -1,0 +1,15 @@
+id,status,description
+G01,completed,12 configurations match enumeration; not a proof of optimality for the large models
+G02,partially completed,q coverage and the 6 functional technical quality items added; full-scale q100 solving still missing
+G03,technical acceptance completed,"10 pairs of polishing and dynamic invariants; mostly idempotence, no claim of newly obtained polishing benefit"
+G04,partially completed,"Three-scale static ablation, rho and stress conditions, and operational runs of the complete local layout; dynamic evaluation with 10 seeds per technical scale not done"
+G05,partially completed,"Environment, bound, and gap added; 3 serial reinforced repeats plus traces; the complete model still needs a larger unified budget"
+G06,completed within a limited scope,Original configuration/historical/full MILP/newly added local centre layouts and audits; not a construction layout
+G07,completed,"New-engine micro-example, determinism, independent seeds, paired intervals"
+G08,completed within a limited scope,11 layouts x 5 scenarios x 20 seeds logical records; same-state aliases cannot be counted as new samples
+G09,partially completed,Representative edge-minute traces and proxy plots; a zero proxy cannot identify correlations
+G10,partially completed,"Demand/capacity multipliers, E1 outage, fixed-centre area sensitivity; cross-hospital not done"
+G11,to be verified externally,"Actual entrances, doors and corridors, operational constraints, capacity calibration, expert opinion"
+G12,partially completed,Report is quotable; innovation claims must be narrowed according to the negative results
+ACK01,to be filled in by the author,Real acknowledgements must not be fabricated
+ACH01,to be filled in by the author,Achievements must not be fabricated

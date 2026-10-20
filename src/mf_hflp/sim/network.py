@@ -19,14 +19,14 @@ ELEVATOR_POLICIES = {
 }
 
 PORT_DEFINITIONS = {
-    "MAIN_ENTRANCE": {"anchor": "D6", "label": "医院主入口", "policies": ["public", "staff", "emergency"]},
-    "EMERGENCY_ENTRANCE": {"anchor": "D16", "label": "急诊/救护入口", "policies": ["clinical", "emergency", "staff"]},
-    "STAFF_ENTRANCE": {"anchor": "D10", "label": "员工入口", "policies": ["staff"]},
-    "SERVICE_ENTRANCE": {"anchor": "D12", "label": "后勤收货入口", "policies": ["clean", "dirty", "restricted", "staff"]},
-    "WASTE_EXIT": {"anchor": "D13", "label": "污物外运出口", "policies": ["dirty", "restricted", "staff"]},
-    "PHARMACY": {"anchor": "D12", "label": "中心药房（虚拟服务点）", "policies": ["public", "clean", "clinical", "emergency", "staff"]},
-    "BLOOD_BANK": {"anchor": "D11", "label": "血库（虚拟服务点）", "policies": ["clean", "clinical", "emergency", "staff"]},
-    "MORGUE": {"anchor": "D13", "label": "太平间（虚拟服务点）", "policies": ["dirty", "restricted", "staff"]},
+    "MAIN_ENTRANCE": {"anchor": "D6", "label": "Hospital main entrance", "policies": ["public", "staff", "emergency"]},
+    "EMERGENCY_ENTRANCE": {"anchor": "D16", "label": "Emergency/ambulance entrance", "policies": ["clinical", "emergency", "staff"]},
+    "STAFF_ENTRANCE": {"anchor": "D10", "label": "Staff entrance", "policies": ["staff"]},
+    "SERVICE_ENTRANCE": {"anchor": "D12", "label": "Logistics goods-receipt entrance", "policies": ["clean", "dirty", "restricted", "staff"]},
+    "WASTE_EXIT": {"anchor": "D13", "label": "Waste removal exit", "policies": ["dirty", "restricted", "staff"]},
+    "PHARMACY": {"anchor": "D12", "label": "Central pharmacy (virtual service point)", "policies": ["public", "clean", "clinical", "emergency", "staff"]},
+    "BLOOD_BANK": {"anchor": "D11", "label": "Blood bank (virtual service point)", "policies": ["clean", "clinical", "emergency", "staff"]},
+    "MORGUE": {"anchor": "D13", "label": "Morgue (virtual service point)", "policies": ["dirty", "restricted", "staff"]},
 }
 
 # These five names are physical interfaces between the hospital and the
@@ -63,7 +63,7 @@ class NetworkStats:
 
 
 class HospitalNetwork:
-    """从现有楼层数据构建带通行策略的医院导航网络。"""
+    """Build a hospital navigation network with access policies from existing floor data."""
 
     def __init__(
         self,
@@ -180,7 +180,7 @@ class HospitalNetwork:
                 center = info.get("center")
                 if center:
                     identifier = node_id(floor, "ELEVATOR", name)
-                    self._add_node(Node(identifier, floor, "ELEVATOR", name, float(center[0]), float(center[1]), f"{name} 电梯"))
+                    self._add_node(Node(identifier, floor, "ELEVATOR", name, float(center[0]), float(center[1]), f"{name} elevator"))
                     elevator_nodes[name].append(identifier)
 
             def add_geometric(a: str, b: str, category: str, capacity: float) -> None:
@@ -193,9 +193,10 @@ class HospitalNetwork:
 
             for a, b in floor_data.get("corridor_connections", []):
                 add_geometric(node_id(floor, "COR", a), node_id(floor, "COR", b), "corridor", 18.0)
-            # 原始 Hammerfest 数据的部分走廊分支仅通过 location_neighbors
-            # 表达连通关系。这里把它们视为房间前室/短连接段，否则楼层会被
-            # 人为切成大量孤立分量。
+            # Some corridor branches in the original Hammerfest data express
+            # connectivity only through location_neighbors.  We treat them as
+            # room vestibules/short connector segments; otherwise a floor would
+            # be split artificially into many isolated components.
             for a, b in floor_data.get("location_neighbors", []):
                 add_geometric(node_id(floor, "LOC", a), node_id(floor, "LOC", b), "internal_connector", 10.0)
             for location, corridor in floor_data.get("location_corridor_links", []):
@@ -213,8 +214,10 @@ class HospitalNetwork:
                     nearest = min(corridor_ids, key=lambda item: self._euclidean(self.nodes[elevator_node], self.nodes[item]))
                     self._add_edge(elevator_node, nearest, self._euclidean(self.nodes[elevator_node], self.nodes[nearest]), 5.0, "elevator_lobby", ALL_POLICIES, elevator)
 
-        # 论文复原数据保留了空间中心点，但少数走廊连接未被显式发布。
-        # 用同层最近组件补边，保证仿真不会因为数据缺口产生“假不可达”。
+        # The reconstructed thesis data preserves spatial centroids, but a few
+        # corridor connections were not explicitly published.  Connect to the
+        # nearest component on the same floor so that simulation does not
+        # produce "false unreachability" because of data gaps.
         self._connect_floor_components()
 
         for elevator, identifiers in elevator_nodes.items():

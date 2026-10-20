@@ -1,0 +1,121 @@
+\documentclass[a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx,longtable,booktabs,hyperref}
+\title{Multi-Flow Hospital Layout Optimization: Reproducible Experiment Insertion Material}
+\author{Author information to be filled in}
+\date{}
+\begin{document}
+\maketitle
+\section{Usage notes}
+This appendix is a plain article and does not represent the official Shanghai Jiao Tong University format. The results come from a reconstruction based on public sources and synthetic tasks. The full MILP yields time-limited feasible solutions; the newly added local search provides no proof of global optimality. The formal paper must synchronously revise the method, the units, and the research contributions.
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F01.pdf}
+\caption{Scope of the study and levels of validation}
+\label{fig:new-F01}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F02.pdf}
+\caption{Research questions and evidence chain}
+\label{fig:new-F02}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F03.pdf}
+\caption{Reconstructed floors and circulation network}
+\label{fig:new-F03}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F04.pdf}
+\caption{Centres, occupancy shares and circulation edges are modelled separately}
+\label{fig:new-F04}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F05.pdf}
+\caption{Provenance tracking of figure results}
+\label{fig:new-F05}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F06.pdf}
+\caption{Path comparison of flow classes for the same OD}
+\label{fig:new-F06}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F07.pdf}
+\caption{Degenerate and non-degenerate small instances with enumeration checks}
+\label{fig:new-F07}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F08.pdf}
+\caption{Over-threshold load cannot replace clean-dirty co-occupancy}
+\label{fig:new-F08}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F09.pdf}
+\caption{Execution and acceptance workflow}
+\label{fig:new-F09}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F10.pdf}
+\caption{Complete score and computational cost of demand screening}
+\label{fig:new-F10}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F11.pdf}
+\caption{Paired results of polishing the fixed-centre assignments}
+\label{fig:new-F11}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F12.pdf}
+\caption{Unified score of the four network and penalty configurations}
+\label{fig:new-F12}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F13.pdf}
+\caption{Active range and cost of the penalty weight}
+\label{fig:new-F13}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F14.pdf}
+\caption{Serial strengthening control on the same model and native traces}
+\label{fig:new-F14}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F15.pdf}
+\caption{Explicit-centre layouts of the complete case}
+\label{fig:new-F15}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F16.pdf}
+\caption{Timing counterexample for early booking of a downstream corridor}
+\label{fig:new-F16}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F17.pdf}
+\caption{Paired effects across the five scenarios: local\_D − as\_built}
+\label{fig:new-F17}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F17_vs_A.pdf}
+\caption{Paired effects across the five scenarios: local\_D − local\_A}
+\label{fig:new-F17-vs-A}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F18.pdf}
+\caption{Run distributions by seed in the baseline scenario}
+\label{fig:new-F18}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F19.pdf}
+\caption{Time-of-day load of the critical corridors}
+\label{fig:new-F19}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F20.pdf}
+\caption{Static load proxy against operational performance}
+\label{fig:new-F20}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../figures/F21.pdf}
+\caption{Paired effects of demand, capacity and elevator-outage perturbations}
+\label{fig:new-F21}
+\end{figure}
+\end{document}

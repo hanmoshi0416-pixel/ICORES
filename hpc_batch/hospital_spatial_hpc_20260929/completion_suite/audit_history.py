@@ -49,9 +49,9 @@ for folder,dirs,files in os.walk(WORK):
         else:r['violations']='Different/small/incomplete function or location universe; cannot claim common hospital audit.'
         (OUT/'sources'/f'{sha}.json').write_bytes(raw);cache[sha]=dict(r);rows.append(r)
 keys=sorted({k for r in rows for k in r})
-with (OUT/'历史方案全库审计.csv').open('w',encoding='utf-8-sig',newline='') as f:
+with (OUT/'historical_layout_audit.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.DictWriter(f,keys);w.writeheader();w.writerows(rows)
-b.save(OUT/'其他中心格式登记.json',reject)
+b.save(OUT/'other_centre_schema_registry.json',reject)
 summary=dict(non_numeric_schemas=len(reject),scanned_json_count=scanned,layout_records=len(rows),unique_raw_files=len(cache),statuses=dict(collections.Counter(r['common_model_audit'] for r in rows)),
  unique_centers=len({r['centers_hash'] for r in rows}),unique_valid_complete_states=len({r['full_state_hash'] for r in rows if r['common_model_audit']=='valid'}),
  unique_valid_operational_inputs=len({r['operation_input_hash'] for r in rows if r['common_model_audit']=='valid'}),

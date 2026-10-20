@@ -1,0 +1,12 @@
+id,item,scale,status,description
+E01,Full audit of the historical layout library,414 file records,executed and reviewed,"duplicate files, complete spatial states and actual operational centre inputs are deduplicated separately; incomparable files are listed separately"
+E02,Method comparison at equal budget,96 runs,executed and reviewed,carries over the complete formal results of the previous round
+E03,Same-floor group selection ablation,12 runs,executed and reviewed,paired against P1/B3 at the same start point and seed as in the previous round
+E04,Four-start-point sensitivity,reuses the 96 runs,executed and reviewed,carries over the stratified analysis of the previous round
+E05,Spatial—operational ranking,10 candidates / 1000 validations,executed and reviewed,the candidate library and the training rules are frozen
+E06,Independent test on new tasks,800 runs,executed and reviewed,"executed after the selection was frozen, unfavourable results are retained"
+E07,Area and centre degrees of freedom,42 runs,executed and reviewed,"feasible, proven infeasible and unknown are recorded separately"
+E08,Allocation from scratch and diagnostic feedback,30 runs,executed and reviewed,completion of the experiment does not mean that the generation method succeeded
+E09,Scale and reference solutions,150 runs / 30 instances,executed and reviewed,a further 10 six-department instances were cross-checked by exhaustive enumeration
+E10,New stress mechanisms,400 runs,executed and reviewed,includes a same-seed no-perturbation control and combined stress
+E11,Limit on the number of centre adjustments,18 runs,executed and reviewed,the originally optional item has also been executed; it is not treated as real construction cost

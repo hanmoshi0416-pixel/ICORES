@@ -1,0 +1,15 @@
+{
+  "archive": "hospital_spatial_layout_complete_cluster_results_20260929.zip",
+  "files": 4648,
+  "counts": {
+    "spatial_runs": 96,
+    "operation_runs": 10,
+    "operation_runs_faulty_batch": 10,
+    "log_files": 802,
+    "svg": 18,
+    "pdf": 18
+  },
+  "crc": "passed",
+  "all_file_hashes": "passed",
+  "note": "The manifest now describes the reorganised repository tree: directories carry English names, the vendored copy of the reference implementation is no longer shipped and the frozen upload metadata files were dropped.  The supplementary completion runs live in the delivery archive, not in this tree, so they are not counted here.  Re-running completion_suite/package_all.py reproduces the archive and rewrites both files."
+}

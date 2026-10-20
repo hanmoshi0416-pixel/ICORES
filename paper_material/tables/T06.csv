@@ -1,0 +1,14 @@
+symbol,definition,range_or_unit
+F I K L,"function, location, flow-class and floor sets",finite sets
+P Pq,active function pairs and their filtered union,f<g; distinguished from the patient class P by context
+N(i),occupancy adjacency,a set of locations
+Af Qi,"required area, location capacity",square metres
+xfi wfi,"centre selection, occupancy selection",0 or 1
+tfi,area share occupied at a location,0 to 1
+yfigj,auxiliary quantity for a centre combination,0 to 1
+Fᵏfg,mean occupancy load demand of adjacent D-D task segments,load units per transport segment per day; segments related to non-D service points are excluded
+"Dᵏij aᵏij,e","policy path length, edge incidence",distance units; 0 or 1
+ce T,"daily throughput proxy coefficient, daily window","T=1440min; the original simulation concurrent-capacity value is used as a proxy, not a calibrated throughput"
+θe ze,over-threshold auxiliary quantities,load units
+ωk ηk πe ρ β,"demand, load, edge and penalty weights",the scale must be stated
+δ γ Ci Ri Mf,"share, centre and expansion limits",as defined by the parameters

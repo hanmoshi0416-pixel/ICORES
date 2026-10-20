@@ -1,7 +1,7 @@
 ﻿engine,task,a,b,floor_a,floor_b,x1,y1,x2,y2,t0,t1,category,elevator
-整链预约（旧）,A,A,B,1,1,0,0,1,0,0.0,10.0,corridor,
-整链预约（旧）,A,B,C,1,1,1,0,2,0,10.0,15.0,corridor,
-整链预约（旧）,B,B,C,1,1,1,0,2,0,15.0,20.0,corridor,
-实际边到达派发（新）,A,A,B,1,1,0,0,1,0,0.0,10.0,corridor,
-实际边到达派发（新）,A,B,C,1,1,1,0,2,0,13.0,18.0,corridor,
-实际边到达派发（新）,B,B,C,1,1,1,0,2,0,8.0,13.0,corridor,
+whole-route booking (old),A,A,B,1,1,0,0,1,0,0.0,10.0,corridor,
+whole-route booking (old),A,B,C,1,1,1,0,2,0,10.0,15.0,corridor,
+whole-route booking (old),B,B,C,1,1,1,0,2,0,15.0,20.0,corridor,
+actual edge-arrival dispatch (new),A,A,B,1,1,0,0,1,0,0.0,10.0,corridor,
+actual edge-arrival dispatch (new),A,B,C,1,1,1,0,2,0,13.0,18.0,corridor,
+actual edge-arrival dispatch (new),B,B,C,1,1,1,0,2,0,8.0,13.0,corridor,

@@ -18,14 +18,14 @@ from .sim.simulation import SimulationEngine
 
 
 PORT_NAMES_ZH = {
-    "MAIN_ENTRANCE": "主入口",
-    "EMERGENCY_ENTRANCE": "急诊入口",
-    "STAFF_ENTRANCE": "员工入口",
-    "SERVICE_ENTRANCE": "后勤入口",
-    "WASTE_EXIT": "污物出口",
-    "PHARMACY": "药房服务点",
-    "BLOOD_BANK": "血库服务点",
-    "MORGUE": "太平间服务点",
+    "MAIN_ENTRANCE": "Main entrance",
+    "EMERGENCY_ENTRANCE": "Emergency entrance",
+    "STAFF_ENTRANCE": "Staff entrance",
+    "SERVICE_ENTRANCE": "Logistics entrance",
+    "WASTE_EXIT": "Waste exit",
+    "PHARMACY": "Pharmacy service point",
+    "BLOOD_BANK": "Blood bank service point",
+    "MORGUE": "Mortuary service point",
 }
 
 
@@ -118,8 +118,8 @@ class MFHFLPVisualizationService:
         self.layout_meta: dict[str, dict[str, Any]] = {
             "as_built": {
                 "id": "as_built",
-                "name": "现状布局（as-built）",
-                "description": "最终 E8 的现实参照布局；五个建筑外部入口的固定坐标来源。",
+                "name": "As-built layout",
+                "description": "Real-world reference layout of the final E8; source of the fixed coordinates of the five building external entrances.",
                 "status": "Reference",
                 "mip_gap": None,
             }
@@ -132,12 +132,12 @@ class MFHFLPVisualizationService:
         self._load_solution_layout(
             "M0",
             selected["M0"],
-            "M0 单流基准（当前 154 边同源最佳可行解）",
+            "M0 single-flow baseline (current best same-source feasible solution over 154 edges)",
         )
         self._load_solution_layout(
             "M2",
             selected["M2"],
-            "M2 多流分化布局（当前 154 边同源解，q=10%，ρ=10）",
+            "M2 multi-flow differentiated layout (current same-source solution over 154 edges, q=10%, rho=10)",
         )
 
     def _load_solution_layout(self, key: str, path: Path, description: str) -> None:
@@ -155,11 +155,11 @@ class MFHFLPVisualizationService:
         self.allocations[key] = allocation
         gap_text = ""
         if solution.mip_gap is not None:
-            gap_text = f"；MIP gap={100.0 * float(solution.mip_gap):.2f}%"
+            gap_text = f"; MIP gap={100.0 * float(solution.mip_gap):.2f}%"
         self.layout_meta[key] = {
             "id": key,
             "name": description,
-            "description": f"求解状态={solution.status}{gap_text}",
+            "description": f"Solver status={solution.status}{gap_text}",
             "status": solution.status,
             "mip_gap": solution.mip_gap,
             "objective": solution.objective,
@@ -172,7 +172,7 @@ class MFHFLPVisualizationService:
 
     def _network(self, layout_id: str) -> HospitalNetwork:
         if layout_id not in self.allocations:
-            raise ValueError(f"未知布局: {layout_id}")
+            raise ValueError(f"unknown layout: {layout_id}")
         footprint = self.data["dataset_info"].get("footprint", {})
         return HospitalNetwork(
             self.data["layout"],
@@ -191,9 +191,9 @@ class MFHFLPVisualizationService:
         stats = network.stats()
         return {
             "project": {
-                "name": "MF-HFLP 多流医院动态验证平台",
+                "name": "MF-HFLP multi-flow hospital dynamic validation platform",
                 "version": "1.1.0",
-                "purpose": "最终 F 实例布局的代表性轨迹演示与个体任务审计",
+                "purpose": "Representative trace demonstration and individual task audit for the final F-instance layouts",
             },
             "network": {
                 "nodes": stats.node_count,
@@ -222,16 +222,16 @@ class MFHFLPVisualizationService:
         seed = int(request.get("seed", 1))
         scale = float(request.get("demand_scale", 1.0))
         if layout_id not in self.allocations:
-            raise ValueError(f"未知布局: {layout_id}")
+            raise ValueError(f"unknown layout: {layout_id}")
         scenario_ids = {
             str(item.get("id")) for item in self.data["scenarios"].get("scenarios", [])
         }
         if scenario_id not in scenario_ids:
-            raise ValueError(f"未知场景: {scenario_id}")
+            raise ValueError(f"unknown scenario: {scenario_id}")
         if not 1 <= seed <= 2_147_483_647:
-            raise ValueError("随机种子必须是正整数")
+            raise ValueError("the random seed must be a positive integer")
         if not 0.05 <= scale <= 1.5:
-            raise ValueError("动态演示需求规模必须位于 5%..150%")
+            raise ValueError("the dynamic demonstration demand scale must lie within 5%..150%")
 
         network = self._network(layout_id)
         flows = self.generator.generate(scenario_id, seed, scale)
@@ -260,11 +260,11 @@ class MFHFLPVisualizationService:
                     "signature": network.external_port_signature(),
                 },
                 "timing_definitions": {
-                    "movement_time_min": "所有实际占用通道/电梯边的时长之和",
-                    "waiting_time_min": "因通道或电梯容量预约产生的延迟之和",
-                    "service_time_min": "各任务停靠点办理、检查、装卸或处置时间之和",
-                    "operational_time_min": "移动时间 + 等待时间",
-                    "total_time_min": "从请求时刻到完成时刻，含移动、等待和停靠服务",
+                    "movement_time_min": "Sum of the durations of all actual corridor/elevator edge occupancies",
+                    "waiting_time_min": "Sum of the delays caused by corridor or elevator capacity reservation",
+                    "service_time_min": "Sum of the registration, examination, loading/unloading, or disposal time at each task stop",
+                    "operational_time_min": "Movement time + waiting time",
+                    "total_time_min": "From the request time to the completion time, including movement, waiting, and stop service",
                 },
             }
         )

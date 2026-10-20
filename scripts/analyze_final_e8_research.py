@@ -25,17 +25,17 @@ COMPARISONS = (
     ("M2", "M0"),
 )
 METRICS: dict[str, dict[str, str]] = {
-    "average_travel_time_min": {"label": "平均纯移动时间", "unit": "min", "direction": "lower"},
-    "average_wait_min": {"label": "平均容量等待时间", "unit": "min", "direction": "lower"},
-    "p95_wait_min": {"label": "P95 等待时间", "unit": "min", "direction": "lower"},
-    "delivery_on_time_pct": {"label": "配送准时率", "unit": "%", "direction": "higher"},
-    "emergency_average_total_min": {"label": "急诊平均总耗时", "unit": "min", "direction": "lower"},
-    "waste_average_total_min": {"label": "废物流平均总耗时", "unit": "min", "direction": "lower"},
-    "clean_dirty_edge_minute_conflicts": {"label": "洁污边分钟冲突", "unit": "edge-min", "direction": "lower"},
-    "public_dirty_edge_minute_conflicts": {"label": "公众-污物流边分钟冲突", "unit": "edge-min", "direction": "lower"},
-    "mean_active_edge_peak_utilization_pct": {"label": "活跃边平均峰值利用率", "unit": "%", "direction": "lower"},
-    "total_edge_wait_min": {"label": "全网络累计边等待", "unit": "min", "direction": "lower"},
-    "total_elevator_trips": {"label": "电梯行程次数", "unit": "trips", "direction": "neutral"},
+    "average_travel_time_min": {"label": "Average pure movement time", "unit": "min", "direction": "lower"},
+    "average_wait_min": {"label": "Average capacity waiting time", "unit": "min", "direction": "lower"},
+    "p95_wait_min": {"label": "P95 waiting time", "unit": "min", "direction": "lower"},
+    "delivery_on_time_pct": {"label": "Delivery on-time rate", "unit": "%", "direction": "higher"},
+    "emergency_average_total_min": {"label": "Emergency average total time", "unit": "min", "direction": "lower"},
+    "waste_average_total_min": {"label": "Waste-stream average total time", "unit": "min", "direction": "lower"},
+    "clean_dirty_edge_minute_conflicts": {"label": "Clean-dirty edge-minute conflicts", "unit": "edge-min", "direction": "lower"},
+    "public_dirty_edge_minute_conflicts": {"label": "Public-waste-stream edge-minute conflicts", "unit": "edge-min", "direction": "lower"},
+    "mean_active_edge_peak_utilization_pct": {"label": "Mean active-edge peak utilization", "unit": "%", "direction": "lower"},
+    "total_edge_wait_min": {"label": "Network-wide cumulative edge waiting", "unit": "min", "direction": "lower"},
+    "total_elevator_trips": {"label": "Elevator trip count", "unit": "trips", "direction": "neutral"},
 }
 
 

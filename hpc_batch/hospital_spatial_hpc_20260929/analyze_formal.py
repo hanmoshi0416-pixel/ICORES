@@ -13,7 +13,7 @@ from solver_benchmark import instance, audit
 from mf_hflp.io import load_solution
 
 METHODS = ['B1', 'B2', 'B3', 'P1']
-LABELS = {'B1': '单轮逐层', 'B2': '多轮逐层', 'B3': '随机选组', 'P1': '代价选组'}
+LABELS = {'B1': 'single-pass floor-wise', 'B2': 'multi-pass floor-wise', 'B3': 'random grouping', 'P1': 'cost-based grouping'}
 COLORS = {'B1': '#31688e', 'B2': '#5b8967', 'B3': '#bb853d', 'P1': '#876798'}
 
 def digest(p):
@@ -113,8 +113,8 @@ def main():
                     failures=failures, complete=len(rows) == 96 and not failures,
                     provenance_sha256=hashes,
                     limitation='Recomputed all final objectives and constraints; does not prove optimality or model realism.')
-    write_json(out / '完整性与复核.json', evidence)
-    write_csv(out / '逐次运行结果.csv', rows)
+    write_json(out / 'completeness_and_review.json', evidence)
+    write_csv(out / 'per_run_results.csv', rows)
     if not evidence['complete']:
         raise SystemExit(f'Incomplete: {len(rows)}/96 validated, {len(missing)} missing, {len(failures)} failed; no final ranking written')
     summaries, strata, pairs = [], [], []
@@ -122,31 +122,31 @@ def main():
         for method in METHODS:
             rr = [r for r in rows if r['budget_s'] == budget and r['method'] == method]
             values = [r['final_objective'] for r in rr]
-            summaries.append(dict(预算秒=budget, 方法=method, 说明=LABELS[method], 次数=len(rr),
-                目标均值=statistics.mean(values), 目标中位数=statistics.median(values), 最好目标=min(values),
-                最差目标=max(values), 目标标准差=statistics.stdev(values),
-                平均改善百分比=statistics.mean(r['improvement_pct'] for r in rr),
-                有改善次数=sum(r['final_objective'] < r['initial_objective'] for r in rr),
-                平均实耗秒=statistics.mean(r['wall_s'] for r in rr),
-                最大预算超出秒=max(r['budget_overrun_s'] for r in rr),
-                最大内存MB=max(r['peak_rss_mb'] for r in rr)))
+            summaries.append(dict(budget_s=budget, method=method, description=LABELS[method], runs=len(rr),
+                objective_mean=statistics.mean(values), objective_median=statistics.median(values), best_objective=min(values),
+                worst_objective=max(values), objective_std=statistics.stdev(values),
+                mean_improvement_pct=statistics.mean(r['improvement_pct'] for r in rr),
+                runs_with_improvement=sum(r['final_objective'] < r['initial_objective'] for r in rr),
+                mean_wallclock_s=statistics.mean(r['wall_s'] for r in rr),
+                max_budget_overrun_s=max(r['budget_overrun_s'] for r in rr),
+                peak_memory_mb=max(r['peak_rss_mb'] for r in rr)))
             for start in ['start0', 'start1', 'start2', 'start3']:
                 ss = [r for r in rr if r['start'] == start]
-                strata.append(dict(预算秒=budget, 方法=method, 起点=start, 次数=len(ss),
-                    初始目标=ss[0]['initial_objective'], 目标均值=statistics.mean(r['final_objective'] for r in ss),
-                    平均改善百分比=statistics.mean(r['improvement_pct'] for r in ss),
-                    最好目标=min(r['final_objective'] for r in ss), 最差目标=max(r['final_objective'] for r in ss)))
+                strata.append(dict(budget_s=budget, method=method, start=start, runs=len(ss),
+                    initial_objective=ss[0]['initial_objective'], objective_mean=statistics.mean(r['final_objective'] for r in ss),
+                    mean_improvement_pct=statistics.mean(r['improvement_pct'] for r in ss),
+                    best_objective=min(r['final_objective'] for r in ss), worst_objective=max(r['final_objective'] for r in ss)))
         lookup = {(r['method'], r['start'], r['seed']): r for r in rows if r['budget_s'] == budget}
         for method, reference in [('B2', 'B1'), ('B3', 'B1'), ('P1', 'B1'), ('P1', 'B3')]:
             deltas = [lookup[(method, start, seed)]['final_objective'] - lookup[(reference, start, seed)]['final_objective']
                       for start in ['start0', 'start1', 'start2', 'start3'] for seed in [201, 202, 203]]
-            pairs.append(dict(预算秒=budget, 方法=method, 参照=reference, 配对数=len(deltas),
-                目标差均值=statistics.mean(deltas), 目标差中位数=statistics.median(deltas),
-                胜=sum(d < 0 for d in deltas), 平=sum(d == 0 for d in deltas), 负=sum(d > 0 for d in deltas),
-                解释='同起点同种子配对；负差更好；描述性统计，不是独立医院样本'))
-    write_csv(out / '方法汇总.csv', summaries)
-    write_csv(out / '按起点分层.csv', strata)
-    write_csv(out / '配对方法比较.csv', pairs)
+            pairs.append(dict(budget_s=budget, method=method, reference=reference, paired_runs=len(deltas),
+                objective_diff_mean=statistics.mean(deltas), objective_diff_median=statistics.median(deltas),
+                wins=sum(d < 0 for d in deltas), ties=sum(d == 0 for d in deltas), losses=sum(d > 0 for d in deltas),
+                interpretation='paired by identical start point and seed; negative differences are better; descriptive statistics, not independent hospital samples'))
+    write_csv(out / 'method_summary.csv', summaries)
+    write_csv(out / 'stratified_by_start.csv', strata)
+    write_csv(out / 'paired_method_comparison.csv', pairs)
     diagnostics = []
     for r in rows:
         ev = events_by_id[r['run_id']]
@@ -160,7 +160,7 @@ def main():
             builds_exhausting_budget=sum(e['status']=='budget_before_solver' for e in ev),
             build_seconds=sum(e['build_s'] for e in ev),
             statuses=json.dumps(statuses,ensure_ascii=False)))
-    write_csv(out / '邻域搜索诊断.csv', diagnostics)
+    write_csv(out / 'neighbourhood_search_diagnostics.csv', diagnostics)
     base = load_solution(ROOT / 'common_starts/start0.json')
     best = min((r for r in rows if r['budget_s'] == 600), key=lambda r: (r['final_objective'], r['run_id']))
     s = solutions[best['run_id']]
@@ -168,12 +168,12 @@ def main():
     for f, g in itertools.combinations(sorted(inst.functions), 2):
         before = inst.prox(f, g) * inst.dist(base.centers[f], base.centers[g])
         after = inst.prox(f, g) * inst.dist(s.centers[f], s.centers[g])
-        contributions.append(dict(科室一=f, 科室二=g, 联系权重=inst.prox(f, g), 原贡献=before, 新贡献=after, 变化=after-before))
-    assert abs(sum(r['变化'] for r in contributions) - (best['final_objective'] - 13670)) < 1e-6
-    write_csv(out / '最佳观测方案_全部科室对.csv', contributions)
-    changed = [dict(科室=f, 原中心=base.centers[f], 新中心=s.centers[f], 楼层=inst.floor_of[s.centers[f]])
+        contributions.append(dict(department_a=f, department_b=g, coupling_weight=inst.prox(f, g), contribution_before=before, contribution_after=after, change=after-before))
+    assert abs(sum(r['change'] for r in contributions) - (best['final_objective'] - 13670)) < 1e-6
+    write_csv(out / 'best_observed_all_department_pairs.csv', contributions)
+    changed = [dict(department=f, centre_before=base.centers[f], centre_after=s.centers[f], floor=inst.floor_of[s.centers[f]])
                for f in sorted(inst.functions) if base.centers[f] != s.centers[f]]
-    write_csv(out / '最佳观测方案_中心变更.csv', changed)
+    write_csv(out / 'best_observed_centre_changes.csv', changed)
     # Representative candidates are not selected using operational outcomes.
     selected, seen = [], set()
     for method in METHODS:
@@ -188,52 +188,52 @@ def main():
                                  center_hash=sh, duplicate_of=duplicate,
                                  solution=f"results/{args.phase}/{pick['run_id']}/solution.json"))
             seen.add(sh)
-    write_csv(out / '运行评价候选清单_空间筛选.csv', selected)
+    write_csv(out / 'candidate_list_spatial_screening.csv', selected)
     diagnostic_summary={m:dict(calls=statistics.median(r['calls'] for r in diagnostics if r['method']==m and r['budget_s']==600),
         unique=statistics.median(r['unique_groups'] for r in diagnostics if r['method']==m and r['budget_s']==600)) for m in METHODS}
-    p1 = [r for r in pairs if r['方法'] == 'P1' and r['参照'] == 'B3' and r['预算秒'] == 600][0]
-    text = f'''# 交大超算空间布局正式实验结果
+    p1 = [r for r in pairs if r['method'] == 'P1' and r['reference'] == 'B3' and r['budget_s'] == 600][0]
+    text = f'''# Formal Spatial Layout Experiment Results on the SJTU HPC cluster (Slurm)
 
-96/96 组已获得结果，并重新通过完整空间约束及目标复核。四种方法、四个共同起点、三个搜索种子、两档时间预算构成完整实验组合；没有删除无改善记录。
+Results were obtained for all 96/96 runs and re-verified against the complete spatial constraints and objective. Four methods, four common start points, three search seeds and two time budgets form the complete experiment grid; no record without improvement was deleted.
 
-## 这次回答了什么
+## What this round answers
 
-这次检验的是：**在已有楼层分配和 8% 面积放宽条件下，用相同预算调整层内空间，哪种搜索策略得到的可行目标更低，是否依赖起点？**
+This round tests the following question: **under an existing floor assignment and an 8% area relaxation, when the within-floor spatial layout is adjusted under the same time budget, which search strategy reaches a lower feasible objective, and does the answer depend on the start point?**
 
-四个起点属于同一座建筑、同一楼层分配；三个种子是搜索重复，不是三所医院。评价值是联系权重乘中心距离之和，没有物理时间单位。更低目标不自动等于更短等待或更高物资准时率。
+The four start points belong to the same building and the same floor assignment; the three seeds are search repetitions, not three hospitals. The evaluation value is the sum of contact weights multiplied by centre distances, and it has no physical time unit. A lower objective does not automatically mean shorter waiting or a higher material on-time rate.
 
-## 全部方法结果
+## Results for all methods
 
-{markdown_table(summaries, ['预算秒','方法','次数','目标均值','目标中位数','最好目标','最差目标','有改善次数','平均实耗秒'])}
+{markdown_table(summaries, ['budget_s','method','runs','objective_mean','objective_median','best_objective','worst_objective','runs_with_improvement','mean_wallclock_s'])}
 
-每个表格单元汇总四起点各三次运行，起点等权。标准差和范围见 CSV，属于本案例运行离散程度；不解释为跨医院置信区间。B1 完成一轮后允许提前终止，其预算是上限。其他方法按剩余墙钟预算迭代。时间预算包含每次建模、求解、候选检查与日志，通用数据读取与初始检查不计入。
+Each table cell aggregates three runs from each of the four start points, with equal weight on the start points. The standard deviation and the range are in the CSV and describe the run-to-run dispersion of this case only; they must not be interpreted as cross-hospital confidence intervals. B1 may stop early after completing one pass, and its time budget is an upper bound. The other methods iterate over the remaining wall-clock budget. The time budget includes every modelling, solve, candidate check and logging step; generic data loading and initial checks are not counted.
 
-## 相同起点、种子的配对比较
+## Paired comparison at identical start point and seed
 
-{markdown_table(pairs, ['预算秒','方法','参照','配对数','目标差均值','胜','平','负'])}
+{markdown_table(pairs, ['budget_s','method','reference','paired_runs','objective_diff_mean','wins','ties','losses'])}
 
-目标差为“方法减参照”，负值才是改善。600 秒下，代价选组 P1 相比随机选组 B3 为 {p1['胜']} 胜、{p1['平']} 平、{p1['负']} 负，平均目标差 {p1['目标差均值']:.3f}。该结果必须原样报告；不能仅因策略具有针对性就写成已证明有效的核心创新。
+The objective difference is "method minus reference", and only negative values are improvements. At 600 s, the cost-based grouping P1 gives {p1['wins']} wins, {p1['ties']} ties and {p1['losses']} losses against the random grouping B3, with a mean objective difference of {p1['objective_diff_mean']:.3f}. This result must be reported as it stands; it must not be written up as a core innovation already proved effective merely because the strategy is targeted.
 
-600 秒记录中，P1 的调用次数中位数为 {diagnostic_summary['P1']['calls']}，不同科室组数量中位数仅为 {diagnostic_summary['P1']['unique']}；B3 对应为 {diagnostic_summary['B3']['calls']} 和 {diagnostic_summary['B3']['unique']}。这说明当前 P1 大量重复少量邻域，属于可复查的停滞迹象；尚不能仅据此断定全部性能差距都由重复选组造成。邻域诊断 CSV 保留每次运行的调用、不同组数及接受次数。
+In the 600 s records, the median number of calls of P1 is {diagnostic_summary['P1']['calls']} and the median number of distinct department groups is only {diagnostic_summary['P1']['unique']}; the corresponding values for B3 are {diagnostic_summary['B3']['calls']} and {diagnostic_summary['B3']['unique']}. This shows that the current P1 repeats a small number of neighbourhoods many times, which is a checkable sign of stagnation; it is still not possible to conclude from this alone that the entire performance gap is caused by repeated grouping. The neighbourhood-diagnostics CSV retains the number of calls, the number of distinct groups and the number of acceptances for every run.
 
-B1 将剩余预算分配给尚未处理楼层，而 B2 每次调用最多 30 秒并重复建模，两者不只相差循环次数。因此不能把结果概括为“多轮方法普遍劣于单轮方法”；此次比较的是这两种具体预算分配配置。B3/P1 使用相同六科室组规模、同一子问题模型和单次时限，对针对性选组是否有效提供了更直接的对照。
+B1 allocates the remaining budget to the floors it has not yet processed, whereas B2 allows at most 30 s per call and rebuilds the model each time, so the two differ in more than the number of loop iterations. The results must therefore not be summarised as "multi-pass methods are generally worse than single-pass methods"; what is compared here are these two specific budget-allocation configurations. B3/P1 use the same six-department group size, the same subproblem model and a single time limit, which gives a more direct control on whether targeted grouping is effective.
 
-## 最佳观测方案及其范围
+## Best observed layout and its scope
 
-600 秒实验中目标最低的观测方案是 `{best['run_id']}`，目标 {best['final_objective']}；相对历史起点 13670 改善 {(13670-best['final_objective'])/13670*100:.3f}%，相对历史起点有 {len(changed)} 个科室中心改变。它是**此次已运行候选中的最好结果**，没有整院全局最优证明。子问题日志中的 gap/下界不能替代全模型的最优性证据。科室对贡献分解和所有中心变更已另存 CSV，保留改善与恶化的科室对。
+The observed layout with the lowest objective among the 600 s experiments is `{best['run_id']}`, with objective {best['final_objective']}; it improves on the historical start point 13670 by {(13670-best['final_objective'])/13670*100:.3f}%, and {len(changed)} department centres differ from the historical start point. It is **the best result among the candidates actually run here**, with no proof of whole-hospital global optimality. The gap/lower bound in the subproblem logs cannot replace optimality evidence for the full model. The pairwise contribution decomposition of departments and all centre changes are stored in separate CSV files, which retain both the improving and the worsening department pairs.
 
-`运行评价候选清单_空间筛选.csv` 按每种方法在历史起点和其他起点的 600 秒最低空间目标各选一个代表，平局按运行编号排序；重复中心映射已标记。候选筛选仅使用空间结果。加入历史起点和论文旧 L2 后开展共同任务运行评价；实际完成状态与结果以独立的《运行筛选与留出测试说明》为准，不能单凭本空间实验认定最终运行方案。
+`candidate_list_spatial_screening.csv` selects one representative per method as the lowest 600 s spatial objective at the historical start point and one at the other start points, with ties broken by run identifier; duplicate centre mappings are flagged. Candidate screening uses only the spatial results. After the historical start point and the earlier L2 of the paper are added, a common-task operational evaluation is carried out; the actual completion status and results are governed by the separate "Operational Screening and Held-out Test Notes", and the final operational layout must not be identified on the basis of this spatial experiment alone.
 
-## 可复查依据与尚缺实验
+## Checkable evidence and experiments still missing
 
-- `完整性与复核.json`：96 个结果的完整性、重新检查状态、原文件 SHA256。
-- `逐次运行结果.csv`：每次预算、耗时、目标、起点、主机、代码哈希、内存等；结果目录保留日志、布局、约束审计和迭代记录。
-- `按起点分层.csv`：起点敏感性；不得仅展示最有利起点。
-- 同一 CPU 分区、同一版本 HiGHS、每任务 2 线程；不同任务并行，单次 MILP 不跨节点。共享节点仍可能存在负载波动，运行时间只支持本平台有限预算的比较。
-- 本空间批次直接覆盖 E02、E04；E03 中 P1 对随机选组的比较可复用，但同层选组消融尚未做。E05/E06 由独立运行评价批次报告；E07 面积敏感性扩展、E08 重新生成楼层分配、E09 规模实验、E10 新压力测试没有被这 96 组替代。
-- 当前方法均基于历史楼层归属；不能写成从空白建筑直接生成整院最优布局，不能写成通过增加超算资源证明算法先进性。
+- `completeness_and_review.json`: completeness of the 96 results, the re-check status and the SHA256 of the original files.
+- `per_run_results.csv`: time budget, elapsed time, objective, start, host, code hash, memory and so on for every run; the result directories retain the logs, layouts, constraint audits and iteration records.
+- `stratified_by_start.csv`: start-point sensitivity; the most favourable start point must not be shown alone.
+- Same CPU partition, same HiGHS version, 2 threads per job; different jobs run in parallel and a single MILP does not span nodes. Shared nodes may still exhibit load fluctuation, so the run times only support comparisons at limited budgets on this platform.
+- This spatial batch directly covers E02 and E04; the comparison of P1 against random grouping in E03 can be reused, but the same-floor grouping ablation has not been done. E05/E06 are reported by the separate operational-evaluation batch; the E07 area-sensitivity extension, the E08 regeneration of floor assignments, the E09 scale experiments and the E10 new-stress tests are not replaced by these 96 runs.
+- All current methods are based on the historical floor assignment; they must not be written up as directly generating a whole-hospital optimal layout from an empty building, and they must not be written up as proving algorithmic superiority by adding HPC resources.
 '''
-    (out / '正式实验结果与论文表述.md').write_text(text)
+    (out / 'formal_results_and_paper_wording.md').write_text(text)
     if args.figures:
         plot(rows, strata, pairs, events_by_id, out)
     print(json.dumps(dict(validated=96, best_600=best, paired_p1_b3=p1), ensure_ascii=False, indent=2))
@@ -266,16 +266,16 @@ def plot(rows, strata, pairs, evs, out):
                 ax.scatter(xs, vals, s=32, marker=['o','s','^','D'][si], color=COLORS[method], alpha=.8, linewidths=.4, edgecolors='white')
             values = [r['final_objective'] for r in rows if r['budget_s'] == budget and r['method'] == method]
             ax.plot([k-.29,k+.29], [statistics.median(values)]*2, color='#243746', lw=1.5)
-        ax.set_title(f'{budget} 秒预算', loc='left')
+        ax.set_title(f'{budget} s budget', loc='left')
         ax.set_xticks(range(4), [m+'\n'+LABELS[m] for m in METHODS])
         ax.grid(axis='y', alpha=.16)
-    axes[0].set_ylabel('完整空间目标（越低越好）')
-    fig.suptitle('相同预算下的空间布局搜索结果', x=.085, ha='left', y=.96, fontsize=15)
+    axes[0].set_ylabel('full_spatial_objective (lower is better)')
+    fig.suptitle('Spatial layout search results under the same budget', x=.085, ha='left', y=.96, fontsize=15)
     from matplotlib.lines import Line2D
     fig.legend(handles=[Line2D([],[],color='#52616a',marker=marker,linestyle='None',label=label)
-        for marker,label in zip(['o','s','^','D'],['历史起点','扰动起点 1','扰动起点 2','扰动起点 3'])],
+        for marker,label in zip(['o','s','^','D'],['historical start','perturbed start 1','perturbed start 2','perturbed start 3'])],
         frameon=False,ncol=4,loc='upper left',bbox_to_anchor=(.078,.925),fontsize=9)
-    finish(fig, 'F01_空间目标分布', '每方法每档预算 12 次；点为单次结果，四种点形区分起点；短横线为中位数。全部结果均显示。')
+    finish(fig, 'F01_spatial_objective_distribution', '12 runs per method per budget level; points are single runs, four marker shapes distinguish the start points; short bars are medians. All results are shown.')
     fig, axes = plt.subplots(1,2,figsize=(11.8,5.4),sharey=True)
     fig.subplots_adjust(left=.085,right=.98,bottom=.20,top=.79,wspace=.18)
     for ax,budget in zip(axes,[180,600]):
@@ -291,28 +291,28 @@ def plot(rows, strata, pairs, evs, out):
             a=np.array(curves)
             ax.step(grid,np.median(a,axis=0),where='post',lw=1.6,color=COLORS[method],label=method)
             ax.fill_between(grid,np.quantile(a,.25,axis=0),np.quantile(a,.75,axis=0),step='post',color=COLORS[method],alpha=.09)
-        ax.set_title(f'{budget} 秒预算',loc='left');ax.set_xlabel('累计墙钟时间 / 秒');ax.set_xlim(0,actual_end);ax.set_xticks(np.linspace(0,budget,7));ax.grid(axis='y',alpha=.16)
-    axes[0].set_ylabel('在手可行目标');axes[1].legend(frameon=False,ncol=4,loc='upper right',bbox_to_anchor=(1,1.25))
-    fig.suptitle('求解过程中已获得的可行目标',x=.085,ha='left',y=.96,fontsize=15)
-    finish(fig,'F02_目标时间曲线','线为中位数，阴影为四分位范围；末次返回按实际时间显示（最多超出约 0.4 秒），提前结束后保留终止解。')
+        ax.set_title(f'{budget} s budget',loc='left');ax.set_xlabel('Cumulative wall-clock time / s');ax.set_xlim(0,actual_end);ax.set_xticks(np.linspace(0,budget,7));ax.grid(axis='y',alpha=.16)
+    axes[0].set_ylabel('Incumbent feasible objective');axes[1].legend(frameon=False,ncol=4,loc='upper right',bbox_to_anchor=(1,1.25))
+    fig.suptitle('Feasible objectives obtained during the solve',x=.085,ha='left',y=.96,fontsize=15)
+    finish(fig,'F02_objective_time_curves','Lines are medians, shading is the interquartile range; the final return is drawn at its actual time (exceeding the budget by at most about 0.4 s), and the terminating solution is kept after an early stop.')
     fig,axes=plt.subplots(1,2,figsize=(11.8,5.0),sharey=True)
     fig.subplots_adjust(left=.085,right=.9,bottom=.22,top=.83,wspace=.15)
     matrices=[]
     for budget in [180,600]:
-        matrices.append(np.array([[next(r['平均改善百分比'] for r in strata if r['预算秒']==budget and r['方法']==m and r['起点']==s)
+        matrices.append(np.array([[next(r['mean_improvement_pct'] for r in strata if r['budget_s']==budget and r['method']==m and r['start']==s)
                                   for m in METHODS] for s in ['start0','start1','start2','start3']]))
     maximum=max(float(a.max()) for a in matrices)
     for ax,budget,a in zip(axes,[180,600],matrices):
         im=ax.pcolormesh(np.arange(5)-.5,np.arange(5)-.5,a,cmap='Blues',vmin=0,vmax=maximum,shading='flat',rasterized=False)
         ax.set_ylim(3.5,-.5)
-        ax.set_xticks(range(4),METHODS);ax.set_yticks(range(4),['历史起点','扰动起点 1','扰动起点 2','扰动起点 3']);ax.set_title(f'{budget} 秒预算',loc='left')
+        ax.set_xticks(range(4),METHODS);ax.set_yticks(range(4),['historical start','perturbed start 1','perturbed start 2','perturbed start 3']);ax.set_title(f'{budget} s budget',loc='left')
         for i in range(4):
             for j in range(4):ax.text(j,i,f'{a[i,j]:.2f}%',ha='center',va='center',color='white' if a[i,j]>maximum*.6 else '#243746')
-    cax=fig.add_axes([.925,.22,.018,.61]);cb=fig.colorbar(im,cax=cax,label='相对各自起点的改善 / %')
+    cax=fig.add_axes([.925,.22,.018,.61]);cb=fig.colorbar(im,cax=cax,label='Improvement relative to its own start point / %')
     cb.solids.set_rasterized(False)
     cb.solids.set_edgecolor('face')
-    fig.suptitle('搜索结果对初始空间方案的敏感性',x=.085,ha='left',y=.96,fontsize=15)
-    finish(fig,'F03_起点敏感性','每格为三个搜索种子的平均改善；四个起点来自同一建筑、同一楼层分配，不代表四所独立医院。')
+    fig.suptitle('Sensitivity of the search results to the initial spatial layout',x=.085,ha='left',y=.96,fontsize=15)
+    finish(fig,'F03_start_sensitivity','Each cell is the mean improvement over the three search seeds; the four start points come from the same building and the same floor assignment and do not represent four independent hospitals.')
     fig,axes=plt.subplots(1,2,figsize=(11.8,5.2),sharey=True)
     fig.subplots_adjust(left=.09,right=.98,bottom=.23,top=.82,wspace=.15)
     for ax,budget in zip(axes,[180,600]):
@@ -321,10 +321,10 @@ def plot(rows, strata, pairs, evs, out):
             ds=[look[m,s,z]['final_objective']-look[ref,s,z]['final_objective'] for s in ['start0','start1','start2','start3'] for z in [201,202,203]]
             ax.scatter(k+np.linspace(-.23,.23,len(ds)),ds,s=28,color=COLORS[m],edgecolors='white',linewidths=.3)
             ax.plot([k-.27,k+.27],[statistics.mean(ds)]*2,color='#243746',lw=1.5)
-        ax.axhline(0,color='#687881',lw=.9,ls='--');ax.set_xticks(range(4),['B2 − B1','B3 − B1','P1 − B1','P1 − B3']);ax.set_title(f'{budget} 秒预算',loc='left');ax.grid(axis='y',alpha=.16)
-    axes[0].set_ylabel('相同起点与种子的目标差（负值更好）')
-    fig.suptitle('逐项配对比较，保留改善与退步',x=.09,ha='left',y=.96,fontsize=15)
-    finish(fig,'F04_配对方法差异','每点为一组相同起点、相同种子的差；短横线为均值。有限样本描述，未据此作跨医院显著性结论。')
+            ax.axhline(0,color='#687881',lw=.9,ls='--');ax.set_xticks(range(4),['B2 − B1','B3 − B1','P1 − B1','P1 − B3']);ax.set_title(f'{budget} s budget',loc='left');ax.grid(axis='y',alpha=.16)
+    axes[0].set_ylabel('Objective difference at identical start point and seed (negative is better)')
+    fig.suptitle('Item-wise paired comparison, retaining improvements and regressions',x=.09,ha='left',y=.96,fontsize=15)
+    finish(fig,'F04_paired_method_differences','Each point is one difference at an identical start point and seed; short bars are means. Descriptive statistics on a limited sample; no cross-hospital significance conclusion is drawn from this.')
 
 if __name__ == '__main__':
     main()

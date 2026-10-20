@@ -1,8 +1,0 @@
-{
-  "run_id": "B1_start2_s202_t600",
-  "objective": 12343,
-  "solution": "results/formal_v2/B1_start2_s202_t600/solution.json",
-  "solution_sha256": "0148068d318ea328ac451999db525c8fa09f42ef2ca0a80a4ec5eb4cf6ce9a56",
-  "renderer": "layout_renderer/visualizations/layouts.py; unchanged user floor geometry",
-  "note": "Shows center/occupation/area shares; not proof of operational benefit or globally optimal architectural design."
-}

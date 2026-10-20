@@ -42,10 +42,10 @@ class SimulationEngine:
             source = self.network.resolve_stop(origin)
             target = self.network.resolve_stop(destination)
             if source is None or target is None:
-                return self._failed(flow, current, all_nodes, segments, f"无法解析停靠点: {origin if source is None else destination}")
+                return self._failed(flow, current, all_nodes, segments, f"cannot resolve stop: {origin if source is None else destination}")
             route = self.network.shortest_path(source, target, flow.route_policy)
             if route is None or len(route.nodes) < 1:
-                return self._failed(flow, current, all_nodes, segments, f"策略 {flow.route_policy} 下无可行路径: {origin}->{destination}")
+                return self._failed(flow, current, all_nodes, segments, f"no feasible route under policy {flow.route_policy}: {origin}->{destination}")
             if all_nodes:
                 all_nodes.extend(route.nodes[1:])
             else:
@@ -57,7 +57,7 @@ class SimulationEngine:
                 travel_duration = self._travel_duration(edge.category, edge.distance, flow.speed_units_per_min)
                 edge_start = self._reserve(edge.key, current, travel_duration, flow.load_units, flow.route_policy, edge.capacity_per_min)
                 if edge_start is None:
-                    return self._failed(flow, current, all_nodes, segments, "容量排队超过仿真时域")
+                    return self._failed(flow, current, all_nodes, segments, "capacity queueing exceeds the simulation time horizon")
                 edge_wait = edge_start - current
                 waiting += edge_wait
                 self.edge_wait[edge.key] += edge_wait

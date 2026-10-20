@@ -72,7 +72,7 @@ decompresses it automatically (idempotent; the `.gz` files are kept).
 macOS Word font path.  Without that font the flag raises instead of silently
 substituting a fallback.  Omit `--figures` to produce only the CSV tables; the
 archived figures are committed under
-`hpc_batch/空间布局实验重设计_20260929/正式实验分析/` and `figures/`.
+`hpc_batch/spatial_experiment_redesign_20260929/formal_experiments/` and `figures/`.
 
 ## 6. Known limits that running the code does not remove
 

@@ -14,6 +14,9 @@ import matplotlib.pyplot as plt
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+# Folder name of the reference implementation inside the delivery archive.
+# The archive keeps its original Chinese folder names, so this literal cannot
+# be translated.
 REFERENCE_ROOT = PROJECT_ROOT.parent / "附件三：repro_fixed-参考论文的复线代码"
 sys.path.insert(0, str(REFERENCE_ROOT))
 

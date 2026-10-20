@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducible experiment entrypoint. See docs/操作指南.md."""
+"""Reproducible experiment entrypoint. See docs/operation_guide.md."""
 from __future__ import annotations
 import argparse,copy,csv,gc,hashlib,itertools,json,os,platform,sys,time,traceback
 from pathlib import Path

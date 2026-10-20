@@ -33,21 +33,21 @@ FLOW_COLORS = {
 
 
 FLOW_NAMES_ZH = {
-    "outpatient": "普通门诊患者",
-    "emergency_patient": "急诊患者",
-    "inpatient_transfer": "住院患者转运",
-    "visitor": "访客/陪护",
-    "staff": "医护及工作人员",
-    "clean_supply": "清洁医用物资",
-    "medicine": "药品",
-    "blood_product": "血液制品",
-    "meal": "餐饮配送",
-    "clean_linen": "清洁被服",
-    "dirty_linen": "污染被服",
-    "infectious_waste": "感染性医疗废物",
-    "general_waste": "普通垃圾",
-    "equipment": "医疗设备",
-    "body_transport": "遗体转运",
+    "outpatient": "Routine outpatient patient",
+    "emergency_patient": "Emergency patient",
+    "inpatient_transfer": "Inpatient transfer",
+    "visitor": "Visitor/companion",
+    "staff": "Clinical and non-clinical staff",
+    "clean_supply": "Clean medical supply",
+    "medicine": "Medicine",
+    "blood_product": "Blood product",
+    "meal": "Meal delivery",
+    "clean_linen": "Clean linen",
+    "dirty_linen": "Contaminated linen",
+    "infectious_waste": "Infectious medical waste",
+    "general_waste": "General waste",
+    "equipment": "Medical equipment",
+    "body_transport": "Body transport",
 }
 
 
@@ -68,15 +68,15 @@ class Flow:
 
     def __post_init__(self) -> None:
         if self.priority not in PRIORITY_RANK:
-            raise ValueError(f"不支持的优先级: {self.priority}")
+            raise ValueError(f"unsupported priority: {self.priority}")
         if len(self.stops) < 2:
-            raise ValueError("流动对象至少需要两个停靠点")
+            raise ValueError("a flow requires at least two stops")
         if len(self.dwell_after_stop) != len(self.stops):
-            raise ValueError("dwell_after_stop 必须与 stops 等长")
+            raise ValueError("dwell_after_stop must have the same length as stops")
         if not 0 <= self.start_time < 1440:
-            raise ValueError("start_time 必须位于 0..1439")
+            raise ValueError("start_time must be within 0..1439")
         if self.speed_units_per_min <= 0 or self.load_units <= 0:
-            raise ValueError("速度和占用单位必须为正数")
+            raise ValueError("speed and load units must be positive")
 
     @property
     def priority_rank(self) -> int:

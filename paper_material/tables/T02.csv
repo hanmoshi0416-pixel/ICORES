@@ -1,0 +1,9 @@
+study,main_subject,relation_to_this_paper
+Arnolds and Nickel 2015,location assignment inside a hospital and simulation-based optimisation ideas,an existing basis for interior layout and evaluation
+Helber et al. 2016,multiple transport links and hierarchical layout,an existing source for multi-flow links and staged methods
+Kvillum and Vigerust 2018,discrete location and area layout,a shared feasible region and a source for the case
+Arnolds and Gartner 2018,clinical path mining and layout,shows the importance of obtaining real demand
+Cubukcuoglu et al. 2022,"floor, zone and path workflow",differs from the fixed-path parameters of this paper
+Li et al. 2023,layout optimisation and use-phase simulation,combining optimisation with simulation is not a first of this paper
+Chen et al. 2024,EMR-driven patient flow layout,this paper has not yet obtained equivalent measured data
+this paper,"class network, fixed-path load and operational trade-offs",there are same-data technical ablations and operational trade-offs; not a systematic novelty-search proof

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""E07 - Stress suite and capacity sweep (压力套件与容量扫描)
+"""E07 - Stress suite and capacity sweep
 
 Paper:  Section 6.6; Suppl. Table A.1 (rows 8 and 11)
-Thesis: 表7-9 压力试验失败原因; 表7-10 一致性核查; 补充实验 E10
+Evidence: E10_stress_summary.csv, E10_all_400_simulations.csv, E10_failure_reason_classes.csv, E10_failed_task_diagnostics.csv
 Engine: scripts/research.py simulate (stress conditions) and completion_suite group E10
 """
 import sys

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""E04 - From-scratch floor assignment and relocation-count limits (从零楼层分配与中心改变量上限)
+"""E04 - From-scratch floor assignment and relocation-count limits
 
 Paper:  Section 3.5; Section 7.2; Suppl. Table A.1 (tab:app-coverage, rows 1 and 4)
-Thesis: 表4-4 从头分配及反馈; 表5-6 中心调整数量约束; 补充实验 E08 与 E11
+Evidence: E08_from_scratch_generation.csv, E08_per_candidate_failure_reasons.csv, E11_centre_change_limits.csv
 Engine: completion_suite/{prepare.py,run_job.py,analyze.py} with protocol.json groups E08 and E11
 """
 import sys

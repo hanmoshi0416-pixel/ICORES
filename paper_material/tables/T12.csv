@@ -1,0 +1,5 @@
+configuration,network,rho
+A,public,0
+B,classified,0
+C,public,10
+D,classified,10

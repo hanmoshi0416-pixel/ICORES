@@ -1,0 +1,9 @@
+constraint,basis,in_current_main_model
+unique centre and occupancy linkage,existing layout representation,enabled
+area capacity and minimum share,existing model and current parameters,enabled
+centre neighbourhood coverage,existing model and reconstructed adjacency,enabled
+"fixed floor, centre and coverage",business lock data,the complete main experiment enables all configuration locks
+window-adjacent positions,macro daylighting proxy,enabled depending on the function
+right-edge linkage,strengthened in the local implementation,"enabled; there is a serial repeat control, so a speed-up must not be presupposed"
+"hard zoning, minimum separation",optional implementation,switched off in this batch
+real doors and building regulations,professional material required,compliance must not be certified from the above constraints alone

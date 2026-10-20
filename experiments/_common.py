@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]                       # repository root
 BATCH = ROOT                                                     # reproducible batch at the root
 HPC = ROOT / "hpc_batch" / "hospital_spatial_hpc_20260929"       # SJTU pi cluster batch
-REDESIGN = ROOT / "hpc_batch" / "空间布局实验重设计_20260929"
+REDESIGN = ROOT / "hpc_batch" / "spatial_experiment_redesign_20260929"
 
 
 def _python() -> str:

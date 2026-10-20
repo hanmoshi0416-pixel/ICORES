@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""E11 - Analysis, figures and independent verification (汇总绘图与独立验收)
+"""E11 - Analysis, figures and independent verification
 
 Paper:  All figures (fig:*); Suppl. A.1 coverage note; the reproducibility claim itself
-Thesis: 表3-3 数据/模型/程序模块来源; 表7-10 一致性核查
+Evidence: figures/, tables/figure_index.csv, results/verification.json, manifests/delivery_sha256.json
 Engine: scripts/analyze.py, scripts/report.py, scripts/verify.py, scripts/check_environment.py
 """
 import sys

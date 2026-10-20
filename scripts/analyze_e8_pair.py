@@ -22,25 +22,25 @@ SCENARIOS = (
 )
 
 METRICS: dict[str, dict[str, str]] = {
-    "completion_rate_pct": {"label_zh": "完成率", "unit": "%", "direction": "higher"},
-    "average_distance": {"label_zh": "平均移动距离", "unit": "distance unit", "direction": "lower"},
-    "average_travel_time_min": {"label_zh": "平均纯移动时间", "unit": "min", "direction": "lower"},
-    "average_wait_min": {"label_zh": "平均容量等待时间", "unit": "min", "direction": "lower"},
-    "p95_wait_min": {"label_zh": "P95 等待时间", "unit": "min", "direction": "lower"},
-    "average_operational_time_min": {"label_zh": "平均运营时间", "unit": "min", "direction": "lower"},
-    "average_total_time_min": {"label_zh": "平均总耗时", "unit": "min", "direction": "lower"},
-    "delivery_on_time_pct": {"label_zh": "配送准时率", "unit": "%", "direction": "higher"},
-    "emergency_average_total_min": {"label_zh": "急诊平均总耗时", "unit": "min", "direction": "lower"},
-    "waste_average_total_min": {"label_zh": "废物流平均总耗时", "unit": "min", "direction": "lower"},
-    "clean_dirty_edge_minute_conflicts": {"label_zh": "洁污边分钟冲突", "unit": "edge-min", "direction": "lower"},
-    "public_dirty_edge_minute_conflicts": {"label_zh": "公众-污物流边分钟冲突", "unit": "edge-min", "direction": "lower"},
-    "peak_edge_utilization_pct": {"label_zh": "全网峰值边利用率", "unit": "%", "direction": "lower"},
-    "mean_active_edge_peak_utilization_pct": {"label_zh": "活跃边平均峰值利用率", "unit": "%", "direction": "lower"},
-    "p95_active_edge_peak_utilization_pct": {"label_zh": "P95 活跃边峰值利用率", "unit": "%", "direction": "lower"},
-    "peak_non_elevator_utilization_pct": {"label_zh": "非电梯峰值利用率", "unit": "%", "direction": "lower"},
-    "p95_non_elevator_utilization_pct": {"label_zh": "P95 非电梯利用率", "unit": "%", "direction": "lower"},
-    "total_edge_wait_min": {"label_zh": "全网络累计边等待", "unit": "min", "direction": "lower"},
-    "total_elevator_trips": {"label_zh": "电梯行程次数", "unit": "trips", "direction": "neutral"},
+    "completion_rate_pct": {"label_zh": "Completion rate", "unit": "%", "direction": "higher"},
+    "average_distance": {"label_zh": "Average travel distance", "unit": "distance unit", "direction": "lower"},
+    "average_travel_time_min": {"label_zh": "Average pure movement time", "unit": "min", "direction": "lower"},
+    "average_wait_min": {"label_zh": "Average capacity waiting time", "unit": "min", "direction": "lower"},
+    "p95_wait_min": {"label_zh": "P95 waiting time", "unit": "min", "direction": "lower"},
+    "average_operational_time_min": {"label_zh": "Average operational time", "unit": "min", "direction": "lower"},
+    "average_total_time_min": {"label_zh": "Average total time", "unit": "min", "direction": "lower"},
+    "delivery_on_time_pct": {"label_zh": "Delivery on-time rate", "unit": "%", "direction": "higher"},
+    "emergency_average_total_min": {"label_zh": "Emergency average total time", "unit": "min", "direction": "lower"},
+    "waste_average_total_min": {"label_zh": "Waste-stream average total time", "unit": "min", "direction": "lower"},
+    "clean_dirty_edge_minute_conflicts": {"label_zh": "Clean-dirty edge-minute conflicts", "unit": "edge-min", "direction": "lower"},
+    "public_dirty_edge_minute_conflicts": {"label_zh": "Public-waste-stream edge-minute conflicts", "unit": "edge-min", "direction": "lower"},
+    "peak_edge_utilization_pct": {"label_zh": "Network-wide peak edge utilization", "unit": "%", "direction": "lower"},
+    "mean_active_edge_peak_utilization_pct": {"label_zh": "Mean active-edge peak utilization", "unit": "%", "direction": "lower"},
+    "p95_active_edge_peak_utilization_pct": {"label_zh": "P95 active-edge peak utilization", "unit": "%", "direction": "lower"},
+    "peak_non_elevator_utilization_pct": {"label_zh": "Peak non-elevator utilization", "unit": "%", "direction": "lower"},
+    "p95_non_elevator_utilization_pct": {"label_zh": "P95 non-elevator utilization", "unit": "%", "direction": "lower"},
+    "total_edge_wait_min": {"label_zh": "Network-wide cumulative edge waiting", "unit": "min", "direction": "lower"},
+    "total_elevator_trips": {"label_zh": "Elevator trip count", "unit": "trips", "direction": "neutral"},
 }
 
 KEY_METRICS = (
@@ -180,7 +180,7 @@ def main() -> int:
                 unfavorable = None
                 ties = None
                 sign_test = None
-                effect = "中性指标"
+                effect = "neutral metric"
             else:
                 improvement_absolute = float(directional.mean())
                 improvement_pct = (
@@ -194,11 +194,11 @@ def main() -> int:
                 ties = int(np.sum(np.abs(directional) <= 1e-12))
                 sign_test = _exact_sign_test(directional)
                 if improvement_absolute > 1e-12:
-                    effect = "收益"
+                    effect = "benefit"
                 elif improvement_absolute < -1e-12:
-                    effect = "代价"
+                    effect = "cost"
                 else:
-                    effect = "无变化"
+                    effect = "no change"
 
             records.append(
                 {

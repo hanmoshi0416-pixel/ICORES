@@ -2,7 +2,7 @@
   "source": "论文重构与三维展示/代码/原始空间绘图",
   "purpose": "unchanged user-provided building geometry and layout renderer",
   "files": {
-    "来源SHA256.json": "1028a7c1654cb5ee86dbd7ebed135675d6f7a02da07ab438c1789a83284309a1",
+    "source_sha256.json": "1028a7c1654cb5ee86dbd7ebed135675d6f7a02da07ab438c1789a83284309a1",
     "department_names_zh.json": "a3952d749938459ace1c6b8e8e46c1108f358630dbaea1e9ca59ba2097d00dae",
     "paper_floor_manual/floor5.py": "b432281ef28937ae3eb49f1717921342ec7fb9f70a060d2c113cc3326b3209d1",
     "paper_floor_manual/floor1.py": "14099477350e6fa379cf8f600d62c1970f443a31253cdb62831596ed0b6291d3",

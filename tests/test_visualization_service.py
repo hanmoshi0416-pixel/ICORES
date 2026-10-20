@@ -93,12 +93,13 @@ class VisualizationServiceTests(unittest.TestCase):
         html = (PROJECT_ROOT / "visualization" / "web" / "index.html").read_text(encoding="utf-8")
         for element_id in ("flowTypeSelect", "flowSelect", "durationGrid", "stopList", "traversedList"):
             self.assertIn(f'id="{element_id}"', html)
-        for removed_text in (
-            "“停靠点”表示实际接受服务",
-            "时间定义",
-            "科研边界",
-        ):
-            self.assertNotIn(removed_text, html)
+        # The page is written for an English-reading audience, so it must not
+        # carry any Chinese wording at all.
+        for character in html:
+            self.assertFalse(
+                "\u4e00" <= character <= "\u9fff",
+                "the web page still contains a Chinese character: %r" % character,
+            )
 
         javascript = (PROJECT_ROOT / "visualization" / "web" / "app.js").read_text(encoding="utf-8")
         self.assertNotIn('el("timingNote")', javascript)

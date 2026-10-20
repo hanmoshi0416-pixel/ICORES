@@ -1,0 +1,1604 @@
+--- original/src/hammerfest/model_onestage.py
++++ research/src/hammerfest/model_onestage.py
+@@ -6,6 +6,7 @@
+ can be applied as additional preprocessing constraints.
+ """
+ from __future__ import annotations
++from hammerfest.portable_solver import make_solver
+ 
+ from dataclasses import dataclass
+ from typing import Any, Sequence
+@@ -168,7 +169,7 @@
+     if apply_locks:
+         _add_pulp_lock_constraints(m, pulp, inst, F, N, x, w, t)
+ 
+-    solver = pulp.PULP_CBC_CMD(
++    solver = make_solver(
+         msg=int(verbose),
+         timeLimit=time_limit,
+         threads=max(1, int(threads)),
+--- original/src/hammerfest/portable_solver.py
++++ research/src/hammerfest/portable_solver.py
+@@ -0,0 +1,10 @@
++"""Portable native-ARM solver for the allocation and reference CBC APIs."""
++import platform
++import pulp
++
++def make_solver(*,msg=False,timeLimit=None,threads=2,gapRel=None,**kwargs):
++    if platform.system()=='Darwin' and platform.machine()=='arm64':
++        import highspy
++        highspy.Highs.resetGlobalScheduler(True)
++        return pulp.HiGHS(msg=msg,timeLimit=timeLimit,threads=threads,gapRel=gapRel)
++    return pulp.PULP_CBC_CMD(msg=msg,timeLimit=timeLimit,threads=threads,gapRel=gapRel,**kwargs)
+--- original/src/mf_hflp/allocation_polisher.py
++++ research/src/mf_hflp/allocation_polisher.py
+@@ -7,6 +7,7 @@
+ rendered or passed to the dynamic simulator.
+ """
+ from __future__ import annotations
++from hammerfest.portable_solver import make_solver
+ 
+ import copy
+ import time
+@@ -262,14 +263,14 @@
+     for index, (name, objective, integral) in enumerate(stages):
+         remaining = max(1, int(deadline - time.monotonic()))
+         model.setObjective(objective)
+-        solver = pulp.PULP_CBC_CMD(
++        solver = make_solver(
+             msg=bool(verbose),
+             timeLimit=remaining,
+             threads=max(1, int(threads)),
+             gapRel=0.0,
+         )
+         model.solve(solver)
+-        if model.status != pulp.LpStatusOptimal:
++        if model.sol_status != pulp.LpSolutionOptimal:
+             raise RuntimeError(
+                 f"Allocation polishing stage {name} was not optimal: {pulp.LpStatus[model.status]}"
+             )
+@@ -295,7 +296,7 @@
+     before_count = sum(len(values) for values in source.placements.values())
+     metadata["allocation_polishing"] = {
+         "valid": True,
+-        "method": "fixed-center lexicographic CBC",
++        "method": "fixed-center lexicographic native MILP",
+         "centers_changed": 0,
+         "primary_objective_changed": False,
+         "primary_status_preserved": source.status,
+--- original/src/mf_hflp/io.py
++++ research/src/mf_hflp/io.py
+@@ -112,20 +112,10 @@
+ 
+ def allocation_to_centers(allocation: dict[str, Any]) -> dict[int, int]:
+     """Extract the largest-share location for each Df function from alloc JSON."""
+-    best: dict[int, tuple[float, int]] = {}
+-    for _floor, floor_data in allocation.get("floors", {}).items():
+-        for location, shares in floor_data.get("locations", {}).items():
+-            if not str(location).startswith("L"):
+-                continue
+-            location_id = int(str(location)[1:])
+-            for function, share in shares.items():
+-                if not str(function).startswith("D"):
+-                    continue
+-                function_id = int(str(function)[1:])
+-                candidate = (float(share), location_id)
+-                if candidate > best.get(function_id, (-1.0, -1)):
+-                    best[function_id] = candidate
+-    return {function: location for function, (_share, location) in best.items()}
++    from .sim.network import HospitalNetwork
++    mapping = HospitalNetwork._build_department_map(allocation)
++    return {int(f[1:]): int(node.rsplit("L", 1)[-1]) for f, node in mapping.items()}
++
+ 
+ 
+ def centers_to_allocation(
+@@ -172,4 +162,6 @@
+             shares = floors[floor]["locations"].setdefault(location_name, {})
+             shares[f"D{function}"] = round(fraction, 8)
+ 
+-    return {"floors": floors}
++    explicit = {f"D{f}": f"L{i}" for f, i in allocation_to_centers(base_allocation or {}).items()}
++    explicit.update({f"D{f}": f"L{solution.centers[f]}" for f in chosen if f in solution.centers})
++    return {"floors": floors, "centers": explicit, "center_rule": "explicit_optimization_center"}
+--- original/src/mf_hflp/multinetwork.py
++++ research/src/mf_hflp/multinetwork.py
+@@ -97,6 +97,7 @@
+         data["dataset_info"].get("functions", {}),
+         float(data["dataset_info"].get("footprint", {}).get("elevator_wait_units", 2.0)),
+         float(data["dataset_info"].get("footprint", {}).get("elevator_per_floor_units", 1.0)),
++        external_port_reference_allocation=data["alloc_1"],
+     )
+     location_nodes = {
+         int(node.name[1:]): identifier
+@@ -126,6 +127,8 @@
+             "category": edge.category,
+             "elevator": edge.elevator,
+             "capacity": edge.capacity_per_min,
++            "distance": edge.distance,
++            "allowed_policies": sorted(edge.allowed_policies),
+             # Optimisation uses a daily OD matrix.  Lambda therefore represents
+             # a configurable critical overlap window, not raw per-minute flow.
+             "exposure_threshold": edge.capacity_per_min * exposure_window_min,
+--- original/src/mf_hflp/research_protocol.py
++++ research/src/mf_hflp/research_protocol.py
+@@ -0,0 +1,45 @@
++"""Frozen protocol helpers, separate from historical E1--E8 scripts."""
++import copy, hashlib, json
++import numpy as np
++from .constants import FLOW_CLASSES,FLOW_TYPE_TO_CLASS
++from .flow_data import FlowMatrices
++from .sim.scenarios import ScenarioGenerator
++
++def graph_signature(network, *, physical_only=False):
++    from .sim.network import EXTERNAL_PORT_NAMES
++    rows=[(*sorted((e.a,e.b)),e.distance,e.capacity_per_min,e.category,sorted(e.allowed_policies)) for _,e in sorted(network.edges.items())
++          if not physical_only or e.category!='port' or e.a.rsplit(':',1)[-1] in EXTERNAL_PORT_NAMES or e.b.rsplit(':',1)[-1] in EXTERNAL_PORT_NAMES]
++    return hashlib.sha256(json.dumps(rows,sort_keys=True).encode()).hexdigest()
++
++def common_network(artifacts):
++    out=copy.deepcopy(artifacts)
++    out.distances={k:artifacts.distances['P'].copy() for k in FLOW_CLASSES}
++    out.paths={f'{k}:{i}:{j}':artifacts.path_edges('P',i,j)[:] for k in FLOW_CLASSES for i in range(1,89) for j in range(1,89)}
++    out.subnet_edges={k:artifacts.subnet_edges['P'][:] for k in FLOW_CLASSES}
++    out.metadata['policy_ablation']='all classes use public paths and public distances'
++    return out
++
++def internal_load_matrices(config,scenario_id,seeds):
++    """Mean daily internal, adjacent-leg load units. Never bridge external stops.
++    Non-D stops include external ports and internal service ports; their legs are
++    evaluated in simulation, outside this deliberately restricted objective.
++    """
++    generator=ScenarioGenerator(config)
++    matrices={k:np.zeros((57,57)) for k in FLOW_CLASSES}
++    rows=[]
++    for seed in seeds:
++        flows=generator.generate(scenario_id,seed,1.)
++        counts=dict(included_legs=0,external_legs=0,self_legs=0,load_units=0.)
++        for flow in flows:
++            key=FLOW_TYPE_TO_CLASS[flow.flow_type]
++            for a,b in zip(flow.stops,flow.stops[1:]):
++                if not (a.startswith('D') and a[1:].isdigit() and b.startswith('D') and b[1:].isdigit()):
++                    counts['external_legs']+=1;continue
++                i,j=int(a[1:])-1,int(b[1:])-1
++                if i==j: counts['self_legs']+=1;continue
++                matrices[key][i,j]+=flow.load_units
++                matrices[key][j,i]+=flow.load_units
++                counts['included_legs']+=1;counts['load_units']+=flow.load_units
++        rows.append(dict(seed=seed,generated_flows=len(flows),**counts))
++    matrices={k:v/len(seeds) for k,v in matrices.items()}
++    return FlowMatrices(matrices,{'per_seed':rows},{'scenario':scenario_id,'seeds':list(seeds),'unit':'load-unit trips/day','non_D_legs':'excluded from layout objective, including internal service ports; all retained in simulation','time_window_min':1440})
+--- original/src/mf_hflp/sim/event_simulation.py
++++ research/src/mf_hflp/sim/event_simulation.py
+@@ -0,0 +1,71 @@
++"""Chronological edge-arrival dispatcher; fixed routes, minute-slot capacities.
++
++This is an additional simulator, not a claim of clinical validation. Queues are
++nonpreemptive FCFS by edge arrival, with task priority breaking exact ties.
++"""
++from __future__ import annotations
++import heapq
++import itertools
++from .simulation import SimulationEngine
++from .models import FlowResult
++
++class EventSimulationEngine(SimulationEngine):
++    def run(self, flows):
++        queue, results = [], []
++        counter = itertools.count()
++        def push(time, flow, state):
++            heapq.heappush(queue, (time, -flow.priority_rank, flow.id, next(counter), flow, state))
++        for flow in flows:
++            steps, nodes, reason = [], [], None
++            for k, (origin, dest) in enumerate(zip(flow.stops, flow.stops[1:])):
++                a, b = self.network.resolve_stop(origin), self.network.resolve_stop(dest)
++                route = self.network.shortest_path(a,b,flow.route_policy) if a is not None and b is not None else None
++                if route is None:
++                    reason = f"Unroutable leg {origin}->{dest} under {flow.route_policy}"
++                    break
++                nodes.extend(route.nodes[1:] if nodes else route.nodes)
++                steps.extend(('edge', self.network.edge_between(a,b), a,b) for a,b in zip(route.nodes,route.nodes[1:]))
++                steps.append(('dwell', float(flow.dwell_after_stop[k+1])))
++            if reason:
++                results.append(self._failed(flow, flow.start_time, nodes, [], reason))
++                continue
++            state = dict(steps=steps, index=0, nodes=nodes, segments=[], wait=0., service=0., distance=0., first=None)
++            push(float(flow.start_time),flow,state)
++        while queue:
++            current, _, _, _, flow, state = heapq.heappop(queue)
++            if state['index'] == len(state['steps']):
++                results.append(FlowResult(id=flow.id, flow_type=flow.flow_type, subtype=flow.subtype,
++                    route_policy=flow.route_policy, priority=flow.priority, requested_start=flow.start_time,
++                    actual_start=state['first'] if state['first'] is not None else float(flow.start_time),
++                    completion_time=current, distance=state['distance'], waiting_time=state['wait'],
++                    service_time=state['service'], on_time=current<=flow.deadline_min if flow.deadline_min is not None else None,
++                    status='completed',nodes=state['nodes'],segments=state['segments'],stops=flow.stops))
++                continue
++            step = state['steps'][state['index']]
++            state['index'] += 1
++            if step[0] == 'dwell':
++                if current + step[1] > self.max_time:
++                    results.append(self._failed(flow,current,state['nodes'],state['segments'],'Service exceeds simulation horizon'))
++                else:
++                    state['service'] += step[1]
++                    push(current+step[1],flow,state)
++                continue
++            _,edge,a,b = step
++            duration=self._travel_duration(edge.category,edge.distance,flow.speed_units_per_min)
++            start=self._reserve(edge.key,current,duration,flow.load_units,flow.route_policy,edge.capacity_per_min)
++            if start is None:
++                results.append(self._failed(flow,current,state['nodes'],state['segments'],'Capacity queue exceeds simulation horizon'))
++                continue
++            state['wait'] += start-current
++            self.edge_wait[edge.key] += start-current
++            if state['first'] is None: state['first']=start
++            state['distance'] += edge.distance
++            na,nb=self.network.nodes[a],self.network.nodes[b]
++            state['segments'].append(dict(a=a,b=b,floor_a=na.floor,floor_b=nb.floor,x1=na.x,y1=na.y,x2=nb.x,y2=nb.y,
++                t0=start,t1=start+duration,category=edge.category,elevator=edge.elevator))
++            if edge.category=='elevator' and edge.elevator: self.elevator_trips[edge.elevator]+=1
++            push(start+duration,flow,state)
++        report=self._summarize(flows,sorted(results,key=lambda item:item.id))
++        report['engine']='chronological_edge_arrival_v1'
++        report['edge_minute_loads']=[dict(a=key[0],b=key[1],minute=m,load=v) for key,values in self.edge_usage.items() for m,v in values.items() if v>0]
++        return report
+--- original/src/mf_hflp/sim/network.py
++++ research/src/mf_hflp/sim/network.py
+@@ -19,14 +19,14 @@
+ }
+ 
+ PORT_DEFINITIONS = {
+-    "MAIN_ENTRANCE": {"anchor": "D6", "label": "医院主入口", "policies": ["public", "staff", "emergency"]},
+-    "EMERGENCY_ENTRANCE": {"anchor": "D16", "label": "急诊/救护入口", "policies": ["clinical", "emergency", "staff"]},
+-    "STAFF_ENTRANCE": {"anchor": "D10", "label": "员工入口", "policies": ["staff"]},
+-    "SERVICE_ENTRANCE": {"anchor": "D12", "label": "后勤收货入口", "policies": ["clean", "dirty", "restricted", "staff"]},
+-    "WASTE_EXIT": {"anchor": "D13", "label": "污物外运出口", "policies": ["dirty", "restricted", "staff"]},
+-    "PHARMACY": {"anchor": "D12", "label": "中心药房（虚拟服务点）", "policies": ["public", "clean", "clinical", "emergency", "staff"]},
+-    "BLOOD_BANK": {"anchor": "D11", "label": "血库（虚拟服务点）", "policies": ["clean", "clinical", "emergency", "staff"]},
+-    "MORGUE": {"anchor": "D13", "label": "太平间（虚拟服务点）", "policies": ["dirty", "restricted", "staff"]},
++    "MAIN_ENTRANCE": {"anchor": "D6", "label": "Hospital main entrance", "policies": ["public", "staff", "emergency"]},
++    "EMERGENCY_ENTRANCE": {"anchor": "D16", "label": "Emergency/ambulance entrance", "policies": ["clinical", "emergency", "staff"]},
++    "STAFF_ENTRANCE": {"anchor": "D10", "label": "Staff entrance", "policies": ["staff"]},
++    "SERVICE_ENTRANCE": {"anchor": "D12", "label": "Logistics goods-receipt entrance", "policies": ["clean", "dirty", "restricted", "staff"]},
++    "WASTE_EXIT": {"anchor": "D13", "label": "Waste removal exit", "policies": ["dirty", "restricted", "staff"]},
++    "PHARMACY": {"anchor": "D12", "label": "Central pharmacy (virtual service point)", "policies": ["public", "clean", "clinical", "emergency", "staff"]},
++    "BLOOD_BANK": {"anchor": "D11", "label": "Blood bank (virtual service point)", "policies": ["clean", "clinical", "emergency", "staff"]},
++    "MORGUE": {"anchor": "D13", "label": "Morgue (virtual service point)", "policies": ["dirty", "restricted", "staff"]},
+ }
+ 
+ # These five names are physical interfaces between the hospital and the
+@@ -63,7 +63,7 @@
+ 
+ 
+ class HospitalNetwork:
+-    """从现有楼层数据构建带通行策略的医院导航网络。"""
++    """Build a hospital navigation network with access policies from existing floor data."""
+ 
+     def __init__(
+         self,
+@@ -113,6 +113,13 @@
+             share, floor, location = max(options, key=lambda item: (item[0], -item[1], item[2]))
+             if share > 0:
+                 result[department] = node_id(floor, "LOC", location)
++        for department, location in allocation.get("centers", {}).items():
++            options = candidates.get(department, [])
++            match = [(share, floor, loc) for share, floor, loc in options if loc == location and share > 0]
++            if not match:
++                raise ValueError(f"Explicit center {department}:{location} has no positive occupancy")
++            _, floor, location = match[0]
++            result[department] = node_id(floor, "LOC", location)
+         return result
+ 
+     def _distance_lookup(self) -> dict[tuple[str, frozenset[str]], float]:
+@@ -173,7 +180,7 @@
+                 center = info.get("center")
+                 if center:
+                     identifier = node_id(floor, "ELEVATOR", name)
+-                    self._add_node(Node(identifier, floor, "ELEVATOR", name, float(center[0]), float(center[1]), f"{name} 电梯"))
++                    self._add_node(Node(identifier, floor, "ELEVATOR", name, float(center[0]), float(center[1]), f"{name} elevator"))
+                     elevator_nodes[name].append(identifier)
+ 
+             def add_geometric(a: str, b: str, category: str, capacity: float) -> None:
+@@ -186,9 +193,10 @@
+ 
+             for a, b in floor_data.get("corridor_connections", []):
+                 add_geometric(node_id(floor, "COR", a), node_id(floor, "COR", b), "corridor", 18.0)
+-            # 原始 Hammerfest 数据的部分走廊分支仅通过 location_neighbors
+-            # 表达连通关系。这里把它们视为房间前室/短连接段，否则楼层会被
+-            # 人为切成大量孤立分量。
++            # Some corridor branches in the original Hammerfest data express
++            # connectivity only through location_neighbors.  We treat them as
++            # room vestibules/short connector segments; otherwise a floor would
++            # be split artificially into many isolated components.
+             for a, b in floor_data.get("location_neighbors", []):
+                 add_geometric(node_id(floor, "LOC", a), node_id(floor, "LOC", b), "internal_connector", 10.0)
+             for location, corridor in floor_data.get("location_corridor_links", []):
+@@ -206,8 +214,10 @@
+                     nearest = min(corridor_ids, key=lambda item: self._euclidean(self.nodes[elevator_node], self.nodes[item]))
+                     self._add_edge(elevator_node, nearest, self._euclidean(self.nodes[elevator_node], self.nodes[nearest]), 5.0, "elevator_lobby", ALL_POLICIES, elevator)
+ 
+-        # 论文复原数据保留了空间中心点，但少数走廊连接未被显式发布。
+-        # 用同层最近组件补边，保证仿真不会因为数据缺口产生“假不可达”。
++        # The reconstructed thesis data preserves spatial centroids, but a few
++        # corridor connections were not explicitly published.  Connect to the
++        # nearest component on the same floor so that simulation does not
++        # produce "false unreachability" because of data gaps.
+         self._connect_floor_components()
+ 
+         for elevator, identifiers in elevator_nodes.items():
+@@ -228,7 +238,8 @@
+                 unseen = set(floor_nodes)
+                 components: list[set[str]] = []
+                 while unseen:
+-                    start = unseen.pop()
++                    start = min(unseen)
++                    unseen.remove(start)
+                     component = {start}
+                     stack = [start]
+                     while stack:
+@@ -259,7 +270,7 @@
+ 
+     def _connector_candidates(self, component: set[str]) -> list[str]:
+         preferred = [identifier for identifier in component if self.nodes[identifier].kind in {"COR", "ELEVATOR"}]
+-        return preferred or list(component)
++        return sorted(preferred or component)
+ 
+     def _location_label(self, floor: int, location: str) -> str:
+         departments = []
+--- original/src/mf_hflp/sim/simulation.py
++++ research/src/mf_hflp/sim/simulation.py
+@@ -42,25 +42,22 @@
+             source = self.network.resolve_stop(origin)
+             target = self.network.resolve_stop(destination)
+             if source is None or target is None:
+-                return self._failed(flow, current, all_nodes, segments, f"无法解析停靠点: {origin if source is None else destination}")
++                return self._failed(flow, current, all_nodes, segments, f"cannot resolve stop: {origin if source is None else destination}")
+             route = self.network.shortest_path(source, target, flow.route_policy)
+             if route is None or len(route.nodes) < 1:
+-                return self._failed(flow, current, all_nodes, segments, f"策略 {flow.route_policy} 下无可行路径: {origin}->{destination}")
++                return self._failed(flow, current, all_nodes, segments, f"no feasible route under policy {flow.route_policy}: {origin}->{destination}")
+             if all_nodes:
+                 all_nodes.extend(route.nodes[1:])
+             else:
+                 all_nodes.extend(route.nodes)
+-            # A task leg's reported distance comes solely from the published
+-            # integer L1..L88 OD matrix.  The detailed route below is retained
+-            # for animation, travel duration and edge-capacity reservations.
+-            distance += self.network.stop_distance(origin, destination)
++            distance += route.distance
+ 
+             for a, b in zip(route.nodes, route.nodes[1:]):
+                 edge = self.network.edge_between(a, b)
+                 travel_duration = self._travel_duration(edge.category, edge.distance, flow.speed_units_per_min)
+                 edge_start = self._reserve(edge.key, current, travel_duration, flow.load_units, flow.route_policy, edge.capacity_per_min)
+                 if edge_start is None:
+-                    return self._failed(flow, current, all_nodes, segments, "容量排队超过仿真时域")
++                    return self._failed(flow, current, all_nodes, segments, "capacity queueing exceeds the simulation time horizon")
+                 edge_wait = edge_start - current
+                 waiting += edge_wait
+                 self.edge_wait[edge.key] += edge_wait
+@@ -104,7 +101,7 @@
+             requested_start=flow.start_time,
+             actual_start=float(first_move if first_move is not None else flow.start_time),
+             completion_time=round(current, 2),
+-            distance=int(distance),
++            distance=round(distance, 6),
+             waiting_time=round(waiting, 2),
+             service_time=round(service_time, 2),
+             on_time=on_time,
+@@ -206,7 +203,14 @@
+             "clean_dirty_edge_minute_conflicts": conflicts["clean_dirty"],
+             "public_dirty_edge_minute_conflicts": conflicts["public_dirty"],
+             "elevator_trips": dict(sorted(self.elevator_trips.items())),
+-            "route_rule_violations": 0,
++            "route_rule_violations": sum(
++                not self.network.edge_between(seg["a"], seg["b"]).permits(item.route_policy)
++                for item in results for seg in item.segments
++            ),
++            "delivery_on_time_all_generated_pct": self._pct(
++                sum(item.on_time is True for item in delivery),
++                sum(flow.flow_type in DELIVERY_TYPES and flow.deadline_min is not None for flow in flows)
++            ),
+         }
+         return {
+             "metrics": metrics,
+@@ -214,7 +218,7 @@
+             "hourly_arrivals": hourly,
+             "edge_stats": edge_stats,
+             "flows": [item.to_dict() for item in results],
+-            "failures": [{"id": item.id, "type": item.flow_type, "reason": item.failure_reason} for item in failed[:100]],
++            "failures": [{"id": item.id, "type": item.flow_type, "reason": item.failure_reason} for item in failed],
+         }
+ 
+     def _conflicts(self) -> dict[str, int]:
+--- original/src/mf_hflp/solver.py
++++ research/src/mf_hflp/solver.py
+@@ -27,7 +27,7 @@
+ 
+ @dataclass(slots=True)
+ class SolverOptions:
+-    backend: Literal["auto", "pulp", "gurobi"] = "auto"
++    backend: Literal["auto", "pulp", "highs", "gurobi"] = "auto"
+     time_limit_s: int = 7200
+     threads: int = 4
+     mip_gap: float | None = None
+@@ -36,6 +36,9 @@
+     node_method: int | None = None
+     soft_mem_limit_gb: float | None = None
+     verbose: bool = False
++    log_path: str | None = None
++    seed: int = 0
++    strengthen: bool = True
+     apply_locks: bool = False
+     warm_start_centers: dict[int, int] = field(default_factory=dict)
+     warm_start_placements: dict[int, list[int]] = field(default_factory=dict)
+@@ -58,7 +61,7 @@
+ def resolve_backend(backend: str) -> str:
+     if backend == "auto":
+         return "gurobi" if importlib.util.find_spec("gurobipy") is not None else "pulp"
+-    if backend not in {"pulp", "gurobi"}:
++    if backend not in {"pulp", "highs", "gurobi"}:
+         raise ValueError(f"Unsupported backend: {backend}")
+     return backend
+ 
+@@ -225,7 +228,7 @@
+     if not pairs:
+         raise ValueError("No positive OD pair remains after filtering; cannot construct M1/M2")
+     backend = resolve_backend(solver_options.backend)
+-    if backend == "pulp":
++    if backend in {"pulp", "highs"}:
+         solution = _solve_multiflow_pulp(
+             model_name,
+             inst,
+@@ -387,6 +390,10 @@
+         for j in locations
+     }
+     _add_pulp_chapter5_constraints(model, pulp, inst, functions, locations, pairs, x, w, t, y)
++    if not solver_options.strengthen:
++        for name in list(model.constraints):
++            if name.startswith("yxtie_"):
++                del model.constraints[name]
+     if solver_options.apply_locks:
+         _add_pulp_lock_constraints(model, pulp, inst, functions, locations, x, w, t)
+     restriction_counts = _add_pulp_mf_restrictions(
+@@ -433,32 +440,82 @@
+         loads = {}
+         objective = efficiency
+     model += objective
++    for (f,i),v in w.items():
++        if solver_options.warm_start_placements:
++            v.setInitialValue(int(i in solver_options.warm_start_placements.get(f,[])))
++    for (f,i),v in t.items():
++        if solver_options.warm_start_fractions:
++            v.setInitialValue(solver_options.warm_start_fractions.get((f,i),0.))
+     _pulp_apply_warm_start(x, y, functions, locations, pairs, solver_options.warm_start_centers)
+ 
+-    solver = pulp.PULP_CBC_CMD(
+-        msg=int(solver_options.verbose),
+-        timeLimit=int(solver_options.time_limit_s),
+-        threads=max(1, int(solver_options.threads)),
+-        gapRel=solver_options.mip_gap,
+-        warmStart=bool(solver_options.warm_start_centers),
+-    )
++    if solver_options.backend == "highs":
++        trace_rows = []
++        class WarmHiGHS(pulp.HiGHS):
++            def callSolver(self, lp):
++                import numpy as np
++                initial=[v for v in lp.variables() if v.varValue is not None]
++                if initial:
++                    lp.solverModel.setSolution(len(initial),np.array([v.index for v in initial],dtype=np.int32),np.array([v.varValue for v in initial],dtype=float))
++                def observe(event):
++                    out=event.data_out
++                    row={"seconds":float(out.running_time),"incumbent":_finite_or_none(out.mip_primal_bound),"bound":_finite_or_none(out.mip_dual_bound),"gap":_finite_or_none(out.mip_gap),"nodes":int(out.mip_node_count)}
++                    if not trace_rows or row["seconds"]-trace_rows[-1]["seconds"]>=.1 or row["incumbent"]!=trace_rows[-1]["incumbent"]:
++                        trace_rows.append(row)
++                lp.solverModel.cbMipLogging.subscribe(observe)
++                lp.solverModel.cbMipImprovingSolution.subscribe(observe)
++                lp.solverModel.run()
++        solver = WarmHiGHS(msg=True, log_to_console=solver_options.verbose, timeLimit=solver_options.time_limit_s,
++                            threads=solver_options.threads, gapRel=solver_options.mip_gap,
++                            random_seed=solver_options.seed, log_file=solver_options.log_path or "")
++    else:
++        from hammerfest.portable_solver import make_solver
++        solver = make_solver(msg=solver_options.verbose, timeLimit=solver_options.time_limit_s,
++                                  threads=solver_options.threads, gapRel=solver_options.mip_gap,
++                                  logPath=solver_options.log_path,
++                                  warmStart=bool(solver_options.warm_start_centers))
+     started = time.time()
+     model.solve(solver)
+     runtime = time.time() - started
+-    centers, placements, fractions = _extract_pulp_solution(inst, functions, locations, x, w, t)
+-    objective_value = pulp.value(model.objective) if model.objective is not None and centers else None
++    if solver_options.backend == "highs":
++        h = model.solverModel
++        info = h.getInfo()
++        native_status = h.modelStatusToString(h.getModelStatus())
++        feasible = info.primal_solution_status == 2 and info.max_integrality_violation < 1e-5
++        bound = _finite_or_none(info.mip_dual_bound)
++        gap = _finite_or_none(info.mip_gap) if feasible else None
++        nodes = int(info.mip_node_count)
++        trace_rows.append({"seconds":float(h.getRunTime()),"incumbent":_finite_or_none(h.getObjectiveValue()) if feasible else None,"bound":bound,"gap":gap,"nodes":nodes})
++        if solver_options.log_path:
++            from pathlib import Path
++            import json
++            Path(solver_options.log_path+".trace.json").write_text(json.dumps(trace_rows,allow_nan=False,indent=2))
++    else:
++        feasible = model.sol_status in (pulp.LpSolutionOptimal, pulp.LpSolutionIntegerFeasible)
++        native_status = "Optimal" if model.sol_status == pulp.LpSolutionOptimal else pulp.LpSolution[model.sol_status]
++        bound = gap = nodes = None
++    # Never extract a fractional LP relaxation as an integer incumbent.
++    if feasible:
++        bad = [v.name for v in model.variables() if v.isInteger() and abs(v.value()-round(v.value())) > 1e-5]
++        bad += [name for name, c in model.constraints.items() if not c.valid(1e-5)]
++        if bad:
++            raise RuntimeError(f"Incumbent validation failed: {bad[:10]}")
++        centers, placements, fractions = _extract_pulp_solution(inst, functions, locations, x, w, t)
++    else:
++        centers, placements, fractions = {}, {}, {}
++    objective_value = pulp.value(model.objective) if feasible else None
++
+     solution = LayoutSolution(
+         model_name=model_name,
+-        status=pulp.LpStatus[model.status],
++        status=native_status,
+         objective=_finite_or_none(objective_value),
+         runtime_s=runtime,
+-        mip_gap=None,
++        mip_gap=gap,
+         centers=centers,
+         placements=placements,
+         fractions=fractions,
+         assignment={f: inst.floor_of[i] for f, i in centers.items()},
+         metadata={
+-            "backend_details": {"variables": len(x) + len(w) + len(t) + len(y), "restrictions": restriction_counts},
++            "backend_details": {"variables": len(model.variables()), "constraints": len(model.constraints), "restrictions": restriction_counts, "best_bound": bound, "node_count": nodes, "validated_incumbent": feasible, "log_path": solver_options.log_path},
+             "pulp_edge_load_variables": len(loads),
+             "pulp_theta_variables": len(theta),
+             "pulp_congestion_variables": len(congestion),
+--- original/scripts/analyze.py
++++ research/scripts/analyze.py
+@@ -0,0 +1,240 @@
++#!/usr/bin/env python3
++"""Build tables, paired uncertainty, source-linked thesis figures and report."""
++from research import *
++import gzip,runpy
++import pandas as pd
++import matplotlib
++matplotlib.use('Agg')
++import matplotlib.pyplot as plt
++from matplotlib import font_manager
++font=Path('/System/Library/Fonts/STHeiti Light.ttc')
++if font.exists():
++    font_manager.fontManager.addfont(str(font));plt.rcParams['font.family']=font_manager.FontProperties(fname=str(font)).get_name()
++plt.rcParams.update({'font.size':10,'axes.unicode_minus':False,'pdf.fonttype':42,'axes.spines.top':False,'axes.spines.right':False,'figure.dpi':130})
++F=ROOT/'figures';F.mkdir(exist_ok=True)
++INDEX=[]
++PALETTE=['#174a73','#d97706','#0d8070','#a34365']
++
++def finish(id,title,source,note=''):
++    fig=plt.gcf();fig.suptitle(f'{id}  {title}',fontsize=13)
++    fig.text(.01,.01,note or 'Reconstruction from public data and synthetic demand experiments; not measured in a hospital.',fontsize=8,color='#444')
++    fig.tight_layout(rect=(0,.055,1,.95));fig.savefig(F/f'{id}.pdf',bbox_inches='tight');fig.savefig(F/f'{id}.png',dpi=170,bbox_inches='tight');plt.close(fig)
++    INDEX.append(dict(id=id,title=title,file=f'figures/{id}.pdf',source=source,note=note,status='generated'))
++
++def diagram(id,title,items,note,source):
++    fig,ax=plt.subplots(figsize=(10,3.8));ax.axis('off');n=len(items)
++    for k,text in enumerate(items):
++        x=.05+k*.9/n;w=.8/n
++        ax.text(x+w/2,.55,text,ha='center',va='center',transform=ax.transAxes,bbox=dict(boxstyle='round,pad=.7',fc='#e7f0f4',ec=PALETTE[0]),fontsize=10)
++        if k<n-1:ax.annotate('',xy=(x+.9/n-.02,.55),xytext=(x+w+.02,.55),xycoords='axes fraction',arrowprops=dict(arrowstyle='->',color='#555'))
++    finish(id,title,source,note)
++
++def paired_rows(df,comparisons,extra_cols=None):
++    metrics=['average_travel_time_min','average_wait_min','p95_wait_min','emergency_average_total_min','delivery_on_time_all_generated_pct','clean_dirty_edge_minute_conflicts','completion_rate_pct']
++    rows=[];rng=np.random.default_rng(20260925)
++    groups=['scenario','demand_scale','capacity_scale','elevator_E1_closed','engine']
++    for lhs,rhs in comparisons:
++        for key,left in df[df.layout==lhs].groupby(groups):
++            right=df[df.layout==rhs]
++            for c,v in zip(groups,key):right=right[right[c]==v]
++            join=left.merge(right,on='seed',suffixes=('_left','_right'),validate='one_to_one')
++            if join.empty:continue
++            assert (join.task_sha256_left==join.task_sha256_right).all()
++            for metric in metrics:
++                delta=(join[metric+'_left']-join[metric+'_right']).to_numpy(float);n=len(delta)
++                boot=delta[rng.integers(0,n,(10000,n))].mean(1)
++                rows.append(dict(comparison=f'{lhs} - {rhs}',**dict(zip(groups,key)),metric=metric,n=n,left_mean=join[metric+'_left'].mean(),right_mean=join[metric+'_right'].mean(),mean_difference=delta.mean(),ci_low=np.quantile(boot,.025),ci_high=np.quantile(boot,.975),bootstrap_seed=20260925,resamples=10000))
++    return pd.DataFrame(rows)
++
++def static_tables():
++    inst,fm,art=prepared();rows=[]
++    for p in sorted((R/'solutions').glob('*.json')):
++        sol=load_solution(p);det=sol.metadata.get('backend_details',{})
++        rows.append(dict(name=p.stem,backend=sol.metadata.get('backend'),status=sol.status,has_solution=sol.has_solution,objective=sol.objective,bound=det.get('best_bound'),gap=sol.mip_gap,runtime=sol.runtime_s,wall=sol.metadata.get('total_wall_seconds'),variables=det.get('variables'),constraints=det.get('constraints'),requested_budget=sol.metadata.get('requested_budget')))
++    csvout('solver_results.csv',rows)
++    rows=[]
++    for name,path in [('historical_M0',ROOT/'data/imported/M0_historical_warm_start.json'),('historical_M2',ROOT/'data/imported/M2_historical_reference.json')]+[(f'{prefix}_{k}',R/f'solutions/{prefix}_{k}.json') for prefix in ('full','local') for k in 'ABCD']:
++        if not path.exists():continue
++        sol=load_solution(path)
++        if not sol.has_solution:continue
++        ev=evaluate_layout(sol,flow_matrices=fm,artifacts=art,inst=inst,exposure_window_min=1440)
++        save(R/f'evaluation/{name}.json',ev)
++        rows.append(dict(layout=name,efficiency=ev['weighted_efficiency'],hinge=ev['exposure_hinge'],shared_load_proxy=ev['CDX'],**{f'distance_{k}':v for k,v in ev['PT'].items()}))
++    csvout('full_static_evaluation.csv',rows)
++    smallinst=small_instance(6,[1,8,20,29,35,40,49,59,66]);smallfm=synthetic_flows(6,206);rows=[]
++    for kind in ['q','rho','stress_rho','strength_']:
++        for p in sorted((R/'solutions').glob(kind+'*.json')):
++            # Avoid classifying stress_rho as rho and unrelated names.
++            sol=load_solution(p)
++            if not sol.has_solution:continue
++            a=NetworkArtifacts.load(R/'frozen/stress_network') if kind=='stress_rho' else art
++            ev=evaluate_layout(sol,flow_matrices=smallfm,artifacts=a,inst=smallinst,exposure_window_min=1440)
++            rows.append(dict(name=p.stem,kind=kind,value=int(p.stem.removeprefix(kind)),efficiency=ev['weighted_efficiency'],hinge=ev['exposure_hinge'],runtime=sol.runtime_s,gap=sol.mip_gap,bound=sol.metadata['backend_details'].get('best_bound'),objective=sol.objective,status=sol.status))
++    csvout('technical_sensitivity.csv',rows)
++    return inst,fm,art
++
++def draw_network(ax,n,floor,centers=None):
++    for e in n.edges.values():
++        a,b=n.nodes[e.a],n.nodes[e.b]
++        if a.floor==b.floor==floor:ax.plot([a.x,b.x],[a.y,b.y],color='#b9c4cb',lw=.5,ls='--' if 'inferred' in e.category else '-')
++    loc=[v for v in n.nodes.values() if v.kind=='LOC' and v.floor==floor]
++    ax.scatter([v.x for v in loc],[v.y for v in loc],s=15,c='#174a73',zorder=3)
++    for v in loc:ax.text(v.x,v.y,v.name,fontsize=5,color='#333')
++    if centers:
++        for f,i in centers.items():
++            key=next((v for v in loc if v.name==f'L{i}'),None)
++            if key:
++                ax.scatter([key.x],[key.y],s=40,c='#d97706',zorder=4);ax.text(key.x+.6,key.y+.6,f'D{f}',fontsize=5,color='#9b3800')
++    ax.set_aspect('equal');ax.set_title(f'Floor {floor}',fontsize=9);ax.set_xlabel('Reconstructed plan x');ax.set_ylabel('Reconstructed plan y')
++
++def figures_static(inst,fm,art):
++    hospital_network=network(load_simulation_data()['alloc_1'])
++    diagram('F01','Scope of the study and levels of validation',['Reconstructed building\nfunctions and demand','Permission and path\nlayout model','Time-limited solve\nfeasibility audit','Independent task simulation\neffects and limits'],'The object of study is a reconstructed prototype; spatial safety and real operational usability require separate review.','results/frozen/config.json')
++    diagram('F02','Research questions and evidence chain',['Q1 permission network\nexhaustive enumeration and ablation','Q2 load proxy\ncounterexamples and sensitivity','Q3 computational cost\ncoverage and bounds','External operational evaluation\npaired-seed intervals'],'Zero penalty, performance degradation and non-convergence within the time limit are all retained as research results.','tables/small_correctness.csv; mechanism_ablation.csv; simulation_paired.csv')
++    fig,axes=plt.subplots(1,5,figsize=(16,4))
++    for floor,ax in enumerate(axes,1):draw_network(ax,hospital_network,floor)
++    finish('F03','Reconstructed floors and circulation network','data/simulation/layout.json; distance.json','Plan units are reconstructed coordinates; dashed lines are inferred connections and have not been verified on site.')
++    fig,ax=plt.subplots(figsize=(7,4));ax.axis('off')
++    positions=[(.15,.5),(.5,.5),(.85,.5)]
++    for (x,y),label in zip(positions,['L1\ncentre x=1\nshare t=0.2','L2\noccupancy w=1\nshare t=0.8','L3\ncirculation node\ncarries no functional area']):ax.text(x,y,label,ha='center',va='center',transform=ax.transAxes,bbox=dict(boxstyle='round',fc='#edf3f5',pad=.7))
++    ax.annotate('occupancy adjacency',xy=(.38,.72),xytext=(.15,.72),arrowprops=dict(arrowstyle='<->',color='#d97706'),xycoords='axes fraction');ax.annotate('actual traversable edge',xy=(.77,.27),xytext=(.5,.27),arrowprops=dict(arrowstyle='<->',color='#174a73'),xycoords='axes fraction')
++    finish('F04','Centres, occupancy shares and circulation edges are modelled separately','tests/test_research_protocol.py','Definitional illustration, not a solved hospital layout; explicit centres are not back-inferred from the largest share; some existing circulation connections still borrow spatial adjacency and must be verified on site.')
++    diagram('F05','Provenance tracking of figure results',['Raw inputs\nSHA-256','Frozen network/OD\nconfiguration and seeds','Solution and run JSON\nnative status/bound','CSV → PNG/PDF\nverification script'],'See manifests/; the shared package excludes licences, private keys and virtual environments.','manifests/frozen_inputs_and_code.json')
++    # Show a same-floor OD with a large policy-dependent distance difference.
++    candidates=[(art.distance('W',i,j)-art.distance('P',i,j),i,j) for i in range(1,89) for j in range(i+1,89) if inst.floor_of[i]==inst.floor_of[j]]
++    _,i,j=max(candidates);fig,axes=plt.subplots(1,4,figsize=(14,4))
++    pathrows=[]
++    for k,ax in zip('PSMW',axes):
++        for eid in art.path_edges(k,i,j):
++            e=art.edges[eid];xa,ya=e['x_a'],e['y_a']+60*(e['floor_a']-1);xb,yb=e['x_b'],e['y_b']+60*(e['floor_b']-1)
++            ax.plot([xa,xb],[ya,yb],c=PALETTE['PSMW'.index(k)],marker='.',lw=2,ls='--' if 'inferred' in e['category'] else '-')
++            pathrows.append(dict(flow=k,origin=i,destination=j,edge=eid,**e))
++        ax.set_title(f'{k}: L{i} → L{j}\nlength {art.distance(k,i,j):.2f}');ax.set_xlabel('x');ax.set_ylabel('y + 60x(floor-1)')
++    csvout('F06_paths.csv',pathrows);finish('F06','Path comparison of flow classes for the same OD','tables/F06_paths.csv','Floors are manually offset on the vertical axis; the distance is the sum of the raw edge lengths, and the line style marks inferred connections.')
++    c=pd.read_csv(T/'small_correctness.csv');fig,axes=plt.subplots(1,3,figsize=(11,3.5))
++    for (n,g),ax in zip(c.groupby('n_functions'),axes):
++        ax.bar(g.name.str[-1],g.enumerated_best,color=PALETTE);ax.set_title(f'{n} functions: {g.enumerated.iloc[0]} enumerated');ax.set_ylabel("Each configuration's own objective");ax.set_ylim(bottom=0)
++    finish('F07','Degenerate and non-degenerate small instances with enumeration checks','tables/small_correctness.csv','A/C use the public network, B/D use an analogous network; this figure compares optimal values of different objectives and must not be used directly to compute a method improvement rate.')
++    xx,yy=np.meshgrid(np.linspace(0,100,101),np.linspace(0,100,101));fig,axes=plt.subplots(1,2,figsize=(10,4))
++    for ax,z,title in [(axes[0],np.maximum(0,xx+yy-60),'Over-threshold load max(0, LC+LD-60)'),(axes[1],np.minimum(xx,yy),'Daily load overlap proxy min(LC,LD)')]:
++        im=ax.imshow(z,origin='lower',extent=(0,100,0,100),aspect='auto',cmap='viridis');fig.colorbar(im,ax=ax);ax.set_title(title,fontsize=10);ax.set_xlabel('LC');ax.set_ylabel('LD');ax.scatter([100,30],[0,20],c='red',marker='x')
++    finish('F08','Over-threshold load cannot replace clean-dirty co-occupancy','src/mf_hflp/evaluator.py','Counterexample to an arithmetic definition; not an observation from a hospital experiment, and not an infection probability.')
++    diagram('F09','Execution and acceptance workflow',['prepare\nfreeze data','small / full\nsolve and accept','polish / simulate\nlayouts and tasks','analyze / verify\nfigures and deliverables'],'Any configuration without a feasible solution keeps its failure record and is not included in the effect evaluation.','scripts/research.py')
++    se=pd.read_csv(T/'technical_sensitivity.csv');q=se[se.kind=='q'].sort_values('value');fig,axes=plt.subplots(1,2,figsize=(9,3.5))
++    axes[0].plot(q.value,q.efficiency,'o-',color=PALETTE[0]);axes[0].set_ylabel('Complete OD score (load units x distance)')
++    axes[1].plot(q.value,q.runtime,'o-',color=PALETTE[1]);axes[1].set_ylabel('Solver call seconds')
++    for ax in axes:ax.set_xlabel('Retained fraction of non-zero OD pairs q (%)');ax.set_xticks([10,25,50,100])
++    finish('F10','Complete score and computational cost of demand screening','tables/technical_sensitivity.csv; od_coverage.csv','Technical instance with 6 functions / 9 locations; the complete score is recomputed uniformly. The first batch suffered parallel load, so the times are descriptive only.')
++    if (T/'polishing.csv').exists():
++        po=pd.read_csv(T/'polishing.csv');fig,ax=plt.subplots(figsize=(9,4));x=np.arange(len(po));ax.bar(x-.18,po.before,.36,label='before polishing');ax.bar(x+.18,po.after,.36,label='after polishing');ax.set_xticks(x,po.name.str.replace('_historical','').str.replace('_warm_start',''),rotation=20);ax.set_ylabel('Number of function-location occupancy relations');ax.legend()
++        finish('F11','Paired results of polishing the fixed-centre assignments','tables/polishing.csv','The number of occupancy relations is not a physical room count; the invariants of the centres, the main objective and the simulation mapping are documented in the audit.')
++    ab=pd.read_csv(T/'mechanism_ablation.csv');fig,axes=plt.subplots(1,3,figsize=(11,3.6))
++    for (n,g),ax in zip(ab.groupby('n'),axes):
++        ax.bar(g.config,g.efficiency,color=PALETTE);ax.set_title(f'{n}-function technical instance');ax.set_ylabel('Complete score on the unified analogous network');ax.set_ylim(bottom=0)
++    finish('F12','Unified score of the four network and penalty configurations','tables/mechanism_ablation.csv','Time-limited solutions retain the gap; a single solve has no statistical interval; when the day-scale penalty is inactive it must not be claimed to be effective.')
++    fig,axes=plt.subplots(1,2,figsize=(10,4))
++    for kind,label in [('rho','normal capacity'),('stress_rho','capacity x0.02 technical stress')]:
++        g=se[se.kind==kind].sort_values('value')
++        axes[0].plot(g.value,g.efficiency,'o-',label=label);axes[1].plot(g.value,g.hinge,'o-',label=label)
++    for ax in axes:ax.set_xscale('symlog',linthresh=1);ax.set_xlabel('Penalty weight rho');ax.legend(fontsize=8)
++    axes[0].set_ylabel('Complete OD efficiency cost');axes[1].set_ylabel('Over-threshold load proxy')
++    finish('F13','Active range and cost of the penalty weight','tables/technical_sensitivity.csv','Capacity x0.02 is a deliberately constructed technical stress condition, not a calibrated hospital capacity.')
++    serial=T/'efficiency_serial_repeats.csv'
++    if serial.exists():
++        frame=pd.read_csv(serial);fig,axes=plt.subplots(1,2,figsize=(11,4));trace_rows=[]
++        for strong,label,color in [(0,'not strengthened',PALETTE[0]),(1,'right-marginal strengthened',PALETTE[1])]:
++            tr=pd.DataFrame(read(LOG/f'efficiency_r0_s{strong}.log.trace.json'))
++            for key,style in [('incumbent','-'),('bound','--')]:
++                valid=tr[key].notna() & (tr[key].abs()<1e20)
++                axes[0].step(tr.loc[valid,'seconds'],tr.loc[valid,key],where='post',label=label+(' feasible objective' if key=='incumbent' else ' lower bound'),c=color,ls=style)
++            trace_rows += [dict(strengthened=strong,**row) for row in tr.to_dict('records')]
++            group=frame[frame.strengthened==bool(strong)]
++            axes[1].scatter([strong]*len(group),group.runtime,label=label,c=color)
++        axes[0].set_xlabel('Solver runtime seconds');axes[0].set_ylabel('Objective and lower bound of the same model');axes[0].legend(fontsize=7)
++        axes[1].set_xticks([0,1],['not strengthened','right-marginal strengthened']);axes[1].set_ylabel('Call elapsed time (s, including the build interface)')
++        csvout('F14_native_trace.csv',trace_rows)
++        finish('F14','Serial strengthening control on the same model and native traces','tables/efficiency_serial_repeats.csv; F14_native_trace.csv','Left: first-round native callbacks; right: 3 timing repetitions with the same search seed, not 3 independent samples of a randomised algorithm.')
++    else:
++        raise RuntimeError('Run scripts/efficiency.py serially before plotting F14')
++    choices=['as_built','historical_M0','local_A','local_D'];present=[k for k in choices if (R/f'layouts/{k}.json').exists()];fig,axes=plt.subplots(len(present),5,figsize=(17,3*len(present)),squeeze=False)
++    for r,k in enumerate(present):
++        alloc=read(R/f'layouts/{k}.json');centers=allocation_to_centers(alloc)
++        for fl,ax in enumerate(axes[r],1):draw_network(ax,hospital_network,fl,centers);ax.set_title(f'{k} / floor {fl}',fontsize=9)
++    finish('F15','Explicit-centre layouts of the complete case','results/layouts/*.json','Shows centre positions only and does not replace room area subdivision or a construction plan; historical_M0 is the old solution re-evaluated.')
++    details=F/'layout_details';details.mkdir(exist_ok=True)
++    for k in present:
++        centers=allocation_to_centers(read(R/f'layouts/{k}.json'))
++        for floor in range(1,6):
++            fig,ax=plt.subplots(figsize=(8,6));draw_network(ax,hospital_network,floor,centers);ax.set_title(f'{k} / floor {floor} / explicit centres (not a construction layout)');fig.tight_layout()
++            fig.savefig(details/f'{k}_floor{floor}.pdf',bbox_inches='tight');plt.close(fig)
++    tiny=runpy.run_path(str(ROOT/'tests/test_research_protocol.py'));flows=[tiny['flow']('A',0,['A','C']),tiny['flow']('B',8,['B','C'])];old=SimulationEngine(tiny['TinyNetwork']()).run(flows);new=EventSimulationEngine(tiny['TinyNetwork']()).run(flows)
++    fig,axes=plt.subplots(1,2,figsize=(9,3.5));tr=[]
++    for ax,res,label in zip(axes,[old,new],['whole-route booking (old)','actual edge-arrival dispatch (new)']):
++        for yi,r in enumerate(res['flows']):
++            for seg in r['segments']:
++                ax.broken_barh([(seg['t0'],seg['t1']-seg['t0'])],(yi-.25,.5),facecolors=PALETTE[yi]);ax.text((seg['t0']+seg['t1'])/2,yi,f"{seg['a']}-{seg['b']}",ha='center',va='center',fontsize=8);tr.append(dict(engine=label,task=r['id'],**seg))
++        ax.set_yticks([0,1],['task A','task B']);ax.set_xlim(0,22);ax.set_title(label);ax.set_xlabel('minutes')
++    csvout('F16_micro_trace.csv',tr);finish('F16','Timing counterexample for early booking of a downstream corridor','tables/F16_micro_trace.csv','A hand-built micro example with two tasks, where the actual run produces the time intervals; resource capacity is 1, first-come-first-served and non-preemptive.')
++
++def dynamic_figures():
++    df=pd.read_csv(T/'simulation_runs.csv');base=df[(df.demand_scale==1)&(df.capacity_scale==1)&(~df.elevator_E1_closed)&(df.engine=='event')]
++    comparisons=[(a,b) for a,b in [('local_D','as_built'),('local_D','local_A'),('local_B','local_A'),('full_D','full_A'),('historical_M2','historical_M0')] if a in set(df.layout) and b in set(df.layout)]
++    pairs=paired_rows(df,comparisons);pairs.to_csv(T/'simulation_paired.csv',index=False,encoding='utf-8-sig')
++    base.groupby(['layout','scenario']).mean(numeric_only=True).to_csv(T/'simulation_means.csv',encoding='utf-8-sig')
++    use=pairs[(pairs.demand_scale==1)&(pairs.capacity_scale==1)&(~pairs.elevator_E1_closed)&(pairs.engine=='event')]
++    metrics=['average_travel_time_min','average_wait_min','emergency_average_total_min','clean_dirty_edge_minute_conflicts'];names=['Travel time difference (min)','Waiting time difference (min)','Emergency total time difference (min)','Clean-dirty co-occupancy difference (edge-minutes)']
++    for suffix,comp in [('',comparisons[0]),('_vs_A',('local_D','local_A'))]:
++        if comp not in comparisons:continue
++        g=use[use.comparison==' - '.join(comp)];fig,axes=plt.subplots(1,4,figsize=(15,4.5))
++        for ax,m,label in zip(axes,metrics,names):
++            rows=g[g.metric==m];y=np.arange(len(rows));ax.errorbar(rows.mean_difference,y,xerr=[rows.mean_difference-rows.ci_low,rows.ci_high-rows.mean_difference],fmt='o',capsize=3);ax.axvline(0,c='gray',lw=.8);ax.set_yticks(y,rows.scenario,fontsize=8);ax.set_xlabel(label)
++        finish('F17'+suffix,'Paired effects across the five scenarios: '+' − '.join(comp),'tables/simulation_paired.csv','20 independent test seeds per scenario; 10000 paired bootstrap resamples over seeds, pointwise 95% intervals, without multiple-comparison correction.')
++    g=base[base.scenario=='baseline'];fig,axes=plt.subplots(1,3,figsize=(11,4))
++    for ax,m,label in zip(axes,metrics,names):
++        sub=g[g.layout.isin(['local_A','local_D'])].pivot(index='seed',columns='layout',values=m)
++        if set(['local_A','local_D']).issubset(sub):
++            for _,row in sub.iterrows():ax.plot([0,1],row[['local_A','local_D']],'-o',alpha=.5,lw=.7,ms=3)
++        ax.set_xticks([0,1],['A public no penalty','D classified with penalty']);ax.set_ylabel(label.replace(' difference',''))
++    finish('F18','Run distributions by seed in the baseline scenario','tables/simulation_runs.csv','Lines connect identical task lists; a single task is not treated as an independent repeat.')
++    traces={}
++    for k in ['local_A','local_D']:
++        path=R/f'runs/{k}__baseline__s101__d1.0__c1.0__closed0__event_trace.json.gz'
++        if path.exists():
++            with gzip.open(path,'rt') as f:traces[k]=json.load(f)
++    if traces:
++        totals={}
++        for tr in traces.values():
++            for v in tr['edge_minute_loads']:
++                key=(v['a'],v['b']);totals[key]=totals.get(key,0)+v['load']
++        keys=sorted(totals,key=totals.get,reverse=True)[:10];fig,axes=plt.subplots(len(traces),1,figsize=(12,3.2*len(traces)),squeeze=False);heatrows=[]
++        for ax,(k,tr) in zip(axes[:,0],traces.items()):
++            matrix=np.zeros((len(keys),360))
++            for v in tr['edge_minute_loads']:
++                key=(v['a'],v['b'])
++                if key in keys and v['minute']<1800:matrix[keys.index(key),v['minute']//5]+=v['load']/5
++            im=ax.imshow(matrix,aspect='auto',extent=(0,1800,len(keys),0),vmin=0,vmax=max(e['capacity'] for t in traces.values() for e in t['edge_stats']),cmap='viridis');ax.set_yticks(np.arange(len(keys))+.5,[f'{a} / {b}' for a,b in keys],fontsize=6);ax.set_xlabel('minutes');ax.set_title(k+' / baseline / seed 101');plt.colorbar(im,ax=ax,label='Mean occupancy units per 5 minutes')
++            heatrows += [dict(layout=k,edge=f'{a}|{b}',minute_5min=bucket*5,mean_load=matrix[i,bucket]) for i,(a,b) in enumerate(keys) for bucket in range(360)]
++        csvout('F19_heatmap.csv',heatrows);finish('F19','Time-of-day load of the critical corridors','tables/F19_heatmap.csv; results/runs/*trace.json.gz','The same set of high-load corridors; the displayed occupancy load is not equated with clean-dirty co-occupancy or infection risk.')
++    ev=pd.read_csv(T/'full_static_evaluation.csv');means=base[base.scenario=='baseline'].groupby('layout').mean(numeric_only=True).reset_index();g=ev.merge(means,on='layout');fig,axes=plt.subplots(1,2,figsize=(10,4))
++    for ax,m in zip(axes,['average_wait_min','clean_dirty_edge_minute_conflicts']):
++        ax.scatter(g.hinge,g[m],c=PALETTE[0]);
++        last_label_y=-float('inf');span=max(float(g[m].max()-g[m].min()),.01)
++        for (value,hinge),same in g.groupby([m,'hinge'],sort=True):
++            names=set(same.layout)
++            if names=={'historical_M0','full_A','full_B','full_C','full_D'}: label='historical M0 / full A–D'
++            else:label='/'.join(same.layout).replace('local_A/local_C','local A/C').replace('local_B/local_D','local B/D')
++            label_y=max(value,last_label_y+span*.08);last_label_y=label_y
++            ax.annotate(label,(hinge,value),xytext=(.002,label_y),textcoords='data',fontsize=7,arrowprops=dict(arrowstyle='-',lw=.5,color='#888'))
++        ax.set_xlabel('Day-scale over-threshold load proxy');ax.set_ylabel('Waiting minutes' if m=='average_wait_min' else 'Clean-dirty co-occupancy edge-minutes')
++    finish('F20','Static load proxy against operational performance','tables/full_static_evaluation.csv; simulation_means.csv','If all values on the x-axis are 0 the correlation coefficient is not identifiable; no regression line is fitted and no predictive power of the proxy is claimed.')
++    g=pairs[(pairs.comparison=='local_D - local_A')&(pairs.scenario=='baseline')&(pairs.engine=='event')];fig,axes=plt.subplots(1,2,figsize=(11,4))
++    for ax,m,title in zip(axes,['average_wait_min','completion_rate_pct'],['Waiting time difference (min)','Completion rate difference (pp)']):
++        r=g[g.metric==m].copy();labels=[f"demand {x.demand_scale:g} / capacity {x.capacity_scale:g}"+('/E1 off' if x.elevator_E1_closed else '') for _,x in r.iterrows()];y=np.arange(len(r));ax.errorbar(r.mean_difference,y,xerr=[r.mean_difference-r.ci_low,r.ci_high-r.mean_difference],fmt='o',capsize=3);ax.set_yticks(y,labels,fontsize=8);ax.axvline(0,c='gray',lw=.8);ax.set_xlabel(title)
++    finish('F21','Paired effects of demand, capacity and elevator-outage perturbations','tables/simulation_paired.csv','10 seeds per perturbation condition and 20 baseline seeds; paths are recomputed after the E1 traversable edge is disabled. Cross-hospital generalisation is unverified.')
++    return df,pairs
++
++def main():
++    inst,fm,art=static_tables();figures_static(inst,fm,art);df,pairs=dynamic_figures();csvout('figure_index.csv',INDEX)
++    save(R/'analysis_summary.json',dict(runs=len(df),layouts=sorted(df.layout.unique()),base_runs=int(((df.demand_scale==1)&(df.capacity_scale==1)&(~df.elevator_E1_closed)&(df.engine=='event')).sum()),paired_rows=len(pairs),figures=len(INDEX),max_route_violations=int(df.route_rule_violations.max()),min_completion=float(df.completion_rate_pct.min())))
++    announce('Analysis tables and figures generated')
++if __name__=='__main__':main()
+--- original/scripts/area_sensitivity.py
++++ research/scripts/area_sensitivity.py
+@@ -0,0 +1,15 @@
++from research import *
++rows=[]
++for pct in (0.,4.,8.,12.):
++ inst=load_hammerfest_instance(apply_locks=True,neighbor_mode='paper_manual',area_increase_pct=pct,layout_neighbor_hops=1)
++ for name,path in [('historical_M0',ROOT/'data/imported/M0_historical_warm_start.json'),('local_A',R/'solutions/local_A.json'),('local_D',R/'solutions/local_D.json')]:
++  sol=load_solution(path);start=time.time()
++  try:
++   out=polish_fixed_center_allocation(sol,inst,time_limit=20,threads=2)
++   row=dict(layout=name,area_increase_pct=pct,status='fixed_centers_feasible',valid=out.audit['valid'],occupied=sum(map(len,out.solution.placements.values())),seconds=time.time()-start)
++   save(R/f'area/{name}_area{pct:g}.json',out.solution.to_dict())
++  except (RuntimeError,ValueError) as e:
++   message=str(e)
++   row=dict(layout=name,area_increase_pct=pct,status='fixed_centers_infeasible' if 'Infeasible' in message else 'unresolved',valid=False,seconds=time.time()-start,error=message)
++  rows.append(row);announce(str(row))
++  csvout('area_fixed_centers.csv',rows)
+--- original/scripts/check_environment.py
++++ research/scripts/check_environment.py
+@@ -0,0 +1,11 @@
++import sys,platform,json,os
++os.environ.setdefault("MPLCONFIGDIR",str(__import__("pathlib").Path(__file__).resolve().parents[1]/".mplconfig"))
++from pathlib import Path
++import pulp,highspy,gurobipy as gp,numpy,matplotlib
++root=Path(__file__).resolve().parents[1]
++result={'python':sys.version,'machine':platform.machine(),'highs':highspy.Highs().version(),'gurobi':gp.gurobi.version(),'license_file_exists':(root/'.private/gurobi.lic').exists()}
++try:
++ m=gp.Model();m.Params.OutputFlag=0;x=m.addVar(vtype=gp.GRB.BINARY);m.setObjective(x,gp.GRB.MAXIMIZE);m.optimize()
++ result['gurobi_small_probe']={'status':m.Status,'objective':m.ObjVal};m.dispose()
++except gp.GurobiError as e:result['gurobi_small_probe']={'error':str(e)}
++print(json.dumps(result,indent=2,ensure_ascii=False))
+--- original/scripts/check_hashes.py
++++ research/scripts/check_hashes.py
+@@ -0,0 +1,11 @@
++"""Read-only integrity check. Unlike verify.py, never refreshes the manifest."""
++from pathlib import Path
++import hashlib,json,sys
++root=Path(__file__).resolve().parents[1]
++manifest=json.loads((root/'manifests/delivery_sha256.json').read_text())
++bad=[]
++for name,value in manifest.items():
++ p=root/name
++ if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest()!=value:bad.append(name)
++print(json.dumps(dict(files_checked=len(manifest),passed=not bad,missing_or_changed=bad),ensure_ascii=False,indent=2))
++sys.exit(bool(bad))
+--- original/scripts/efficiency.py
++++ research/scripts/efficiency.py
+@@ -0,0 +1,12 @@
++from research import *
++# Run after all other optimization/simulation jobs finish. Same model and budget;
++# three solver seeds, no initial solution; right marginal is the only factor.
++_,_,art=prepared();inst=small_instance(6,[1,8,20,29,35,40,49,59,66]);fm=synthetic_flows(6,206)
++rows=[]
++for repeat in range(3):
++ for strong in (False,True):
++  name=f'efficiency_r{repeat}_s{int(strong)}'
++  # The generic runner's seed is fixed at 7: these are timing repeats, not independent search seeds.
++  sol=solve_record(name,inst,fm,art,rho=0,budget=30,locks=False,strengthen=strong)
++  rows.append(dict(name=name,repeat=repeat,strengthened=strong,runtime=sol.runtime_s,gap=sol.mip_gap,objective=sol.objective,bound=sol.metadata['backend_details']['best_bound'],status=sol.status))
++csvout('efficiency_serial_repeats.csv',rows)
+--- original/scripts/guard.py
++++ research/scripts/guard.py
+@@ -0,0 +1,18 @@
++from pathlib import Path
++import hashlib,json,sys
++root=Path(__file__).resolve().parents[1];path=root/'manifests/delivery_code_sha256.json'
++if path.exists():
++ expected=json.loads(path.read_text());changed=[]
++ for name,value in expected.items():
++  p=root/name
++  if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest()!=value:changed.append(name)
++ current={str(p.relative_to(root)) for folder in ['src','scripts','data','config','tests'] for p in (root/folder).rglob('*') if p.is_file() and '__pycache__' not in str(p) and p.suffix!='.pyc'}
++ changed += sorted(current-set(expected))
++ import importlib.metadata
++ envfile=root/'manifests/environment.json'
++ if envfile.exists():
++  for name,version in json.loads(envfile.read_text()).get('packages',{}).items():
++   if importlib.metadata.version(name)!=version:changed.append(f'package {name}: expected {version}')
++ if changed:
++  print('Code/data changed. Archive with scripts/new_batch.py before reusing named results:',*changed,sep='\n');sys.exit(1)
++print('Code/data reuse guard passed')
+--- original/scripts/local_search.py
++++ research/scripts/local_search.py
+@@ -0,0 +1,61 @@
++#!/usr/bin/env python3
++"""New deterministic full-OD center-neighborhood heuristic with exact allocation oracle.
++Added during 2026-09-25 audit; not part of student's historical implementation.
++"""
++from research import *
++from mf_hflp.validation import audit_locked_solution
++
++def run(label,art,rho,max_checks=60,max_rounds=6):
++    inst,fm,_=prepared();warm=load_solution(ROOT/'data/imported/M0_historical_warm_start.json')
++    target=R/f'solutions/local_{label}.json'
++    if target.exists():return
++    start=time.time();current=copy.deepcopy(warm);checks=0;events=[]
++    def score(centers):
++        s=copy.copy(current);s.centers=centers
++        ev=evaluate_layout(s,flow_matrices=fm,artifacts=art,inst=inst,exposure_window_min=1440)
++        return ev['weighted_efficiency']+rho*ev['exposure_hinge']
++    cost=score(current.centers)
++    # Geometry-independent candidate eligibility; joint allocation checked by MILP.
++    eligible={}
++    for f in inst.functions:
++        eligible[f]=[]
++        for i in inst.locations:
++            if inst.center_locked_to(f) is not None and i!=inst.center_locked_to(f):continue
++            if inst.locked_to_floor(f) is not None and inst.floor_of[i]!=inst.locked_to_floor(f):continue
++            if inst.floor_of[i] in inst.forbidden_floors(f):continue
++            area=sum(sorted([inst.area_location[j] for j in [i]+inst.neighbors.get(i,[])],reverse=True)[:inst.max_spread[f]])
++            if area+1e-6<inst.area_function[f]:continue
++            if not set(inst.covers_required(f)).issubset({i,*inst.neighbors.get(i,[])}):continue
++            eligible[f].append(i)
++    for iteration in range(max_rounds):
++        candidates=[];c=current.centers
++        moves=[{f:i} for f in inst.functions for i in eligible[f] if i!=c[f]]
++        moves += [{f:c[g],g:c[f]} for f in inst.functions for g in inst.functions if f<g and c[g]!=c[f] and c[g] in eligible[f] and c[f] in eligible[g]]
++        for move in moves:
++            trial={**c,**move}
++            if any(sum(j==i for j in trial.values())>inst.max_centers[i] for i in set(move.values())):continue
++            if any(inst.floor_of[trial[f]]!=inst.floor_of[trial[g]] for f,g in inst.same_floor_pairs()):continue
++            value=score(trial)
++            if value<cost-1e-6:candidates.append((value,tuple(sorted(move.items())),trial))
++        candidates.sort(key=lambda x:(x[0],x[1]));accepted=False
++        for value,move,trial in candidates:
++            if checks>=max_checks:break
++            checks+=1;candidate=copy.deepcopy(current);candidate.centers=trial;candidate.assignment={f:inst.floor_of[i] for f,i in trial.items()}
++            event=dict(round=iteration,check=checks,move=dict(move),candidate_objective=value,previous_objective=cost)
++            try:
++                # The oracle optimizes occupancy/fractions with centers fixed.
++                oracle=polish_fixed_center_allocation(candidate,inst,time_limit=10,threads=2)
++                if not oracle.audit['valid']:raise RuntimeError('allocation audit rejected')
++                current=oracle.solution;cost=value;event.update(accepted=True,elapsed=time.time()-start);accepted=True
++            except (RuntimeError,ValueError) as e:event.update(accepted=False,reason=str(e),elapsed=time.time()-start)
++            events.append(event)
++            if accepted:break
++        announce(f'local_{label}: round {iteration}, checks {checks}, cost {cost:.4f}, accepted {accepted}')
++        if not accepted or checks>=max_checks:break
++    current.model_name='local_'+label;current.status='FeasibleHeuristic';current.objective=cost;current.mip_gap=None;current.runtime_s=time.time()-start
++    current.metadata=dict(method='new deterministic best-improvement center moves/swaps with fixed-center MILP allocation oracle',original_code=False,full_OD=True,q=100,rho=rho,window_min=1440,max_checks=max_checks,max_rounds=max_rounds,oracle_time_limit=10,initial_source='data/imported/M0_historical_warm_start.json',backend='HiGHS oracle',events=events,centers_changed=sum(current.centers[f]!=warm.centers[f] for f in inst.functions),no_global_bound=True)
++    save(target,current.to_dict());save(R/f'audits/local_{label}.json',audit_polished_allocation(current,inst));csvout(f'local_{label}_trace.csv',events)
++
++if __name__=='__main__':
++    _,_,art=prepared();common=common_network(art)
++    for label,a,rho in [('A',common,0),('B',art,0),('C',common,10),('D',art,10)]:run(label,a,rho)
+--- original/scripts/new_batch.py
++++ research/scripts/new_batch.py
+@@ -0,0 +1,12 @@
++from pathlib import Path
++import shutil,datetime
++root=Path(__file__).resolve().parents[1];dest=root/'archives'/datetime.datetime.now().strftime('%Y%m%d_%H%M%S');dest.mkdir(parents=True,exist_ok=False)
++for name in ['src','scripts','data','config','docs']:
++ shutil.copytree(root/name,dest/name,ignore=shutil.ignore_patterns('__pycache__'))
++for name in ['results','tables','figures','logs','manifests','paper_material']:
++ p=root/name
++ if p.exists():shutil.move(str(p),str(dest/name))
++ p.mkdir(exist_ok=True)
++for name in ['requirements-lock.txt','requirements.txt','run.command','README.md','pyproject.toml']:
++ shutil.copy2(root/name,dest/name)
++print('Archived previous batch:',dest)
+--- original/scripts/package.py
++++ research/scripts/package.py
+@@ -0,0 +1,34 @@
++from pathlib import Path
++import zipfile,hashlib,json,difflib,csv
++root=Path(__file__).resolve().parents[1]
++# Name of the baseline bundle inside the delivery archive.  The archive keeps
++# its original Chinese folder names, so this literal cannot be translated.
++original=root.parent/'附件四：提出的新方法MF-HFLP'
++patch=[];changes=[]
++for folder in ['src','scripts','tests']:
++ for p in sorted((root/folder).rglob('*.py')):
++  if '__pycache__' in str(p):continue
++  rel=p.relative_to(root);op=original/rel;before=op.read_text() if op.exists() else '';after=p.read_text()
++  if before!=after:
++   patch.extend(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile='original/'+str(rel),tofile='research/'+str(rel)))
++   changes.append(dict(file=str(rel),status='modified' if op.exists() else 'added',sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
++(root/'docs/code_change_patch.diff').write_text(''.join(patch))
++with (root/'tables/code_changes.csv').open('w',encoding='utf-8-sig',newline='') as f:
++ w=csv.DictWriter(f,['file','status','sha256']);w.writeheader();w.writerows(changes)
++# Add the diff before the final verify pass, then package with --zip only.
++if '--zip' in __import__('sys').argv:
++ # File name of the shareable archive as it is written next to the
++ # repository.  It is an external artefact name, kept verbatim.
++ target=root.parent/'医院多流布局_代码结果与操作指南_可分享.zip'
++ allowed=['src','scripts','data','config','tests','docs','logs','manifests','results','tables','figures','paper_material']
++ with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
++  for name in allowed:
++   for p in sorted((root/name).rglob('*')):
++    if p.is_file() and '__pycache__' not in str(p) and p.suffix!='.pyc' and p != root/'logs/package.json':
++     z.write(p,Path(root.name)/p.relative_to(root))
++  for name in ['README.md','run.command','requirements-lock.txt','requirements.txt','pyproject.toml','.gitignore']:
++   z.write(root/name,Path(root.name)/name)
++ with zipfile.ZipFile(target) as z:
++  assert z.testzip() is None
++  assert all(not any(x in name for x in ['.private/','.venv/','gurobi.lic','activation.log']) for name in z.namelist())
++ print(json.dumps(dict(zip=str(target),bytes=target.stat().st_size,sha256=hashlib.sha256(target.read_bytes()).hexdigest()),ensure_ascii=False))
+--- original/scripts/report.py
++++ research/scripts/report.py
+@@ -0,0 +1,144 @@
++#!/usr/bin/env python3
++from research import *
++import pandas as pd
++import shutil
++from mf_hflp.constants import FLOW_TYPE_TO_CLASS,FLOW_POLICY
++from mf_hflp.sim.scenarios import BASE_COUNTS
++
++def md(frame):
++    frame=frame.copy()
++    def cell(x):
++        if isinstance(x,float):return '' if pd.isna(x) else f'{x:.5g}'
++        return str(x).replace('|','/').replace('\n',' ')
++    return '| '+' | '.join(map(str,frame.columns))+' |\n| '+' | '.join(['---']*len(frame.columns))+' |\n'+'\n'.join('| '+' | '.join(cell(x) for x in r)+' |' for r in frame.itertuples(index=False,name=None))
++
++def main():
++    inst,fm,art=prepared();summ=read(R/'analysis_summary.json');runs=pd.read_csv(T/'simulation_runs.csv');pairs=pd.read_csv(T/'simulation_paired.csv');static=pd.read_csv(T/'full_static_evaluation.csv');solver=pd.read_csv(T/'solver_results.csv');correct=pd.read_csv(T/'small_correctness.csv')
++    actual=int((runs.execution=='executed').sum());aliases=len(runs)-actual
++    group=pairs[(pairs.comparison=='local_D - local_A')&(pairs.demand_scale==1)&(pairs.capacity_scale==1)&(~pairs.elevator_E1_closed)&(pairs.engine=='event')]
++    baseline_effect=group[group.scenario=='baseline'].set_index('metric')
++    selected=group[group.metric.isin(['average_travel_time_min','average_wait_min','emergency_average_total_min','clean_dirty_edge_minute_conflicts'])][['scenario','metric','n','mean_difference','ci_low','ci_high']]
++    stat=static.set_index('layout');improve=(stat.loc['historical_M0','efficiency']-stat.loc['local_D','efficiency'])/stat.loc['historical_M0','efficiency']*100
++    tests=(LOG/'tests_research_final.log').read_text();testline=next((s for s in reversed(tests.splitlines()) if ' passed' in s),'see log')
++    report=f'''# Experimental Results Report and Boundaries for Paper Use
++
++This report is generated by `scripts/report.py` from the JSON/CSV files in this directory. The original code, the historical layouts, the methods newly added in this batch, and the re-run results are marked separately. This batch is a reconstruction from public sources together with synthetic task experiments; it is not in-hospital measurement and not completed engineering-application validation.
++
++## 1. What Has Been Completed
++
++- A standalone local Python environment has been established; the restricted Gurobi build was verified by solving small models. Official activation with the user key returned ERROR 203, so a full licence was not obtained; the full models use HiGHS.
++- Core regression suite: `{testline}`. The legacy web/HPC and other full test suites still have external dependencies or fail under the old semantics; the first-run log is retained, and it is not claimed that every function of the original software passes.
++- 12 small instances match exhaustive enumeration over all legal centres, with a maximum objective error of `{correct.absolute_error.max():.3g}`.
++- {len(solver)} solver/heuristic solution records were actually saved; large-model feasibility, exported centres, and objectives are additionally accepted separately.
++- The simulation has {len(runs)} logical configuration records in total, of which {actual} were actually executed and {aliases} are same-state alias reuses. An alias is not an independent replicate; separate paired acceptance runs before and after centre fixing are in the independent acceptance file.
++- {summ['base_runs']} main-experiment records over five scenarios, seeds 101—120; the remainder are perturbations and legacy-engine comparisons. The current counts and provenance of figures and tables are those given by the CSVs in this directory.
++
++## 2. Solver Results That Must Be Reported Directly
++
++{md(solver[solver.name.str.startswith('full_')][['name','status','objective','bound','gap','runtime','variables','constraints']])}
++
++All of these full MILPs retain a feasible solution under a 120-second budget, and the gaps are large. They did not improve on the common initial solution within this budget, so they cannot be used to demonstrate global optimality or fast convergence. The original objective definitions of A/B/C/D differ, so raw objective values cannot be turned directly into improvement rates. The first batch of timings was taken while other computations shared the same machine, so it serves only as a runtime record; reinforced efficiency is covered by the later serial repeated trials.
++
++## 3. The Local Method Newly Added in This Batch and Its Actual Increment
++
++The new program starts from the same historical M0 feasible layout, enumerates permitted single-centre moves and two-centre swaps, and ranks candidates by the full D—D demand objective. Candidates first pass position, area upper-bound, and lock screening, and are then judged by a fixed-centre allocation MILP to determine whether a solution satisfying the area, occupancy, adjacency, and lock constraints exists; only candidates that are feasible and strictly reduce the objective of that configuration are accepted. At most 60 allocation checks and 6 rounds; the full check and acceptance trace is saved. The spatial allocation check uses a lexicographic polishing procedure, and candidates that hit the time limit without proving stage-wise optimality are conservatively rejected; a rejection does not prove that the centre arrangement is infeasible.
++
++This method is code newly added during the present consolidation. It does not belong to the student's historically completed work; it is a verifiable methodological/engineering improvement. Whether it is novel in the literature sense still requires a comparison against the current state of the art, and it cannot be directly named a new algorithm with a claim of being the first. The local search has no global lower bound, so the gap is left blank.
++
++The unified class network and the fully rescored OD results are as follows:
++
++{md(static[['layout','efficiency','hinge','shared_load_proxy']])}
++
++Under this unified static metric, local_D reduces the efficiency cost by about **{improve:.2f}%** relative to the historical M0 feasible initial solution. This ratio refers only to the complete internal D—D load distance metric of this batch; it is not a simulated total time improvement rate, it excludes all entrance/internal service point task segments, and it is not a gap to the global optimum.
++
++At the conventional daily scale, the penalty term is zero; local_A and local_C, and local_B and local_D, obtain the same centre layout. This can only show that under the present data and thresholds the penalty provides no observable additional decision contribution. The technical stress test at capacity ×0.02 brings the proxy into its active range, but one cannot work backwards from this to claim that a real hospital needs such a capacity setting.
++
++## 4. Whether It Is Effective at the Operational Level
++
++**The static cost reduction did not translate into improvement across all operational metrics.** Under the baseline scenario, relative to local_A, local_D increases average waiting time by {baseline_effect.loc['average_wait_min','mean_difference']:.4f} minutes, emergency total time by {baseline_effect.loc['emergency_average_total_min','mean_difference']:.4f} minutes, and clean-dirty shared occupancy by {baseline_effect.loc['clean_dirty_edge_minute_conflicts','mean_difference']:.2f} edge-minutes; the on-time rate over all generated delivery tasks increases by {baseline_effect.loc['delivery_on_time_all_generated_pct','mean_difference']:.2f} percentage points. These trade-offs must be reported together, and favourable metrics must not be selected in isolation. In the specified elevator-outage perturbation, the worst completion rate is {summ['min_completion']:.1f}%, and it cannot be claimed that the system still runs reliably under arbitrary elevator outages.
++
++The following are the paired differences of local_D minus local_A, where a negative value means the corresponding time or shared-occupancy metric decreased; unfavourable directions are retained as well.
++
++{md(selected)}
++
++This table uses the same scenario and the same test seed as the pairing unit; the 95% intervals come from 10,000 seed bootstraps. The intervals are not corrected for multiple comparisons, and a side that falls to zero is not simply equated with demonstrated clinical or engineering value. The complete comparison against the original configuration is in `tables/simulation_paired.csv` and F17; on-time rate, completion rate, and P95 waiting are all in the complete table.
++
++The original configuration, historical M0, historical M2, the four full MILPs, and the four local layouts come from different sources; the historical layouts receive only a unified re-evaluation and are not rewritten as freshly optimized in this batch. Configurations with exactly the same centres and run state reuse aliases to reduce duplicate computation, and the statistical sample size is always counted by independent seeds.
++
++Area sensitivity supplement: without changing the established centres, historical M0, local_A, and local_D all have no feasible allocation at 0% and 4% positional area expansion, and are feasible at 8% and 12%. This is a conclusion about the fixed-centre layouts that were tested, and it does not prove that other centre configurations are also infeasible; the complete record is in `tables/area_fixed_centers.csv`.
++
++## 5. Correctness and Measurement Fixes
++
++1. Centres are exported explicitly, so allocation polishing no longer changes the simulation stop position through the largest share.
++2. Simulation distance is changed to the sum of actual path edge lengths; walking, capacity waiting, and dwell are metered separately.
++3. The new engine dispatches by the arrival time on the actual edge; a two-task micro-example shows that the old whole-chain reservation would let a late task occupy a downstream corridor early. The new engine is still a discrete-minute capacity model and does not simulate real elevator scheduling, stairs, counter-directional traffic, or human behaviour.
++4. Access-rule violations are checked edge by edge along the route; unfinished tasks are retained; the delivery on-time rate adds a denominator over all generated tasks.
++5. Automatic connectivity repair uses a deterministic traversal order. Building edges and external entrances are fixed, while internal service points such as the pharmacy and blood bank move with their centre. The proof that all OD distances, routes, and undirected physical edges agree before and after the fixed order is in `determinism_equivalence.json`, so the early optimization objective remains checkable; trial-run simulations are archived separately and the formal batch was re-run.
++6. Optimality is not inferred from PuLP's coarse status; the native HiGHS status, effective bound, gap, and integer feasibility are saved.
++7. The optimization OD counts only the adjacent D—D segments of the original chain, and does not skip a service point and then concatenate the D on both sides into a new segment. Non-D stops include external entrances and internal service points such as the pharmacy and blood bank; these related segments are currently counted only in the operational evaluation. This is an explicit optimization scope limitation, and is not yet a complete optimization of all task costs.
++
++## 6. Which Paper Conclusions May Be Written, and Which May Not
++
++May be written: small-instance verification shows that the implementation agrees with the enumerated objective; explicit centres and a fixed version eliminate several conflicting evaluation definitions; the newly added feasibility-checking local search improves the defined static objective; operational effects involve metric trade-offs, so paired differences and intervals should be reported; under the conventional daily scale the supra-threshold proxy shows no incremental contribution.
++
++May not be written: that an unrestricted Gurobi licence has been obtained; that all full instances reach the optimum; that the penalty reduces infection risk; that all metrics improve; that the reconstructed inputs have been counter-signed by the hospital; that cross-hospital generalisation evidence already exists; that the newly added local method is the algorithm the student had already implemented in the earlier slides; or a direct claim of being the first compared with the original paper.
++
++Must still be noted: the transport network treats some positional adjacency as internal connections and automatically connects disconnected components, so actual doors, corridors, and permissions must be confirmed edge by edge. The four optimization policies and the fine-grained task policies have aggregation differences, for example emergency is grouped into P while operations use clinical, and some blood products and body-transport tasks have independent permissions. Capacity and speed are synthetic parameters; the daily throughput proxy ignores edge occupancy duration and peaks. The existing five scenarios and perturbations can only show conditional stability for the currently reconstructed case.
++
++## 7. The Work That Most Needs Further Strengthening
++
++1. If the full MILP is to be the primary method: raise the unified budget, try a better and consistent initial solution and a stronger model, and retain the time-limited lower bound. The existing gap of about 76% must not be glossed over in words.
++2. If the newly added local method is to be the main thread: add multiple start points, neighbourhoods, and ablation on allocation checks, add different scales/other cases, explain the conservatism of rejecting time-limited candidates; do not claim algorithmic superiority merely by comparison against a short MILP run that did not improve the initial solution.
++3. Calibrate or redesign the daily load proxy; bring time periods, edge occupancy time, fine-grained task permissions, internal service points, and fixed external entrances into a more consistent optimization model. Until that is done, downgrade the claimed penalty contribution.
++4. Obtain manual verification of the actual entrances, access edges, areas, and operational constraints; without these materials, retain the "reconstructed prototype" positioning.
++5. Revise the abstract, method, experiments, and conclusions according to the actual results of this batch, unifying old and new names and units of measurement. The existing 62-page thesis first draft should not have this batch's figures simply attached and then be treated as the final version.
++
++See `operation_guide.md` for the complete reproduction steps and `code_changes_and_paper_sync.md` for the change list.
++'''
++    (ROOT/'docs/results_report.md').write_text(report)
++    # Paper table pack: retain prior narrative tables only as draft-source tables,
++    # replace all experimental cells with machine-readable current data.
++    old=read(ROOT/'config/narrative_tables.json')
++    pack=ROOT/'paper_material';pack.mkdir(exist_ok=True);(pack/'tables').mkdir(exist_ok=True)
++    mapping={};status=[]
++    def table(code,title,frame,source,state='generated; scope see the note'):
++        frame.to_csv(pack/f'tables/{code}.csv',index=False,encoding='utf-8-sig');mapping[code]=(title,frame,source);status.append(dict(table=code,title=title,source=source,status=state))
++    for code in ['T01','T02','T06','T07','T08','T11','T23']:
++        if code in old:
++            obj=old[code];table(code,obj['title'],pd.DataFrame(obj['rows'],columns=obj['headers']),'Explanatory tables from the original thesis first draft; must be synchronized to the new protocol','Explanatory first-draft table; not a new experimental conclusion')
++    table('T03','Contributions and Evidence Grading',pd.DataFrame([
++        ['Class-network modelling','Implementation/enumeration/ablation/paired runs','Methodological extension; no claim of being first'],['Daily load penalty','Zero under normal conditions, activatable under stress','Core contribution not yet established'],['Explicit centres and polishing','Mapping/timing/paired invariants pass','Engineering reliability contribution'],['Newly added local search','Candidate log/spatial audit/full scoring/operational results','Newly added in this batch; novelty pending literature check']],columns=['content','evidence','grade']),'results/; tests/')
++    table('T04','Scenario Scale and Area',pd.DataFrame([dict(floor=f,n_positions=len(inst.locations_on_floor(f)),usable_area=sum(inst.area_location[i] for i in inst.locations_on_floor(f))) for f in inst.floors]),'data/base/; area uses the +8% configuration, not on-site renovation quantity')
++    table('T05','Input Data and Hashes',pd.DataFrame([dict(file=k,SHA256=v) for k,v in read(ROOT/'manifests/frozen_inputs_and_code.json').items() if k.startswith('data/')]),'manifests/frozen_inputs_and_code.json')
++    table('T08','Fine-Grained Tasks and Optimization Classes',pd.DataFrame([dict(task=k,flow_class=FLOW_TYPE_TO_CLASS[k],optimisation_policy=FLOW_POLICY[FLOW_TYPE_TO_CLASS[k]],daily_base_quantity=v) for k,v in BASE_COUNTS.items()]),'src/mf_hflp/constants.py; sim/scenarios.py; fine-grained policies follow the source code')
++    table('T09','Transport Edge Parameters',pd.read_csv(T/'network_edges.csv'),'Frozen network; capacity is the original synthetic capacity, hazard is only a numeric weight')
++    table('T10','Formal Batch Configuration',pd.DataFrame([dict(parameter=k,value=json.dumps(v,ensure_ascii=False)) for k,v in read(R/'frozen/config.json').items()]),'results/frozen/config.json')
++    table('T12','Ablation Configuration',pd.DataFrame([['A','public','0'],['B','classified','0'],['C','public','10'],['D','classified','10']],columns=['configuration','network','rho']),'Demand/feasible region is consistent within one group; full and local are not directly mixed')
++    table('T13','Small-Instance Correctness',correct,'tables/small_correctness.csv')
++    env=read(ROOT/'manifests/environment.json');table('T14','Environment and Versions',pd.DataFrame([dict(parameter=k,value=json.dumps(v,ensure_ascii=False)) for k,v in env.items()]),'manifests/environment.json')
++    table('T15','Solver Status, Bound and Efficiency',solver,'tables/solver_results.csv; serial repeats are in efficiency_serial_repeats.csv')
++    table('T16','Screening Coverage and Quality',pd.read_csv(T/'od_coverage.csv'),'Complete OD coverage; quality/time are in technical_sensitivity.csv')
++    table('T17','Fixed-Centre Allocation Polishing',pd.read_csv(T/'polishing.csv'),'tables/polishing.csv; most polished initial solutions in this batch were idempotent checks')
++    table('T18','Ablation and Sensitivity',pd.read_csv(T/'technical_sensitivity.csv'),'Technical instances; complete operational paired results are in T20')
++    table('T19','Run Record Counts',runs.groupby(['layout','engine','execution']).size().reset_index(name='n_records'),'Aliases are not independent samples; training/test seeds are separated')
++    table('T20','Five-Scenario Paired Effects',pairs[(pairs.demand_scale==1)&(pairs.capacity_scale==1)&(~pairs.elevator_E1_closed)&(pairs.engine=='event')],'tables/simulation_paired.csv')
++    heat=T/'F19_heatmap.csv';table('T21','Mean and Peak Load on Key Corridors',pd.read_csv(heat).groupby(['layout','edge']).mean_load.agg(['mean','max']).reset_index(),'tables/F19_heatmap.csv; 5-minute aggregated values, not one-minute peaks')
++    table('T22','Demand, Capacity and Elevator-Outage Perturbations',pairs[(pairs.demand_scale!=1)|(pairs.capacity_scale!=1)|(pairs.elevator_E1_closed)],'Synthetic perturbations; fixed-centre area sensitivity is in tables/area_fixed_centers.csv; cross-hospital transfer not validated')
++    # Remove duplicate status rows when refreshed T08 overrides earlier narrative table.
++    status=list({r['table']:r for r in status}.values());csvout('paper_table_index.csv',status)
++    chunks=['# Paper Table Insertion Pack\n\nExplanatory tables still require supervisor review; result tables come from the raw records of this batch. Long CSVs should be split into a main table and an appendix table according to the research question; putting all of them into the main text is not recommended.\n']
++    for code,(title,frame,source) in sorted(mapping.items()):
++        chunks.append(f'## {code} {title}\n\nSource/boundary: {source}\n\n'+md(frame.head(25))+ ('\n\nMore than 25 rows; see the CSV for the complete content.' if len(frame)>25 else '')+'\n')
++    (pack/'paper_tables.md').write_text('\n'.join(chunks))
++    # Standalone XeLaTeX appendix, not an invented SJTU official template.
++    tex=[r'\documentclass[UTF8,a4paper]{ctexart}',r'\usepackage[margin=2.5cm]{geometry}',r'\usepackage{graphicx,longtable,booktabs,hyperref}',r'\title{Multi-Flow Hospital Layout Optimization: Reproducible Experiment Insertion Material}',r'\author{Author information to be filled in}',r'\date{}',r'\begin{document}',r'\maketitle',r'\section{Usage notes}',
++         'This appendix uses a standard Chinese document structure and does not represent the official Shanghai Jiao Tong University format. The results come from a reconstruction based on public sources and synthetic tasks. The full MILP yields time-limited feasible solutions; the newly added local search provides no proof of global optimality. The formal paper must synchronously revise the method, the units, and the research contributions.']
++    for row in pd.read_csv(T/'figure_index.csv').to_dict('records'):
++        tex += [r'\begin{figure}[p]\centering',r'\includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{../'+row['file']+'}',r'\caption{'+row['title'].replace('_',r'\_')+'}',r'\label{fig:new-'+row['id'].replace('_','-')+'}',r'\end{figure}']
++    tex += [r'\end{document}'];(pack/'figure_collection.tex').write_text('\n'.join(tex))
++    shutil.copy2(ROOT/'docs/results_report.md',pack/'quotable_experiment_text.md')
++    gap=[
++        ['G01','completed','12 configurations match enumeration; not a proof of optimality for the large models'],['G02','partially completed','q coverage and the 6 functional technical quality items added; full-scale q100 solving still missing'],['G03','technical acceptance completed','10 pairs of polishing and dynamic invariants; mostly idempotence, no claim of newly obtained polishing benefit'],['G04','partially completed','Three-scale static ablation, rho and stress conditions, and operational runs of the complete local layout; dynamic evaluation with 10 seeds per technical scale not done'],['G05','partially completed','Environment, bound, and gap added; 3 serial reinforced repeats plus traces; the complete model still needs a larger unified budget'],['G06','completed within a limited scope','Original configuration/historical/full MILP/newly added local centre layouts and audits; not a construction layout'],['G07','completed','New-engine micro-example, determinism, independent seeds, paired intervals'],['G08','completed within a limited scope','11 layouts x 5 scenarios x 20 seeds logical records; same-state aliases cannot be counted as new samples'],['G09','partially completed','Representative edge-minute traces and proxy plots; a zero proxy cannot identify correlations'],['G10','partially completed','Demand/capacity multipliers, E1 outage, fixed-centre area sensitivity; cross-hospital not done'],['G11','pending external verification','Actual entrances, doors and corridors, operational constraints, capacity calibration, expert opinion'],['G12','partially completed','Report is quotable; innovation claims must be narrowed according to the negative results'],['ACK01','to be filled in by the author','Real acknowledgements must not be fabricated'],['ACH01','to be filled in by the author','Achievements must not be fabricated']]
++    csvout('paper_pending_items_status.csv',[dict(id=a,status=b,description=c) for a,b,c in gap])
++    announce('Chinese results report and paper insertion pack saved')
++if __name__=='__main__':main()
+--- original/scripts/research.py
++++ research/scripts/research.py
+@@ -0,0 +1,227 @@
++#!/usr/bin/env python3
++"""Reproducible experiment entrypoint. See docs/operation_guide.md."""
++from __future__ import annotations
++import argparse,copy,csv,gc,hashlib,itertools,json,os,platform,sys,time,traceback
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/'src'))
++os.environ.setdefault('MPLCONFIGDIR',str(ROOT/'.mplconfig'))
++import numpy as np
++from mf_hflp.io import load_simulation_data,load_hammerfest_instance,load_solution,centers_to_allocation,allocation_to_centers
++from mf_hflp.flow_data import FlowMatrices
++from mf_hflp.multinetwork import build_multinetwork,NetworkArtifacts
++from mf_hflp.research_protocol import internal_load_matrices,common_network,graph_signature
++from mf_hflp.solver import SolverOptions,MultiFlowOptions,solve_m2
++from mf_hflp.evaluator import evaluate_layout,solution_from_centers
++from mf_hflp.allocation_polisher import audit_polished_allocation,polish_fixed_center_allocation
++from mf_hflp.sim.network import HospitalNetwork
++from mf_hflp.sim.scenarios import ScenarioGenerator
++from mf_hflp.sim.event_simulation import EventSimulationEngine
++from mf_hflp.sim.simulation import SimulationEngine
++from mf_hflp.simulation_adapter import edge_utilization_metrics
++R=ROOT/'results';T=ROOT/'tables';LOG=ROOT/'logs'
++for p in (R,T,LOG):p.mkdir(exist_ok=True)
++
++def save(path,obj):
++    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
++    tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8');tmp.replace(path)
++def read(path):return json.loads(Path(path).read_text())
++def csvout(name,rows):
++    rows=list(rows)
++    if not rows:return
++    fields=list(dict.fromkeys(k for row in rows for k in row))
++    with (T/name).open('w',encoding='utf-8-sig',newline='') as f:
++        w=csv.DictWriter(f,fields);w.writeheader();w.writerows(rows)
++def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++def announce(s):print(time.strftime('%H:%M:%S'),s,flush=True)
++def network(alloc):
++    d=load_simulation_data()
++    return HospitalNetwork(d['layout'],d['distance'],alloc,d['dataset_info'].get('functions',{}),
++        float(d['dataset_info'].get('footprint',{}).get('elevator_wait_units',2)),
++        float(d['dataset_info'].get('footprint',{}).get('elevator_per_floor_units',1)),external_port_reference_allocation=d['alloc_1'])
++def instance():return load_hammerfest_instance(apply_locks=True,neighbor_mode='paper_manual',area_increase_pct=8.,layout_neighbor_hops=1)
++def prepared():return instance(),FlowMatrices.load(R/'frozen/flows.npz'),NetworkArtifacts.load(R/'frozen/network')
++def prepare():
++    import psutil,importlib.metadata
++    env=dict(python=sys.version,platform=platform.platform(),machine=platform.machine(),cpu_logical=psutil.cpu_count(),ram_gb=psutil.virtual_memory().total/2**30,
++        packages={p:importlib.metadata.version(p) for p in ('gurobipy','highspy','numpy','pandas','matplotlib','pulp','scipy')},gurobi_license='user-key activation rejected ERROR 203; bundled restricted license tested only for small models')
++    save(ROOT/'manifests/environment.json',env)
++    d=load_simulation_data();inst=instance()
++    art=build_multinetwork(exposure_window_min=1440.);n=network(d['alloc_1'])
++    art.metadata.update(graph_sha256=graph_signature(n),capacity_semantics='daily throughput proxy; occupancy duration and temporal peaks not represented',external_ports=n.external_port_signature())
++    art.save(R/'frozen/network')
++    fm=internal_load_matrices(d['scenarios'],'baseline',range(1,11));fm.save(R/'frozen/flows.npz')
++    rows=[]
++    for q in (10,25,50,100):
++        f=fm.filtered_top_q(q)
++        for k,v in f.audit['top_q_filter']['by_flow'].items():rows.append(dict(q=q,flow_class=k,total_daily_load=fm.totals()[k],**v))
++    csvout('od_coverage.csv',rows)
++    save(R/'frozen/config.json',dict(train_seeds=list(range(1,11)),test_seeds=list(range(101,121)),scenarios=[s['id'] for s in d['scenarios']['scenarios']],q=10,rho=10,beta=0,window_min=1440,threads=2,mip_gap=.01,neighbor=inst.neighborhood_metadata,objective='internal load-unit distance plus total-load hinge; not infection risk',engine='chronological_edge_arrival_v1',proxy_note='Four-class routing aggregates heterogeneous task policies. External legs excluded; fixed-port task simulation includes them.'))
++    snap={str(p.relative_to(ROOT)):sha(p) for folder in ('src','data','config','scripts') for p in sorted((ROOT/folder).rglob('*')) if p.is_file() and '__pycache__' not in str(p) and p.suffix!='.pyc'}
++    save(ROOT/'manifests/frozen_inputs_and_code.json',snap)
++    rows=[]
++    for name in ('M0_historical_warm_start','M2_historical_reference'):
++        sol=load_solution(ROOT/f'data/imported/{name}.json');audit=audit_polished_allocation(sol,inst);ev=evaluate_layout(sol,flow_matrices=fm,artifacts=art,inst=inst,exposure_window_min=1440)
++        save(R/f'imports/{name}_audit.json',audit)
++        rows.append(dict(layout=name,valid=audit['valid'],violations=audit['violation_count'],efficiency=ev['weighted_efficiency'],hinge=ev['exposure_hinge'],source_status=sol.status,source_gap=sol.mip_gap))
++    csvout('import_audit.csv',rows)
++    csvout('network_edges.csv',[dict(id=k,**{a:b for a,b in v.items() if a!='id'}) for k,v in art.edges.items()])
++    save(R/'frozen/network_checks.json',dict(nodes=len(n.nodes),edges=len(n.edges),graph_sha256=graph_signature(n),artifact_edge_set_equal={tuple(sorted((v['a'],v['b']))) for v in art.edges.values()}==set(n.edges),policy_distance_difference={k:int(np.count_nonzero(abs(art.distances[k]-art.distances['P'])>1e-8)) for k in art.distances}))
++    announce('Prepared frozen protocol and imported-layout audits')
++
++def solve_record(name,inst,fm,art,*,rho=10,backend='highs',budget=60,warm=None,strengthen=True,locks=True):
++    path=R/f'solutions/{name}.json'
++    if path.exists():
++        old=load_solution(path)
++        if old.metadata.get('requested_budget') != budget or old.metadata.get('rho') != rho:
++            raise RuntimeError(f'{name}: existing result has different configuration; archive results before rerunning')
++        return old
++    announce(f'Solving {name} backend={backend} budget={budget}s')
++    opts=SolverOptions(backend=backend,time_limit_s=budget,threads=2,mip_gap=.01,apply_locks=locks,log_path=str(LOG/f'{name}.log'),seed=7,strengthen=strengthen,
++        warm_start_centers=warm.centers if warm else {},warm_start_placements=warm.placements if warm else {},warm_start_fractions=warm.fractions if warm else {})
++    start=time.time()
++    try:
++        sol=solve_m2(inst,functions=inst.functions,locations=inst.locations,flow_matrices=fm,artifacts=art,options=opts,
++            multiflow=MultiFlowOptions(rho=rho,exposure_window_min=1440),model_name=name,use_exposure=rho>0)
++        sol.metadata.update(total_wall_seconds=time.time()-start,experiment_protocol='2026-09-25-v1',strengthen=strengthen,requested_budget=budget,seed=7)
++        save(path,sol.to_dict());announce(f'{name}: {sol.status}; incumbent={sol.has_solution}; gap={sol.mip_gap}')
++        return sol
++    except Exception as e:
++        save(R/f'errors/{name}.json',dict(type=type(e).__name__,message=str(e),traceback=traceback.format_exc(),wall_seconds=time.time()-start))
++        announce(f'{name}: ERROR {type(e).__name__}: {e}')
++        return None
++    finally:gc.collect()
++
++def small_instance(n,locs):
++    inst=instance();inst.functions=list(range(1,n+1));inst.locations=locs;inst.floors=[1];inst.n_functions=n;inst.n_locations=len(locs)
++    inst.area_function={f:1 for f in inst.functions};inst.area_location={i:1 for i in locs};inst.floor_of={i:1 for i in locs}
++    inst.max_centers={i:1 for i in locs};inst.max_funcs_per_node={i:1 for i in locs};inst.max_spread={f:1 for f in inst.functions};inst.neighbors={i:[] for i in locs};inst.locks={};inst.delta=1.;inst.gamma=.1
++    return inst
++
++def synthetic_flows(n,seed):
++    rng=np.random.default_rng(seed);m={}
++    for k in ('P','S','M','W'):
++        x=np.zeros((57,57));a=rng.integers(0,100,(n,n)).astype(float);a=np.triu(a,1);x[:n,:n]=a+a.T;m[k]=x
++    return FlowMatrices(m,{},dict(kind='synthetic technical benchmark',seed=seed,unit='load-unit trips/day'))
++
++def small():
++    _,_,art=prepared();common=common_network(art);rows=[];enumrows=[]
++    for n,locs in [(2,[1,20,29,40]),(3,[1,20,29,40,59]),(4,[1,20,29,40,59,83])]:
++        inst=small_instance(n,locs);fm=synthetic_flows(n,100+n)
++        for label,net,rho in [('A',common,0),('B',art,0),('C',common,10),('D',art,10)]:
++            name=f'small_n{n}_{label}'
++            sol=solve_record(name,inst,fm,net,rho=rho,backend='gurobi',budget=30,locks=False)
++            vals=[]
++            for centers in itertools.permutations(locs,n):
++                ss=solution_from_centers(dict(zip(inst.functions,centers)),inst=inst)
++                ev=evaluate_layout(ss,flow_matrices=fm,artifacts=net,inst=inst,exposure_window_min=1440)
++                val=ev['weighted_efficiency']+rho*ev['exposure_hinge'];vals.append(val)
++                enumrows.append(dict(instance=n,config=label,centers=json.dumps(centers),objective=val))
++            best=min(vals);error=abs(sol.objective-best) if sol and sol.has_solution else None
++            rows.append(dict(name=name,n_functions=n,n_locations=len(locs),enumerated=len(vals),enumerated_best=best,mip_objective=sol.objective if sol else None,absolute_error=error,passed=error is not None and error<1e-5,status=sol.status if sol else 'ERROR'))
++    csvout('enumeration_all_assignments.csv',enumrows);csvout('small_correctness.csv',rows)
++    if not all(r['passed'] for r in rows):raise RuntimeError('Enumeration verification failed; see tables/small_correctness.csv')
++    # Three distinct technical scales. Feasible domain and seeds identical within each block.
++    bench=[]
++    for n,m,budget in [(4,6,20),(6,9,30),(8,12,45)]:
++        locs=[1,8,20,29,35,40,49,59,66,72,83,88][:m];inst=small_instance(n,locs);fm=synthetic_flows(n,200+n)
++        for label,net,rho in [('A',common,0),('B',art,0),('C',common,10),('D',art,10)]:
++            sol=solve_record(f'bench_n{n}_{label}',inst,fm,net,rho=rho,budget=budget,locks=False)
++            if sol and sol.has_solution:
++                ev=evaluate_layout(sol,flow_matrices=fm,artifacts=art,inst=inst,exposure_window_min=1440)
++                bench.append(dict(name=sol.model_name,n=n,config=label,runtime=sol.runtime_s,status=sol.status,gap=sol.mip_gap,objective=sol.objective,efficiency=ev['weighted_efficiency'],hinge=ev['exposure_hinge'],bound=sol.metadata['backend_details']['best_bound']))
++    csvout('mechanism_ablation.csv',bench)
++    inst=small_instance(6,[1,8,20,29,35,40,49,59,66]);fm=synthetic_flows(6,206)
++    for q in (10,25,50,100):solve_record(f'q{q}',inst,fm.filtered_top_q(q),art,rho=10,budget=30,locks=False)
++    for rho in (0,1,10,100):solve_record(f'rho{rho}',inst,fm,art,rho=rho,budget=30,locks=False)
++    for strong in (False,True):solve_record(f'strength_{int(strong)}',inst,fm,art,rho=0,budget=30,locks=False,strengthen=strong)
++    # Synthetic stressed daily-throughput proxy, disclosed separately from calibrated hospital data.
++    stress=copy.deepcopy(art)
++    for edge in stress.edges.values():edge['capacity']*=.02
++    stress.save(R/'frozen/stress_network')
++    for rho in (0,1,10,100):solve_record(f'stress_rho{rho}',inst,fm,stress,rho=rho,budget=30,locks=False)
++    announce('Small verification and technical sensitivity benchmarks complete')
++
++def full(budget):
++    inst,fm,art=prepared();warm=load_solution(ROOT/'data/imported/M0_historical_warm_start.json')
++    if not audit_polished_allocation(warm,inst)['valid']:raise RuntimeError('Imported warm start fails full constraint audit')
++    common=common_network(art);f=fm.filtered_top_q(10)
++    for label,net,rho in [('A',common,0),('B',art,0),('C',common,10),('D',art,10)]:
++        sol=solve_record(f'full_{label}',inst,f,net,rho=rho,budget=budget,warm=warm)
++        if sol and sol.has_solution:
++            audit=audit_polished_allocation(sol,inst);save(R/f'audits/full_{label}.json',audit)
++            if not audit['valid']:raise RuntimeError(f'full_{label}: exported feasibility check failed')
++    announce('Full-size equal-budget experiments complete (status and gaps retained)')
++
++def polish():
++    inst,_,_=prepared();sources=[ROOT/'data/imported/M0_historical_warm_start.json',ROOT/'data/imported/M2_historical_reference.json']+list((R/'solutions').glob('full_*.json'))+list((R/'solutions').glob('local_*.json'))
++    rows=[]
++    for p in sources:
++        sol=load_solution(p)
++        if not sol.has_solution:continue
++        target=R/f'polished/{p.stem}.json'
++        if target.exists():pol=load_solution(target);audit=read(R/f'polished/{p.stem}_audit.json')
++        else:
++            result=polish_fixed_center_allocation(sol,inst,time_limit=40,threads=2);pol=result.solution;audit=result.audit
++            save(target,pol.to_dict());save(R/f'polished/{p.stem}_audit.json',audit)
++        rows.append(dict(name=p.stem,before=sum(map(len,sol.placements.values())),after=sum(map(len,pol.placements.values())),center_changes=sum(sol.centers[f]!=pol.centers[f] for f in sol.centers),valid=audit['valid']))
++    csvout('polishing.csv',rows)
++
++def simulation_layouts():
++    d=load_simulation_data();inst=instance();layouts={'as_built':d['alloc_1']}
++    for name,path in [('historical_M0',ROOT/'data/imported/M0_historical_warm_start.json'),('historical_M2',ROOT/'data/imported/M2_historical_reference.json')]+[(f'{prefix}_{k}',R/f'solutions/{prefix}_{k}.json') for prefix in ('full','local') for k in 'ABCD']:
++        if not path.exists():continue
++        sol=load_solution(path)
++        if not sol.has_solution:continue
++        if not audit_polished_allocation(sol,inst)['valid']:raise RuntimeError(f'{name} not feasible')
++        alloc=centers_to_allocation(sol,base_allocation=d['alloc_1'],location_to_floor=inst.floor_of)
++        assert allocation_to_centers(alloc)==sol.centers
++        layouts[name]=alloc
++    for name,alloc in layouts.items():save(R/f'layouts/{name}.json',alloc)
++    return layouts
++
++def simulations():
++    d=load_simulation_data();layouts=simulation_layouts();gen=ScenarioGenerator(d['scenarios']);base_sig=graph_signature(network(d['alloc_1']),physical_only=True);rows=[]; cache={}
++    configs=[(s['id'],seed,1.,1.,False,'event') for s in d['scenarios']['scenarios'] for seed in range(101,121)]
++    configs += [('baseline',seed,ds,cap,False,'event') for ds,cap in [(.8,1.),(1.2,1.),(1.,.8),(1.,1.2)] for seed in range(101,111)]
++    configs += [('baseline',seed,1.,1.,True,'event') for seed in range(101,111)]
++    configs += [('baseline',seed,1.,1.,False,'legacy') for seed in range(101,111)]
++    for name,alloc in layouts.items():
++        announce(f'Simulation {name}: {len(configs)} runs')
++        for sid,seed,ds,cap,closed,engine in configs:
++            runid=f'{name}__{sid}__s{seed}__d{ds}__c{cap}__closed{int(closed)}__{engine}'
++            path=R/f'runs/{runid}.json'
++            if path.exists():row=read(path);rows.append(row);continue
++            n=network(alloc);assert graph_signature(n,physical_only=True)==base_sig
++            assert n.external_port_signature()==network(d["alloc_1"]).external_port_signature()
++            for edge in n.edges.values():
++                edge.capacity_per_min*=cap
++                if closed and edge.elevator=='E1' and edge.category=='elevator':edge.allowed_policies=frozenset()
++            flows=gen.generate(sid,seed,ds)
++            tasksha=hashlib.sha256(json.dumps([f.to_dict() for f in flows],sort_keys=True).encode()).hexdigest()
++            cache_key=hashlib.sha256(json.dumps(dict(departments=n.department_nodes,graph=graph_signature(n),tasks=tasksha,engine=engine),sort_keys=True).encode()).hexdigest()
++            if cache_key in cache:
++                original=cache[cache_key];row={**original,'run_id':runid,'layout':name,'execution':'reused_identical_state','source_run_id':original['run_id'],'elapsed_s':0.}
++                save(path,row);rows.append(row)
++                trace_source=R/f"runs/{original['run_id']}_trace.json.gz"
++                if trace_source.exists():
++                    import shutil
++                    shutil.copy2(trace_source,R/f'runs/{runid}_trace.json.gz')
++                continue
++            started=time.time();sim=(EventSimulationEngine if engine=='event' else SimulationEngine)(n);report=sim.run(flows)
++            row=dict(run_id=runid,layout=name,scenario=sid,seed=seed,demand_scale=ds,capacity_scale=cap,elevator_E1_closed=closed,engine=engine,task_sha256=tasksha,network_sha256=graph_signature(n),elapsed_s=time.time()-started,execution='executed',simulation_state_sha256=cache_key,**report['metrics'],**edge_utilization_metrics(report))
++            save(path,row);rows.append(row);cache[cache_key]=row
++            if sid=='baseline' and seed==101 and ds==cap==1 and not closed:
++                import gzip
++                with gzip.open(R/f'runs/{runid}_trace.json.gz','wt',encoding='utf-8') as f:json.dump(report,f,ensure_ascii=False)
++        csvout('simulation_runs.csv',rows)
++    csvout('simulation_runs.csv',rows);announce(f'Saved {len(rows)} logical configuration records (execution/alias explicitly recorded)')
++
++def main():
++    ap=argparse.ArgumentParser();ap.add_argument('stage',choices=['prepare','small','full','polish','simulate','all']);ap.add_argument('--budget',type=int,default=120);args=ap.parse_args()
++    if args.stage in ('prepare','all'):prepare()
++    if args.stage in ('small','all'):small()
++    if args.stage in ('full','all'):full(args.budget)
++    if args.stage in ('polish','all'):polish()
++    if args.stage in ('simulate','all'):simulations()
++if __name__=='__main__':main()
+--- original/scripts/verify.py
++++ research/scripts/verify.py
+@@ -0,0 +1,85 @@
++#!/usr/bin/env python3
++from research import *
++import gzip
++import pandas as pd
++checks=[]
++def check(name,ok,detail):
++ checks.append(dict(check=name,passed=bool(ok),detail=detail))
++ if not ok:print('FAIL',name,detail)
++inst,fm,art=prepared()
++check('finite_nonnegative_OD',all(np.isfinite(v).all() and (v>=0).all() for v in fm.matrices.values()),fm.totals())
++maxerr=0.;violations=0
++for k in 'PSMW':
++ for i in range(1,89):
++  for j in range(1,89):
++   edges=art.path_edges(k,i,j)
++   maxerr=max(maxerr,abs(sum(art.edges[e]['distance'] for e in edges)-art.distance(k,i,j)))
++   violations+=sum(art.metadata['flow_policy'][k] not in art.edges[e]['allowed_policies'] for e in edges)
++check('all_30976_distance_path_pairs',maxerr<1e-7,dict(max_error=maxerr,policy_violations=violations))
++check('all_paths_obey_permissions',violations==0,violations)
++correct=pd.read_csv(T/'small_correctness.csv');check('12_enumeration_matches',len(correct)==12 and correct.passed.all(),dict(n=len(correct),max_error=float(correct.absolute_error.max())))
++errs=[]
++for prefix in ['full','local']:
++ for k in 'ABCD':
++  p=R/f'solutions/{prefix}_{k}.json'
++  if not p.exists():errs.append(str(p)+' missing');continue
++  s=load_solution(p)
++  if not s.has_solution:errs.append(p.stem+' no incumbent');continue
++  au=audit_polished_allocation(s,inst)
++  if not au['valid']:errs+=au['violations']
++  if any(sum(i==j for i in s.centers.values())>inst.max_centers[j] for j in inst.locations):errs.append(p.stem+' center count')
++  a=common_network(art) if k in 'AC' else art;flow=fm.filtered_top_q(10) if prefix=='full' else fm
++  ev=evaluate_layout(s,flow_matrices=flow,artifacts=a,inst=inst,exposure_window_min=1440)
++  rho=0 if k in 'AB' else 10
++  if abs(ev['weighted_efficiency']+rho*ev['exposure_hinge']-s.objective)>1e-4:errs.append(p.stem+' objective mismatch')
++check('eight_full_layouts_feasible_objectives_recomputed',not errs,errs)
++rows=[read(p) for p in (R/'runs').glob('*.json')];df=pd.DataFrame(rows)
++check('run_table_matches_json_count',len(pd.read_csv(T/'simulation_runs.csv'))==len(rows),len(rows))
++check('paired_tasks_identical',df.groupby(['scenario','seed','demand_scale']).task_sha256.nunique().max()==1,'same scenario/seed/demand across layouts and engines')
++check('no_route_permission_violation',(df.route_rule_violations==0).all(),int(df.route_rule_violations.max()))
++trace_errors=[];trace_count=0;maxcapacity=0.;maxidentity=0.
++for p in (R/'runs').glob('*__event_trace.json.gz'):
++ with gzip.open(p,'rt') as f:tr=json.load(f)
++ trace_count+=1
++ for flow in tr['flows']:
++  if flow['status']=='completed':
++   travel=sum(s['t1']-s['t0'] for s in flow['segments'])
++   error=abs(flow['completion_time']-flow['requested_start']-flow['waiting_time']-flow['service_time']-travel);maxidentity=max(maxidentity,error)
++ capacities={tuple(sorted((e['a'],e['b']))):e['capacity'] for e in tr['edge_stats']}
++ for v in tr['edge_minute_loads']:maxcapacity=max(maxcapacity,v['load']-capacities[tuple(sorted((v['a'],v['b'])))])
++check('saved_event_traces_time_decomposition',trace_count>=4 and maxidentity<1e-5,dict(traces=trace_count,max_error=maxidentity))
++check('saved_event_traces_capacity',maxcapacity<1e-8,dict(max_excess=maxcapacity))
++# Check that cached scenarios are exact aliases, never invented observations.
++bys={r['run_id']:r for r in rows};keys=['average_distance','average_wait_min','completion_rate_pct','task_sha256','simulation_state_sha256']
++cacheok=all(all(r[k]==bys[r['source_run_id']][k] for k in keys) for r in rows if r.get('execution')=='reused_identical_state')
++check('cached_aliases_match_executed_source',cacheok,dict(executed=sum(r.get('execution')=='executed' for r in rows),aliases=sum(r.get('execution')=='reused_identical_state' for r in rows)))
++# Paired dynamic invariance after fixed-center polishing, actually rerun same tasks.
++gen=ScenarioGenerator(load_simulation_data()['scenarios']);flows=gen.generate('baseline',101,1.);pr=[]
++for p in (R/'polished').glob('*.json'):
++ if p.stem.endswith('_audit'):continue
++ source=ROOT/f'data/imported/{p.stem}.json' if (ROOT/f'data/imported/{p.stem}.json').exists() else R/f'solutions/{p.stem}.json'
++ if not source.exists():continue
++ before,after=load_solution(source),load_solution(p)
++ allocs=[centers_to_allocation(s,location_to_floor=inst.floor_of) for s in [before,after]]
++ reports=[EventSimulationEngine(network(a)).run(flows)['metrics'] for a in allocs]
++ pr.append(dict(name=p.stem,centers_equal=before.centers==after.centers,metrics_equal=reports[0]==reports[1],run_count=2))
++csvout('polishing_dynamic_invariance.csv',pr)
++check('polishing_dynamic_invariance',len(pr)>=6 and all(r['centers_equal'] and r['metrics_equal'] for r in pr),dict(pairs=len(pr)))
++area=pd.read_csv(T/'area_fixed_centers.csv');area_ok=True
++for row in area.itertuples():
++ if row.valid:
++  ai=load_hammerfest_instance(apply_locks=True,neighbor_mode='paper_manual',area_increase_pct=row.area_increase_pct,layout_neighbor_hops=1)
++  sol=load_solution(R/f'area/{row.layout}_area{row.area_increase_pct:g}.json')
++  area_ok=area_ok and audit_polished_allocation(sol,ai)['valid']
++check('area_sensitivity_feasible_incumbents',area_ok and len(area)==12,dict(cases=len(area),feasible=int(area.valid.sum()),scope='fixed centers only'))
++index=pd.read_csv(T/'figure_index.csv');check('figures_have_files_and_sources',all((ROOT/r.file).exists() and bool(r.source) for _,r in index.iterrows()),dict(figures=len(index)))
++# Audit current reproducible source and all deliverable content (no private material).
++manifest={str(p.relative_to(ROOT)):sha(p) for folder in ['src','data','scripts','tests','docs','results','tables','figures'] for p in sorted((ROOT/folder).rglob('*')) if p.is_file() and '__pycache__' not in str(p) and p.suffix!='.pyc' and p.name!='verification.json'}
++save(ROOT/'manifests/delivery_sha256.json',manifest)
++code={str(p.relative_to(ROOT)):sha(p) for folder in ['src','scripts','data','config','tests'] for p in sorted((ROOT/folder).rglob('*')) if p.is_file() and '__pycache__' not in str(p) and p.suffix!='.pyc'}
++for name in ['requirements-lock.txt','requirements.txt','pyproject.toml','run.command']:
++ code[name]=sha(ROOT/name)
++save(ROOT/'manifests/delivery_code_sha256.json',code)
++save(R/'verification.json',dict(passed=all(c['passed'] for c in checks),checks=checks,checked_at=time.strftime('%Y-%m-%dT%H:%M:%S%z')))
++print(json.dumps(dict(passed=all(c['passed'] for c in checks),checks=len(checks)),indent=2))
++if not all(c['passed'] for c in checks):raise SystemExit(1)
+--- original/tests/test_f1_route_graph.py
++++ research/tests/test_f1_route_graph.py
+@@ -14,7 +14,10 @@
+ 
+ 
+ PROJECT_ROOT = Path(__file__).resolve().parents[1]
+-REFERENCE_ROOT = PROJECT_ROOT.parent / "repro_fixed"
++# Folder name of the reference implementation inside the delivery archive.
++# The archive keeps its original Chinese folder names, so this literal cannot
++# be translated.
++REFERENCE_ROOT = PROJECT_ROOT.parent / "附件三：repro_fixed-参考论文的复线代码"
+ sys.path.insert(0, str(REFERENCE_ROOT))
+ 
+ from visualizations.floor_plans import (  # noqa: E402
+--- original/tests/test_research_protocol.py
++++ research/tests/test_research_protocol.py
+@@ -0,0 +1,100 @@
++from types import SimpleNamespace
++import numpy as np
++from mf_hflp.io import centers_to_allocation,allocation_to_centers
++from mf_hflp.types import LayoutSolution
++from mf_hflp.sim.models import Flow,Node,Edge,RoutePlan
++from mf_hflp.sim.event_simulation import EventSimulationEngine
++from mf_hflp.sim.simulation import SimulationEngine
++
++class TinyNetwork:
++    def __init__(self):
++        self.nodes={x:Node(x,1,'LOC',x,i,0) for i,x in enumerate('ABCD')}
++        self.edges={}
++        for a,b,d in [('A','B',10),('B','C',5),('D','B',1)]:
++            e=Edge(a,b,d,1.,'corridor',frozenset({'public'}));self.edges[e.key]=e
++    def resolve_stop(self,x):return x if x in self.nodes else None
++    def edge_between(self,a,b):return self.edges[tuple(sorted((a,b)))]
++    def shortest_path(self,a,b,policy):
++        nodes={('A','C'):['A','B','C'],('B','C'):['B','C'],('D','C'):['D','B','C']}.get((a,b))
++        return RoutePlan(nodes,sum(self.edge_between(x,y).distance for x,y in zip(nodes,nodes[1:]))) if nodes else None
++
++def flow(i,start,stops,dwell=None):
++    return Flow(i,'outpatient','test','public','normal',start,stops,dwell or [0]*len(stops),1.,1.)
++
++def test_chronological_dispatch_prevents_future_booking():
++    flows=[flow('early_task_late_edge',0,['A','C']),flow('later_task_early_edge',8,['B','C'])]
++    old=SimulationEngine(TinyNetwork()).run(flows)
++    engine=EventSimulationEngine(TinyNetwork());new=engine.run(flows)
++    assert {r['id']:r['waiting_time'] for r in old['flows']}['later_task_early_edge']==7
++    assert {r['id']:r['waiting_time'] for r in new['flows']}=={'early_task_late_edge':3.,'later_task_early_edge':0.}
++    for r in new['flows']:
++        travel=sum(s['t1']-s['t0'] for s in r['segments'])
++        assert abs(r['completion_time']-r['requested_start']-r['waiting_time']-r['service_time']-travel)<1e-9
++    assert all(v<=1 for usage in engine.edge_usage.values() for v in usage.values())
++    assert new['metrics']['route_rule_violations']==0
++
++def test_failed_runs_remain_in_denominator():
++    f=flow('failure',0,['A','C']);f.flow_type='medicine';f.deadline_min=5
++    result=EventSimulationEngine(TinyNetwork(),max_time=5).run([f])
++    assert result['metrics']['completion_rate_pct']==0
++    assert result['metrics']['delivery_on_time_all_generated_pct']==0
++    assert len(result['failures'])==1
++
++def test_explicit_center_is_preserved_after_export():
++    s=LayoutSolution('test','test',None,0,None,{1:1},{1:[1,2]},{(1,1):.2,(1,2):.8},{1:1})
++    alloc=centers_to_allocation(s,location_to_floor={1:1,2:1})
++    assert allocation_to_centers(alloc)=={1:1}
++    assert alloc['floors']['1']['locations']['L2']['D1']==.8
++
++def test_invalid_explicit_center_rejected():
++    import pytest
++    with pytest.raises(ValueError):
++        allocation_to_centers({'floors':{'1':{'locations':{'L1':{'D1':1}}}},'centers':{'D1':'L2'}})
++
++def test_network_is_hash_seed_independent():
++    import subprocess,sys,os
++    from pathlib import Path
++    root=Path(__file__).resolve().parents[1]
++    code="from mf_hflp.io import load_simulation_data;from mf_hflp.sim.network import HospitalNetwork;from mf_hflp.research_protocol import graph_signature;d=load_simulation_data();n=HospitalNetwork(d['layout'],d['distance'],d['alloc_1'],d['dataset_info']['functions'],external_port_reference_allocation=d['alloc_1']);print(graph_signature(n))"
++    outputs=[]
++    for seed in ('1','17','999'):
++        env={**os.environ,'PYTHONPATH':str(root/'src'),'PYTHONHASHSEED':seed}
++        outputs.append(subprocess.check_output([sys.executable,'-c',code],env=env,text=True).strip())
++    assert len(set(outputs))==1
++
++def test_building_and_external_ports_fixed_internal_services_move():
++    from mf_hflp.io import load_simulation_data
++    from mf_hflp.sim.network import HospitalNetwork
++    from mf_hflp.research_protocol import graph_signature
++    import copy
++    d=load_simulation_data();a=d['alloc_1'];b=copy.deepcopy(a)
++    centers=allocation_to_centers(b);f=8;old=centers[f]
++    # Move a function without changing the building/port reference; this is a mapping test only.
++    for floor in b['floors'].values():
++        for deps in floor['locations'].values():deps.pop(f'D{f}',None)
++    b['floors']['1']['locations'].setdefault('L1',{})[f'D{f}']=1
++    b['centers']={f'D{f}':'L1'}
++    nets=[HospitalNetwork(d['layout'],d['distance'],alloc,d['dataset_info']['functions'],external_port_reference_allocation=a) for alloc in (a,b)]
++    assert graph_signature(nets[0],physical_only=True)==graph_signature(nets[1],physical_only=True)
++    assert nets[0].external_port_signature()==nets[1].external_port_signature()
++
++def test_od_extraction_does_not_bridge_external_stops(monkeypatch):
++    from mf_hflp import research_protocol as rp
++    f=flow('test',0,['D1','EXIT','D2','D3']);f.load_units=2
++    monkeypatch.setattr(rp,'ScenarioGenerator',lambda config:SimpleNamespace(generate=lambda *args:[f]))
++    out=rp.internal_load_matrices({},'baseline',[1])
++    assert out.matrices['P'][0,1]==0
++    assert out.matrices['P'][1,2]==2
++    assert out.totals()['P']==2
++
++def test_unavailable_incumbent_not_extracted():
++    import sys
++    from pathlib import Path
++    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
++    from research import small_instance,synthetic_flows
++    from mf_hflp.solver import solve_m1,SolverOptions
++    inst=small_instance(2,[1])
++    sol=solve_m1(inst,functions=inst.functions,locations=inst.locations,flow_matrices=synthetic_flows(2,100),options=SolverOptions(backend='highs',threads=2,time_limit_s=5))
++    assert not sol.has_solution
++    assert sol.objective is None
++    assert sol.status=='Infeasible'
+--- original/tests/test_simulation_timing.py
++++ research/tests/test_simulation_timing.py
+@@ -8,6 +8,9 @@
+ 
+ class _EmptyNetwork:
+     edges: dict = {}
++    def edge_between(self,a,b):
++        from types import SimpleNamespace
++        return SimpleNamespace(permits=lambda policy: True)
+ 
+ 
+ class SimulationTimingTests(unittest.TestCase):
+@@ -40,8 +43,8 @@
+             status="completed",
+             nodes=["A", "X", "B"],
+             segments=[
+-                {"t0": 2.0, "t1": 4.0},
+-                {"t0": 6.0, "t1": 9.0},
++                {"a":"A","b":"X","t0": 2.0, "t1": 4.0},
++                {"a":"X","b":"B","t0": 6.0, "t1": 9.0},
+             ],
+             stops=flow.stops,
+         )

@@ -2,14 +2,14 @@
   "scenarios": [
     {
       "id": "baseline",
-      "name": "典型工作日",
-      "description": "门诊、急诊、住院转运、员工、清洁物流和污物流共同运行的 24 小时基线场景。",
+      "name": "Typical working day",
+      "description": "A 24-hour baseline scenario in which outpatient, emergency, inpatient transfer, staff, clean logistics and dirty logistics all operate together.",
       "multipliers": {}
     },
     {
       "id": "outpatient_peak",
-      "name": "门诊高峰日",
-      "description": "门诊患者、访客及检查转运显著增加，用于评估公共走廊和公共电梯压力。",
+      "name": "Outpatient peak day",
+      "description": "Outpatient patients, visitors and examination transfers increase markedly, used to assess the pressure on public corridors and public lifts.",
       "multipliers": {
         "outpatient": 1.8,
         "visitor": 1.5,
@@ -19,8 +19,8 @@
     },
     {
       "id": "emergency_surge",
-      "name": "急诊突发事件",
-      "description": "急诊到达量和血液、药品、设备需求上升，检验、影像、手术和 ICU 联动。",
+      "name": "Emergency surge event",
+      "description": "Emergency arrivals and the demand for blood products, medicines and equipment rise, with laboratory, imaging, surgery and the ICU acting in coordination.",
       "multipliers": {
         "emergency_patient": 3.0,
         "blood_product": 2.5,
@@ -31,8 +31,8 @@
     },
     {
       "id": "logistics_stress",
-      "name": "后勤集中配送",
-      "description": "补货、药品、餐饮、被服和废物收运集中，检验清洁与污物流冲突。",
+      "name": "Concentrated logistics delivery",
+      "description": "Replenishment, medicines, catering, linen and waste collection are concentrated, and laboratory clean supply conflicts with the dirty flow.",
       "multipliers": {
         "clean_supply": 2.2,
         "medicine": 1.8,
@@ -46,8 +46,8 @@
     },
     {
       "id": "infection_control",
-      "name": "感染防控压力",
-      "description": "感染性废物、污染被服和临床转运增加，重点观察洁污交叉与污物电梯负载。",
+      "name": "Infection control pressure",
+      "description": "Infectious waste, contaminated linen and clinical transfers increase, with particular attention to clean-dirty crossover and the load on the dirty lift.",
       "multipliers": {
         "emergency_patient": 1.5,
         "inpatient_transfer": 1.4,

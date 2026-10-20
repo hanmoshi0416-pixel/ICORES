@@ -1,0 +1,6 @@
+object,treatment_in_this_paper,boundary
+building,"outline, floors and main transport facilities are given",building construction and equipment procurement are not decided
+functional layout,"centres, occupancy and area shares are variable","macro configuration, not a construction plan"
+paths,pre-computed by flow-class permissions,no congestion-aware dynamic rerouting
+operation,synthetic tasks and capacity reservation,not a clinical outcome measurement
+safety-related evaluation,co-occupancy proxy and timeliness of key services,infection probability is not inferred

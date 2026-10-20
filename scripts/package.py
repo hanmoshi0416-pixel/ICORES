@@ -1,6 +1,8 @@
 from pathlib import Path
 import zipfile,hashlib,json,difflib,csv
 root=Path(__file__).resolve().parents[1]
+# Name of the baseline bundle inside the delivery archive.  The archive keeps
+# its original Chinese folder names, so this literal cannot be translated.
 original=root.parent/'附件四：提出的新方法MF-HFLP'
 patch=[];changes=[]
 for folder in ['src','scripts','tests']:
@@ -10,13 +12,15 @@ for folder in ['src','scripts','tests']:
   if before!=after:
    patch.extend(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile='original/'+str(rel),tofile='research/'+str(rel)))
    changes.append(dict(file=str(rel),status='modified' if op.exists() else 'added',sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
-(root/'docs/代码修改补丁.diff').write_text(''.join(patch))
+(root/'docs/code_change_patch.diff').write_text(''.join(patch))
 with (root/'tables/code_changes.csv').open('w',encoding='utf-8-sig',newline='') as f:
  w=csv.DictWriter(f,['file','status','sha256']);w.writeheader();w.writerows(changes)
 # Add the diff before the final verify pass, then package with --zip only.
 if '--zip' in __import__('sys').argv:
+ # File name of the shareable archive as it is written next to the
+ # repository.  It is an external artefact name, kept verbatim.
  target=root.parent/'医院多流布局_代码结果与操作指南_可分享.zip'
- allowed=['src','scripts','data','config','tests','docs','logs','manifests','results','tables','figures','论文插入材料']
+ allowed=['src','scripts','data','config','tests','docs','logs','manifests','results','tables','figures','paper_material']
  with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
   for name in allowed:
    for p in sorted((root/name).rglob('*')):

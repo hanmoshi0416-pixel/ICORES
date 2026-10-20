@@ -1,0 +1,14 @@
+parameter,value
+train_seeds,"[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+test_seeds,"[101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120]"
+scenarios,"[""baseline"", ""outpatient_peak"", ""emergency_surge"", ""logistics_stress"", ""infection_control""]"
+q,10
+rho,10
+beta,0
+window_min,1440
+threads,2
+mip_gap,0.01
+neighbor,"{""mode"": ""paper_manual"", ""hops"": 1, ""source"": ""data/base/hammerfest_layout.json: floors.*.location_neighbors"", ""edge_count"": 154, ""adjacency_sha256"": ""b92f152d61125c52f00bec810a09130391aa15e5b02491420ef8b891e6e876e4"", ""area_increase_pct"": 8.0, ""addition_policy"": {""automatic_additions"": false, ""manual_visual_confirmation_required"": true, ""definition"": ""same-floor locations visually immediately adjacent to the selected center location"", ""maximum_added_locations_per_center"": 2, ""distance_matrix_role"": ""audit only; never sufficient by itself""}}"
+objective,"""internal load-unit distance plus total-load hinge; not infection risk"""
+engine,"""chronological_edge_arrival_v1"""
+proxy_note,"""Four-class routing aggregates heterogeneous task policies. External legs excluded; fixed-port task simulation includes them."""

@@ -1,0 +1,13 @@
+{
+  "archive": "hospital_spatial_layout_E01-E11_full_experiment_20260929.zip",
+  "files": 7907,
+  "counts": {
+    "formal_space": 96,
+    "supplement_jobs": 272,
+    "svg": 18,
+    "pdf": 18
+  },
+  "all_crc_passed": true,
+  "all_file_hashes_passed": true,
+  "note": "Record of the complete E01-E11 archive as it was built on the cluster. The archive itself is not part of this repository; re-running completion_suite/package_all.py rebuilds it and rewrites this file. The 272 supplementary completion runs are cluster products and are only included when completion_results/ sits next to the repository."
+}
