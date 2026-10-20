@@ -2,8 +2,7 @@
 
 | | |
 |---|---|
-| **Submission paper** | Table 2 (tab:search) and Figure 3 (fig:search) |
-| **Thesis (结项论文)** | 表5-1 空间布局正式比较结果; 图5-1 相同计算时限下四种方法的空间目标分布 |
+| **Paper element** | Table 2 (tab:search); Figure 3 (fig:search) |
 | **Engine** | `hpc_batch/hospital_spatial_hpc_20260929/analyze_formal.py (analysis) + job_array.slurm (execution)` |
 | **Runs** | 96 jobs = 4 methods x 4 starting layouts x 3 search seeds x 2 budgets (180 s, 600 s); 12 runs per cell of Table 2 |
 | **Outputs** | hpc_batch/空间布局实验重设计_20260929/正式实验分析/{方法汇总.csv, 配对方法比较.csv, 按起点分层.csv, 逐次运行结果.csv}; rerun writes to results/E02_formal_analysis/ |

@@ -2,8 +2,7 @@
 
 | | |
 |---|---|
-| **Submission paper** | All figures (fig:*); Suppl. A.1 coverage note; the reproducibility claim itself |
-| **Thesis (结项论文)** | 表3-3 数据/模型/程序模块来源; 表7-10 一致性核查 |
+| **Paper element** | Figures 1-4 (fig:*); Appendix Table A.1 (coverage rows); the reproducibility claim itself |
 | **Engine** | `scripts/analyze.py, scripts/report.py, scripts/verify.py, scripts/check_environment.py` |
 | **Runs** | 1 each (deterministic recomputation; 35 core tests + 14 independent verification groups) |
 | **Outputs** | figures/F01..F23.{png,pdf}, tables/*.csv, 论文插入材料/, results/verification.json, manifests/ |

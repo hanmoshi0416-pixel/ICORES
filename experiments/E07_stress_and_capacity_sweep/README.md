@@ -2,8 +2,7 @@
 
 | | |
 |---|---|
-| **Submission paper** | Section 6.6; Suppl. Table A.1 (rows 8 and 11) |
-| **Thesis (结项论文)** | 表7-9 压力试验失败原因; 表7-10 一致性核查; 补充实验 E10 |
+| **Paper element** | Section 6.6; Appendix Table A.1 (rows 8 and 11) |
 | **Engine** | `scripts/research.py simulate (stress conditions) and completion_suite group E10` |
 | **Runs** | stress suite 800 = 4 layouts x 2 rules x 5 conditions x 10 seeds, with and without the load filter; capacity sweep 100 = 5 scales x 2 rules x 10 seeds |
 | **Outputs** | results/runs/*.json, tables/simulation_means.csv, hpc_batch/.../operation_results/ (E10) |
@@ -27,7 +26,7 @@ extreme case) that only tests when the load proxy becomes active.
 This is where the paper's over-threshold term is shown to be a *daily
 throughput proxy* and not a calibrated congestion, contact or infection model.
 Section 6.6 reports which tasks fail and why, and the capacity sweep is
-archived in the supplementary material.
+archived in this repository.
 
 ## Reading the numbers
 

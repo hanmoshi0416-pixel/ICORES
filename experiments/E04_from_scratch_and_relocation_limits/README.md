@@ -2,8 +2,7 @@
 
 | | |
 |---|---|
-| **Submission paper** | Section 3.5; Section 7.2; Suppl. Table A.1 (tab:app-coverage, rows 1 and 4) |
-| **Thesis (结项论文)** | 表4-4 从头分配及反馈; 表5-6 中心调整数量约束; 补充实验 E08 与 E11 |
+| **Paper element** | Section 3.5; Section 7.2; Appendix Table A.1 (tab:app-coverage, rows 1 and 4) |
 | **Engine** | `completion_suite/{prepare.py,run_job.py,analyze.py} with protocol.json groups E08 and E11` |
 | **Runs** | E08: 3 method variants x 10 seeds = 30; E11: 6 centre-change limits x 3 seeds = 18 |
 | **Outputs** | hpc_batch/空间布局实验重设计_20260929/全部补充实验分析/ |

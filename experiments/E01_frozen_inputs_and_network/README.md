@@ -2,8 +2,7 @@
 
 | | |
 |---|---|
-| **Submission paper** | Table 1 (tab:case); Suppl. Table A.7 (tab:app-network), A.8 (tab:app-flows), A.9 (tab:app-scen) |
-| **Thesis (结项论文)** | 表3-1 重建案例的基本规模与原始面积; 表6-1 四流类; 表6-2 交通网络构成与容量参数; 表6-4 任务情景的实际倍率 |
+| **Paper element** | Table 1 (tab:case); Section 5.1 (network composition and edge capacities); Section 5.2 (task classes, scenario multipliers) |
 | **Engine** | `scripts/research.py prepare` |
 | **Runs** | 1 (deterministic freeze; no seeds) |
 | **Outputs** | results/frozen/{network,flows.npz,config.json}, tables/od_coverage.csv, manifests/environment.json, tables/network_edges.csv |
@@ -29,9 +28,10 @@ experiment reads the same frozen artefacts.  Table 1 of the submission paper
 (5 floors / 88 positions / 57 departments, 16279 vs. 16280 m2 of demand and
 capacity, relaxation s = 0.08, floor areas 4820 / 4370 / 3370 / 2720 / 1000 m2)
 is produced from `data/base/hammerfest_case_bundle.json` and
-`results/frozen/config.json`.  Supplementary Table A.7 comes from
-`results/frozen/network`, A.8 from `src/mf_hflp/constants.py` together with
-`src/mf_hflp/sim/scenarios.py`, and A.9 from
+`results/frozen/config.json`.  The network composition and edge capacities
+quoted in Section 5.1 come from `results/frozen/network`; the task classes
+of Section 5.2 come from `src/mf_hflp/constants.py` together with
+`src/mf_hflp/sim/scenarios.py`, and the scenario multipliers from
 `data/simulation/scenarios.json`.
 
 ## Reading the numbers

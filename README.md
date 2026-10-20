@@ -7,11 +7,10 @@ Reproduction package for the submission
 > **Beyond Weighted Distance: Layout and Routing in a Multi-Floor Hospital**
 
 This repository contains **all code, frozen inputs and archived results behind
-every experiment reported in the submission paper**, including the experiments
-that only appear in the *supplementary material*.  Each experiment has its own
-directory under `experiments/` with a one-line entry script and a README that
-names the exact submission-paper tables, the corresponding tables of the
-undergraduate thesis (结项论文), the engine script and the output files.
+every experiment reported in the submission paper**.  Each experiment has its
+own directory under `experiments/` with a one-line entry script and a README
+that names the exact paper tables and figures, the engine script and the
+output files.
 
 The map from paper to code is in **[MAPPING.md](MAPPING.md)**; environment and
 licensing constraints are in **[ENVIRONMENT.md](ENVIRONMENT.md)**.
@@ -26,7 +25,7 @@ licensing constraints are in **[ENVIRONMENT.md](ENVIRONMENT.md)**.
 ```
 ICORES/
 ├── README.md              this file
-├── MAPPING.md             paper table  <->  thesis table  <->  code  <->  artefact
+├── MAPPING.md             paper element  <->  code  <->  stored output
 ├── ENVIRONMENT.md         interpreters, solvers, licence status, known limits
 ├── experiments/           ONE DIRECTORY PER EXPERIMENT (entry script + README)
 │   ├── _common.py         shared launcher (path setup, log decompression)

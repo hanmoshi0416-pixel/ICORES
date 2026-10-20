@@ -2,8 +2,7 @@
 
 | | |
 |---|---|
-| **Submission paper** | Section 4; Suppl. Table A.1 (row: search configurations, full/local); Section 5.2 |
-| **Thesis (结项论文)** | 表4-1 逐层求解; 表4-3 统一预算搜索配置; 表5-2 中心调整; 表7-6 负载系数敏感性 (部分) |
+| **Paper element** | Section 4; Section 5.2; Appendix Table A.1 (row: search configurations, full/local) |
 | **Engine** | `scripts/research.py full|polish, scripts/local_search.py` |
 | **Runs** | full_A..full_D (57x88 MILP, q=10, budget 120 s); local_A..local_D (heuristic, q=100, <=60 allocation checks, 6 rounds); polish stage per solution |
 | **Outputs** | results/solutions/{full_*,local_*}.json, results/polished/, tables/solver_results.csv, tables/local_*_trace.csv, tables/polishing.csv |
