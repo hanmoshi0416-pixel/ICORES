@@ -2,27 +2,17 @@
 
 
 
-The code for experiments about ICORES regular paper.
+Reproduction package for the ICORES 2027 camera-ready paper.
 
-
-
-Reproduction package for the submission
-
-
-
-> **Beyond Weighted Distance: Layout and Routing in a Multi-Floor Hospital**
-
-
+> **Beyond Weighted Distance: A Controlled Evaluation of Department Relocation and Routing Rules in a Multi-Floor Hospital**
 
 This repository contains **all code, frozen inputs and archived results behind
-
-every experiment reported in the submission paper**.  Each experiment has its
-
-own directory under `experiments/` with a one-line entry script and a README
-
-that names the exact paper tables and figures, the engine script and the
-
-output files.
+every experiment reported in the paper**. Each experiment has its own
+directory under `experiments/` with a one-line entry script and a README that
+names the exact paper tables and figures, the engine script and the output
+files. The demand-perturbation and elevator-time batch is documented in
+`docs/demand_lift_protocol.md`, with archived outputs in
+`results/demand_lift_20261209/`.
 
 
 
@@ -32,9 +22,8 @@ licensing constraints are in **[ENVIRONMENT.md](ENVIRONMENT.md)**.
 
 
 
-> The paper PDFs themselves are **not** included here: ICORES reviewing is
-
-> double-blind and the package is meant to be shareable.
+> The paper PDF itself is distributed by the publisher and is not duplicated
+> here. The five paper figures and their alt text are in `figures/paper/`.
 
 
 

@@ -1,156 +1,98 @@
-# Paper to code map
+# Paper-to-code map (ICORES 2027 camera-ready)
 
+One row per artefact in the camera-ready paper *Beyond Weighted Distance: A
+Controlled Evaluation of Department Relocation and Routing Rules in a
+Multi-Floor Hospital*. For each row: what the paper shows, which experiment
+produced it, which code runs it, and where the stored output lives.
 
+The camera-ready version has **nine main-body tables and five figures**.
+The appendix was removed to meet the 20-page limit; per-run records, the
+objective decomposition, the full feasibility table and the process replay
+remain in this repository. Section 7.3 of the paper points readers here.
 
-One row per artefact reported in the ICORES 2027 submission
-
-*Beyond Weighted Distance: Layout and Routing in a Multi-Floor Hospital*.
-
-For each row: what the paper shows, which experiment produces it, which code
-
-runs it, and where the stored output lives.
-
-
-
-The submission is a single PDF: main-body Tables 1-5 and Figures 1-6, plus
-
-Appendix Tables A.1-A.4.  Section 7.3 of the paper points readers here for the
-
-per-run records that are too large to print.
-
-
-
-## 1. Main body
-
-
+## 1. Main-body tables
 
 | Paper element | Content | Experiment | Code | Stored output |
-
 |---|---|---|---|---|
+| **Table 1** `tab:notation` | Symbols, including $Q_i$, indexing sets and decision variables | E01 | `scripts/research.py prepare` | `results/frozen/config.json` |
+| **Table 2** `tab:methods` | Executable description of B1/B2/B3/P1 | E09 | `hpc_batch/hospital_spatial_hpc_20260929/benchmark/solver_benchmark.py` | `hpc_batch/.../benchmark/formal_jobs.csv` |
+| **Table 3** `tab:search` | Complete-layout objective at 180 s and 600 s, 12 runs per cell | E09 | `analyze_formal.py --phase formal_v2` | `tables/solver_results.csv` |
+| **Table 4** `tab:rules` | Six routing rules and their edge costs | E06 | `src/mf_hflp/sim/scenarios.py`, `src/mf_hflp/sim/network.py` | `tables/network_edges.csv` |
+| **Table 5** `tab:indep` | Independent test, $L^{*}-M_0$, 95 % CI and Holm-adjusted p | E05 | `scripts/research.py simulate` -> `scripts/analyze.py` | `tables/simulation_paired.csv` |
+| **Table 6** `tab:did` | Difference-in-differences, 20 seed-level pairs (0.420 min, CI [0.328, 0.523]) | E06 | `scripts/research.py simulate` -> `scripts/analyze.py` | `tables/simulation_paired.csv` |
+| **Table 7** `tab:demand` | Demand perturbations: wait / completion / on-time differences | new batch | see `docs/demand_lift_protocol.md` | `results/demand_lift_20261209/论文表1_需求扰动.csv`, `配对差_全量.csv` |
+| **Table 8** `tab:lift` | Elevator-time sensitivity, 120 runs | new batch | see `docs/demand_lift_protocol.md` | `results/demand_lift_20261209/论文表2_电梯敏感性.csv` |
+| **Table 9** `tab:stress` | Completion under combined stress, paired seeds | E07 | `scripts/research.py simulate` -> `scripts/analyze.py` | `E10_stress_paired_differences.csv`, `E10_failed_task_diagnostics.csv` |
 
-| **Table 1** `tab:case` | Case scale and area conditions: 5 floors, 88 positions, 57 departments, demand/capacity 16279 / 16280 m2, relaxation s = 0.08 (-> 17582.4 m2), floor areas 4820 / 4370 / 3370 / 2720 / 1000 m2 | E01 | `scripts/research.py prepare`; `data/base/hammerfest_case_bundle.json` | `results/frozen/config.json` |
+Case numbers quoted in Section 3.1 are no longer tabulated: five floors, 57
+departments, 88 positions, 16279 / 16280 m2 demand / capacity, floor areas
+4820/4370/3370/2720/1000 m2, $s=0.08$ giving 17582.4 m2. Source:
+`results/frozen/config.json` and `results/demand_lift_20261209/Qi_88.csv`.
 
-| **Table 2** `tab:search` | Complete-layout objective, B1 / B2 / B3 / P1 at 180 s and 600 s, 12 runs each, mean / best / worst | E02 | `hpc_batch/hospital_spatial_hpc_20260929/analyze_formal.py --phase formal_v2` | `method_summary.csv` |
+## 2. Main-body figures
 
-| **Table 3** `tab:rules` | Six routing rules R0-R5 by per-edge cost | E06 | `src/mf_hflp/sim/scenarios.py`, `src/mf_hflp/sim/network.py` | `tables/simulation_means.csv` |
-
-| **Table 4** `tab:indep` | Independent test, L* minus M0: mean difference, 95 % CI, Holm-adjusted p | E05 | `scripts/research.py simulate` -> `scripts/analyze.py` | `tables/simulation_paired.csv` |
-
-| **Table 5** `tab:did` | Difference-in-differences: routing gain (R3 - R0) on L* minus the same gain on M0, 20 seed-level pairs (0.420, 95 % CI [0.328, 0.523]) | E08 | `scripts/research.py simulate` -> `scripts/analyze.py` | `tables/simulation_paired.csv` |
-
-| **Figure 1** `fig:framework` | Research scope, validation levels and the evidence chain of the study | E01 | `scripts/research.py prepare` | `figures/F01.pdf` |
-
-| **Figure 2** `fig:building` | Five-floor case building, 88 positions, elevator groups, entrances | E01 | `scripts/research.py prepare`; `hpc_batch/hospital_spatial_hpc_20260929/layout_renderer/` | `hpc_batch/hospital_spatial_hpc_20260929/layout_renderer/data/` |
-
-| **Figure 3** `fig:search` | Search configurations under equal budgets, mean with best-worst range | E02 | `analyze_formal.py --figures` | `hpc_batch/spatial_experiment_redesign_20260929/formal_experiments/F01_spatial_objective_distribution.*` |
-
-| **Figure 4** `fig:layout` | Department footprints of the selected layout, one common scale | E02 | `hpc_batch/hospital_spatial_hpc_20260929/render_best_layout.py` | `hpc_batch/spatial_experiment_redesign_20260929/formal_experiments/best_observed_layout_drawings/` |
-
-| **Figure 5** `fig:view` | The visualisation tool and its floor plans | E01 | `src/mf_hflp/visualization_service.py` | `figures/F15.pdf` |
-
-| **Figure 6** `fig:results` | Paired effects of the selected layout against the historical start | E05 / E08 | `scripts/research.py simulate` -> `scripts/analyze.py` | `figures/F17.pdf` |
-
-
-
-## 2. Appendix (Tables A.1-A.4)
-
-
-
-| Appendix table | Content | Experiment | Code | Stored output |
-
+| Paper element | Content | Experiment | Code | Stored output |
 |---|---|---|---|---|
+| **Figure 1** `fig:framework` | Same patient, same departments, same order; positions change, route length 1.00 vs 1.51 | E01 | `scripts/research.py prepare` | `figures/paper/fig_framework.pdf` |
+| **Figure 2** `fig:building` | Five-floor case building, 88 positions, lift groups and entrances | E01 | `hpc_batch/hospital_spatial_hpc_20260929/layout_renderer/` | `figures/paper/fig_building.pdf` |
+| **Figure 3** `fig:search` | Search comparison, mean with best-worst whiskers | E09 | `analyze_formal.py --figures` | `figures/paper/fig_search.pdf`; source `hpc_batch/.../F01_spatial_objective_distribution.*` |
+| **Figure 4** `fig:layout` | Department footprints of $L^{*}$ | E09 | `render_best_layout.py` | `figures/paper/fig_layout.pdf` |
+| **Figure 5** `fig:results` | (a) independent-test paired differences; (b) routing gain before and after relocation | E05 / E06 | `scripts/analyze.py` | `figures/paper/fig_results.pdf`; source CSV `tables/simulation_paired.csv` |
 
-| **A.1** `tab:app-coverage` | Experiment batches behind every reported comparison, with run counts and seed ranges | all | see Section 3 below | `results/verification.json` |
+A run-level process replay of the selected layout is available as
+`src/mf_hflp/visualization_service.py` and the accompanying HTML viewer. It
+is a process visualisation, not a statistical result, and is deliberately not
+a paper figure. Alt text for all five figures is in
+`figures/paper/DescriptionTexts.txt`.
 
-| **A.2** `tab:app-control` | Control-layout comparison M0 -> L2 by routing rule (scenario-level summary) | E06 / E08 | `research.py simulate` -> `analyze.py` | `tables/simulation_means.csv` |
+## 3. Numbers quoted in running text but not tabulated
 
-| **A.3** `tab:app-pairs` | Objective decomposition of the control comparison by department pair: 28 improved (-1139), 19 worsened (+576), 1549 unchanged, net -563, 13670 -> 13107 | E10 | `scripts/analyze.py` | `existing_objective_decomposition.csv` |
+| Claim | File |
+|---|---|
+| Network: 266 nodes, 449 edges, capacities and strategy penalties | `tables/network_edges.csv` |
+| Inferred connectors: 14.0 m, one per disconnected component | `tables/network_edges.csv` (category `inferred_connector`) |
+| Pair decomposition of $L^{*}$: 72 improve (-2972), 42 worsen (+1645) | `existing_objective_decomposition.csv` |
+| Area feasibility by relaxation and centre freedom | `tables/area_fixed_centers.csv` |
+| Correctness checks on 6/10/14-department instances | `tables/small_correctness.csv`, `E09_six_department_exhaustive_crosscheck.csv` |
+| Sensitivity to $\alpha$ and time step $\Delta$ | `tables/technical_sensitivity.csv` |
+| Candidate selected by lowest waiting alone | `candidate_list_spatial_screening.csv` |
+| Flow co-occupancy by class pair | `other_operational_metrics.csv` |
+| Frozen input hashes and task-set digests | `manifests/`, `results/verification.json` |
 
-| **A.4** `tab:app-feas` | Feasibility (3/3 repeats) by relaxation and centre freedom: 0 / 4 / 6 / 7 / 8 / 10 / 12 % | E03 | `scripts/area_sensitivity.py`; cluster group E07 | `tables/area_fixed_centers.csv` |
-
-
-
-Numbers that the paper quotes in running text but does not tabulate are in the
-
-same files: network composition and edge capacities in
-
-`tables/network_edges.csv`, task classes and scenario multipliers in
-
-`data/simulation/scenarios.json`, and the full per-indicator R3-minus-R0
-
-comparison in `tables/simulation_paired.csv`.
-
-
-
-## 3. Batches listed in Table A.1
-
-
+## 4. Batches
 
 | Batch | Design | Runs | Experiment | Where |
-
 |---|---|---|---|---|
-
 | From-scratch floor assignment | 3 variants x 10 seeds | 30 | E04 | cluster group E08 |
-
-| Search configurations | 4 starts x 3 seeds x 2 budgets | 96 jobs | E02 | `hpc_batch/hospital_spatial_hpc_20260929/results/formal_v2/` |
-
+| Search configurations | 4 starts x 3 seeds x 2 budgets | 96 jobs | E09 | `hpc_batch/hospital_spatial_hpc_20260929/results/formal_v2/` |
 | Area-relaxation feasibility | 7 relaxations x 2 centre settings x 3 repeats | 42 | E03 | cluster group E07 |
-
 | Relocation-count limits | 6 limits x 3 seeds | 18 | E04 | cluster group E11 |
-
 | Candidate screening | 10 candidates, 3 selection conditions | 250 + 1000 | E05 | `results/runs/` |
+| Independent test | 4 layouts x 2 rules x 5 scenarios x 20 seeds | 800 | E05 | `results/runs/` (seeds 72001--72020) |
+| Factorial F01 | 3 layouts x 6 rules x 5 scenarios x 20 seeds | 1800 | E06 | `results/runs/` (seeds 74001--74020) |
+| Stress suite | 4 layouts x 2 rules x 5 conditions x 10 seeds, filter on/off | 800 | E07 | `results/runs/`, `hpc_batch/.../operation_results/` |
+| Demand perturbations | 2 layouts x 2 rules x 10 seeds x 6 levels | 240 | new | `results/demand_lift_20261209/` (seeds 81001--81010) |
+| Elevator-time sensitivity | 2 layouts x 2 rules x 10 seeds x 3 levels | 120 | new | `results/demand_lift_20261209/` (seeds 81001--81010) |
+| Archived control comparison | 2 layouts x 2 rules x 5 scenarios x 10 seeds | 200 | E08 | `results/runs/` (seeds 801--810) |
+| Archived routing comparison | 6 rules x 5 scenarios x 20 seeds | 600 | E08 | `results/runs/` (seeds 801--820) |
+| Archived capacity sweep | 5 scales x 2 rules x 10 seeds | 100 | E07 | `results/runs/` (seeds 841--850) |
 
-| Independent test | 4 layouts x 2 rules x 5 scenarios x 20 seeds | 800 | E05 | `results/runs/` (seeds 72001-72020) |
+The small-instance correctness checks of Section 4.5 use exhaustive
+enumeration rather than seed replicates and are therefore not listed above.
+`run_all.py` executes the reproducible subset in the documented order;
+cluster batches are archived and their analyses can be re-run locally.
 
-| Factorial F01 | 3 layouts x 6 rules x 5 scenarios x 20 seeds | 1800 | E06 | `results/runs/` (seeds 74001-74020) |
+## 5. Reproducing one configuration
 
-| Stress suite | 4 layouts x 2 rules x 5 conditions x 10 seeds, with/without load filter | 800 | E07 | `results/runs/`, `hpc_batch/hospital_spatial_hpc_20260929/operation_results/` |
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements-lock.txt
+python experiments/E11_analysis_figures_and_verification/run.py --python .venv/bin/python
+python experiments/E02_search_configurations/run.py --python .venv/bin/python
+```
 
-| Archived control comparison | 2 layouts x 2 rules x 5 scenarios x 10 seeds | 200 | E08 | `results/runs/` (seeds 801-810) |
-
-| Archived routing comparison | 6 rules x 5 scenarios x 20 seeds | 600 | E08 | `results/runs/` (seeds 801-820) |
-
-| Archived capacity sweep | 5 scales x 2 rules x 10 seeds | 100 | E07 | `results/runs/` (seeds 841-850) |
-
-
-
-The small-instance correctness checks of Section 4.5 use exhaustive enumeration
-
-rather than seed replicates and are therefore not listed in Table A.1; they are
-
-produced by `scripts/research.py small` (`tables/small_correctness.csv`,
-
-`tables/enumeration_all_assignments.csv`).
-
-
-
-## 4. Seed and configuration conventions
-
-
-
-| Item | Value |
-
-|---|---|
-
-| Training seeds | 1-10 (baseline scenario) |
-
-| Test seeds | 101-120 (independent test), 101-110 for perturbation and legacy-engine controls |
-
-| Search seeds (cluster) | 201, 202, 203 |
-
-| Feasibility repeats | 301, 302, 303 |
-
-| Independent test | 72001-72020 |
-
-| Factorial F01 | 74001-74020 |
-
-| Archived routing | 801-820; archived control 801-810; capacity sweep 841-850 |
-
-| Bootstrap resampling seed | 20260925, 10 000 paired resamples |
-
-| Configurations A-D | A = common paths, no penalty; B = class-specific paths, no penalty; C = common paths, with penalty; D = class-specific paths, with penalty |
-
-| `full_*` | 57 x 88 MILP, q = 10, rho in {0, 10}, beta = 0, 1440 min, common initial solution M0 |
-
-| `local_*` | added heuristic, q = 100, at most 60 allocation feasibility checks, 6 rounds, 10 s per check |
-
+Each `experiments/E*/run.py` accepts `--python <interpreter>` and resolves
+paths relative to the repository root. `README.md` lists the full layout;
+`ENVIRONMENT.md` records solver versions, licence constraints and known limits.
+For the new perturbation batch, follow `docs/demand_lift_protocol.md`; the
+four CLI switches default to neutral values and do not change frozen results.
