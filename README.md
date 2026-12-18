@@ -4,7 +4,7 @@
 
 Reproduction package for the ICORES 2027 camera-ready paper.
 
-> **Beyond Weighted Distance: A Controlled Evaluation of Department Relocation and Routing Rules in a Multi-Floor Hospital**
+> **Joint Effects of Department Relocation and Routing Policies on In-Hospital Transport**
 
 This repository contains **all code, frozen inputs and archived results behind
 every experiment reported in the paper**. Each experiment has its own

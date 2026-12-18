@@ -39,3 +39,12 @@ physical edge length.  R3, R4 and R5 share the same frozen training
 utilisation and differ only in how the additional cost grows.  R5's convex penalty is
 deliberately strong and makes waiting worse, so it is reported as a negative
 result rather than a recommendation.
+
+## Known discrepancy (updated 2026-12-17, third review)
+
+The entry point above calls `scripts/research.py simulate`, whose configuration
+still uses seeds 101-120 (see `configs` in that script). The paper's factorial
+experiment (Table 6) uses seeds 74001-74020 and all six routing policies; its
+per-run records are the ones indexed in `MAPPING.md`. A rerun package for these
+1,800 runs is not yet part of this repository or of the Zenodo archive; until it
+is added, this entry point does not regenerate Table 6.

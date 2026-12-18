@@ -10,7 +10,7 @@ code and the raw records are**.
 
 The submission paper is
 
-> *Beyond Weighted Distance: Layout and Routing in a Multi-Floor Hospital*
+> *Joint Effects of Department Relocation and Routing Policies on In-Hospital Transport*
 > (ICORES 2027)
 
 Throughout, `M0` is the as-built layout, `L2` an earlier layer-by-layer layout
@@ -254,7 +254,7 @@ trustworthy.
 
 ### 2.7 Stress conditions (E07 / E10)
 
-* **What**: 800 stress runs = 4 layouts x 2 rules x 5 conditions x 10 seeds,
+* **What**: 400 stress runs = 4 layouts x 2 rules x 5 conditions x 10 seeds (73001-73010),
   each condition read against a same-seed undisturbed control: demand x1.5,
   capacities x0.7, speeds x0.8, and their combination; plus a capacity-scaling
   sweep (100 runs = 5 scales x 2 rules x 10 seeds).

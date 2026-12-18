@@ -1,14 +1,13 @@
 # Paper-to-code map (ICORES 2027 camera-ready)
 
-One row per artefact in the camera-ready paper *Beyond Weighted Distance: A
-Controlled Evaluation of Department Relocation and Routing Rules in a
-Multi-Floor Hospital*. For each row: what the paper shows, which experiment
+One row per artefact in the camera-ready paper *Joint Effects of Department Relocation and Routing
+Policies on In-Hospital Transport*. For each row: what the paper shows, which experiment
 produced it, which code runs it, and where the stored output lives.
 
 The camera-ready version has **nine main-body tables and five figures**.
 The appendix was removed to meet the 20-page limit; per-run records, the
 objective decomposition, the full feasibility table and the process replay
-remain in this repository. Section 7.3 of the paper points readers here.
+remain in this repository. Section 7.2 of the paper points readers here.
 
 ## 1. Main-body tables
 
@@ -50,7 +49,7 @@ a paper figure. Alt text for all five figures is in
 | Claim | File |
 |---|---|
 | Network: 266 nodes, 449 edges, capacities and strategy penalties | `tables/network_edges.csv` |
-| Inferred connectors: 14.0 m, one per disconnected component | `tables/network_edges.csv` (category `inferred_connector`) |
+| Inferred connectors: nine same-floor links, capacity 14 task-load units each; length = Euclidean distance between endpoints (eight approx. 3.57 m, one approx. 14.08 m), assigned in `src/mf_hflp/sim/network.py` | `tables/network_edges.csv` (category `inferred_connector`; column `capacity` = 14.0, column `distance` = length) |
 | Pair decomposition of $L^{*}$: 72 improve (-2972), 42 worsen (+1645) | `existing_objective_decomposition.csv` |
 | Area feasibility by relaxation and centre freedom | `tables/area_fixed_centers.csv` |
 | Correctness checks on 6/10/14-department instances | `tables/small_correctness.csv`, `E09_six_department_exhaustive_crosscheck.csv` |
@@ -58,6 +57,8 @@ a paper figure. Alt text for all five figures is in
 | Candidate selected by lowest waiting alone | `candidate_list_spatial_screening.csv` |
 | Flow co-occupancy by class pair | `other_operational_metrics.csv` |
 | Frozen input hashes and task-set digests | `manifests/`, `results/verification.json` |
+| Stress failure classes (Sec. 6.6): capacity x0.7 -> 1,280 with no feasible route; combined -> 1,848 no feasible route + 10,897 visitor/outpatient with a route but unfinished by min 1,800 (12,745); counted over 4 layouts x 2 rules x 10 seeds | `E10_failure_reason_classes.csv`, `E10_failed_task_diagnostics.csv` |
+| Scenario weighting and punctuality precision; Table 6 rerun intervals | `docs/round3_reporting_notes.md` |
 
 ## 4. Batches
 
@@ -69,8 +70,8 @@ a paper figure. Alt text for all five figures is in
 | Relocation-count limits | 6 limits x 3 seeds | 18 | E04 | cluster group E11 |
 | Candidate screening | 10 candidates, 3 selection conditions | 250 + 1000 | E05 | `results/runs/` |
 | Independent test | 4 layouts x 2 rules x 5 scenarios x 20 seeds | 800 | E05 | `results/runs/` (seeds 72001--72020) |
-| Factorial F01 | 3 layouts x 6 rules x 5 scenarios x 20 seeds | 1800 | E06 | `results/runs/` (seeds 74001--74020) |
-| Stress suite | 4 layouts x 2 rules x 5 conditions x 10 seeds, filter on/off | 800 | E07 | `results/runs/`, `hpc_batch/.../operation_results/` |
+| Factorial experiment | 3 layouts x 6 rules x 5 scenarios x 20 seeds | 1800 | E06 | `results/runs/` (seeds 74001--74020) |
+| Stress suite | 4 layouts x 2 rules x 5 conditions x 10 seeds (73001--73010) | 400 | E07 / E10 | `E10_all_400_simulations.csv`, `E10_stress_summary.csv`, `E10_failed_task_diagnostics.csv` |
 | Demand perturbations | 2 layouts x 2 rules x 10 seeds x 6 levels | 240 | new | `results/demand_lift_20261209/` (seeds 81001--81010) |
 | Elevator-time sensitivity | 2 layouts x 2 rules x 10 seeds x 3 levels | 120 | new | `results/demand_lift_20261209/` (seeds 81001--81010) |
 | Archived control comparison | 2 layouts x 2 rules x 5 scenarios x 10 seeds | 200 | E08 | `results/runs/` (seeds 801--810) |
